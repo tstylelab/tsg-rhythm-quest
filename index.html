@@ -1,4 +1,4 @@
-<title>リズムトレクエスト（ポップ版58）</title>
+<title>リズムトレクエスト（ポップ版59）</title>
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子まで、7つのエリアを旅する。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2727,6 +2727,27 @@ function bandWarm(m) {
 // 攻撃が当たったときの音は、なし（2026-12-02 杉山さん：アンドロイドでは遅れて聞こえて「ゲームの邪魔にしかならない」）。
 // タップに合わせて鳴らす音は、スマホの音の遅れ（数十〜数百ms）でかならずずれるので、このゲームでは入れない
 function outLat() { const v = ctx ? (ctx.outputLatency || ctx.baseLatency || 0) : 0; return isFinite(v) ? Math.min(0.5, Math.max(0, v)) : 0; } // 版57：端末がおかしな値を申告しても、表示が止まらないように0〜0.5秒に収める
+// 版59：タップした瞬間の時刻（音の時計で）。画面の処理で待たされた分はさかのぼる。
+// 音の時計（ctx.currentTime）は端末によって数十msずつ階段状に進むので、ふだんの「時計の差」の最大値から今の値を見積もる
+const CLK = { s: [] };
+function clkSample() {
+  if (!ctx || ctx.state !== 'running') { CLK.s.length = 0; return; }
+  const p = performance.now() / 1000, s = CLK.s; s.push([p, ctx.currentTime - p]);
+  while (s.length && p - s[0][0] > 2) s.shift();
+  if (s.length > 300) s.splice(0, s.length - 300);
+}
+function evTime(e) {
+  if (!ctx) return undefined;
+  clkSample();
+  const cur = ctx.currentTime, p = performance.now() / 1000;
+  let ts = e && e.timeStamp > 0 ? e.timeStamp / 1000 : p;
+  if (!(ts <= p + 0.001 && p - ts < 1)) ts = p; // おかしな値は使わない
+  ts = Math.max(ts, p - 0.3);
+  let off = -Infinity; for (const x of CLK.s) if (x[1] > off) off = x[1];
+  const v = ts + off;
+  if (isFinite(v) && v <= cur + 0.06 && v >= cur - 0.35) return v;
+  return cur - (p - ts);
+}
 function tapOffset() {
   if (SAVE.calib !== null && isFinite(SAVE.calib)) return SAVE.calib;
   return outLat();
@@ -2920,6 +2941,7 @@ function scheduler() {
 function frame() {
   if (!B || B.over) return;
   scheduler(); // 版57：タイマーが端末に止められても、画面が動いているあいだは譜面の予定を積む
+  clkSample(); // 版59：タップの時刻を見積もるための、音の時計の見本
   if (!B || B.over) return;
   const vnow = ctx.currentTime - outLat();
   while (B.vis.length && B.vis[0].time <= vnow) applyVisual(B.vis.shift());
@@ -3204,22 +3226,23 @@ function measureAt(t) {
   return null;
 }
 
-function onTap() {
+const PAST_LEAN = 0.8; // 版59：過ぎた音符を少しだけ優先（2つの音符の間の約55%までは前の音符）
+function onTap(at) {
   if (!B || B.over) return;
-  const now = ctx.currentTime, t = now - tapOffset();
-  const pend = B.targets.filter(x => !x.judged).sort((a, b) => a.time - b.time);
-  let best = null, bestAbs = Infinity, bestWin = 0.2;
-  for (let i = 0; i < pend.length; i++) {
-    const a = Math.abs(t - pend[i].time);
-    if (a < bestAbs) {
-      bestAbs = a; best = pend[i];
-      let win = 0.2;
-      if (i > 0) win = Math.min(win, Math.max(0.06, (pend[i].time - pend[i - 1].time) / 2));
-      if (i < pend.length - 1) win = Math.min(win, Math.max(0.06, (pend[i + 1].time - pend[i].time) / 2));
-      bestWin = win;
-    }
+  const now = (typeof at === 'number' && isFinite(at)) ? at : ctx.currentTime, t = now - tapOffset();
+  if (B.lastTap !== undefined && Math.abs(now - B.lastTap) < 0.04) return; // 版59：40ms以内の二度押しは1回とみなす
+  B.lastTap = now;
+  // 版59：どの音符を叩いたか＝叩いた時刻にいちばん近い音符（判定済みも含む）。くせ（selB）の分をずらして見きわめる
+  const ts = t - (B.selB || 0);
+  const all = B.targets.slice().sort((a, b) => a.time - b.time);
+  let best = null, bestSc = Infinity, bi = -1;
+  for (let i = 0; i < all.length; i++) {
+    const dd = ts - all[i].time; if (Math.abs(dd) > 0.2) continue;
+    const sc = dd >= 0 ? dd * PAST_LEAN : -dd;
+    if (sc < bestSc) { bestSc = sc; best = all[i]; bi = i; }
   }
-  if (!best || bestAbs > bestWin) {
+  const bestAbs = best ? Math.abs(t - best.time) : Infinity;
+  if (!best || best.judged || bestAbs > 0.2) {
     const M = measureAt(t);
     if (!M || M.role !== 'play') return; // お手本やカウント中のタップは、いっしょに叩いて練習してOK
     const slot = slotAt(M, t);
@@ -3231,6 +3254,13 @@ function onTap() {
   }
   best.judged = true;
   const d = t - best.time, ms = Math.abs(Math.round(d * 1000));
+  { // 版59：前後があいた音符（どれを叩いたか迷いようがない）でのずれを覚えて、くせ（selB）にする。見きわめにだけ使う
+    const g = Math.min(bi > 0 ? best.time - all[bi - 1].time : 9, bi < all.length - 1 ? all[bi + 1].time - best.time : 9);
+    if (g >= 0.25 && Math.abs(d) < g * 0.45 && Math.abs(d) <= 0.15) {
+      const S = B.selS || (B.selS = []); S.push(d); if (S.length > 6) S.shift();
+      if (S.length >= 3) B.selB = Math.max(-0.1, Math.min(0.1, median(S)));
+    }
+  }
   { const Mb = B.measures[best.k]; B.errs.push({ d, pos: posOf(best.s, Mb.div) }); } // タイミングのくせ（早め・遅め）を、表拍・裏拍・16分のすき間ごとに結果で見せるため
   const msText = ms <= 5 ? 'ぴったり！' : `${ms}ms ${d < 0 ? '早い' : '遅い'}`;
   if (bestAbs <= 0.06) { best.verdict = 'p'; B.st.p++; B.st.combo++; hitMonster(best, true); verdict('◎', 'p', msText, d); }
@@ -4117,7 +4147,7 @@ $('result').addEventListener('click', e => {
 
 /* ========== 入力 ========== */
 const pad = $('pad');
-pad.addEventListener('pointerdown', e => { e.preventDefault(); pad.classList.add('down'); ripple(e); onTap(); });
+pad.addEventListener('pointerdown', e => { e.preventDefault(); const at = evTime(e); onTap(at); pad.classList.add('down'); ripple(e); }); // 版59：時刻を先に読む
 function ripple(e) {
   const r = pad.getBoundingClientRect(), el = document.createElement('span');
   el.className = 'ripple';
@@ -4129,11 +4159,11 @@ function ripple(e) {
 pad.addEventListener('contextmenu', e => e.preventDefault());
 window.addEventListener('keydown', e => {
   const isSpace = e.code === 'Space' || e.key === ' ';
-  if (isSpace && !$('scr-setup').hidden && !$('setup-1').hidden && $('setup-next1').hidden) { e.preventDefault(); if (!e.repeat) setupPadPress(); return; }
-  if (calib.on && isSpace) { e.preventDefault(); if (!e.repeat) calibTap(); return; }
+  if (isSpace && !$('scr-setup').hidden && !$('setup-1').hidden && $('setup-next1').hidden) { e.preventDefault(); if (!e.repeat) setupPadPress(evTime(e)); return; }
+  if (calib.on && isSpace) { e.preventDefault(); if (!e.repeat) calibTap(evTime(e)); return; }
   if (B && !B.over && !$('scr-battle').hidden && isSpace) {
     e.preventDefault();
-    if (!e.repeat) { pad.classList.add('down'); ripple(null); onTap(); }
+    if (!e.repeat) { const at = evTime(e); onTap(at); pad.classList.add('down'); ripple(null); }
   }
 }, true);
 window.addEventListener('keyup', e => { if (e.code === 'Space' || e.key === ' ') pad.classList.remove('down'); });
@@ -4351,11 +4381,12 @@ function startCalib(ui) {
       o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.06);
       calib.clicks.push(t); calib.next += CALIB_INT;
     }
+    clkSample();
   }, 25);
 }
-function calibTap() {
+function calibTap(at) {
   if (!calib.on) return;
-  const t = ctx.currentTime;
+  const t = (typeof at === 'number' && isFinite(at)) ? at : ctx.currentTime; // 版59：タップした瞬間の時刻
   let best = null, ba = Infinity;
   calib.clicks.forEach(c => { const a = Math.abs(t - c); if (a < ba) { ba = a; best = c; } });
   if (best === null) return;
@@ -4377,7 +4408,7 @@ function endCalib(save) {
   if (ui) ui.end(est);
 }
 $('btn-calib').addEventListener('click', () => { if (calib.on) endCalib(false); else startCalib(SETTINGS_UI); });
-$('calib-pad').addEventListener('pointerdown', e => { e.preventDefault(); calibTap(); });
+$('calib-pad').addEventListener('pointerdown', e => { e.preventDefault(); calibTap(evTime(e)); });
 function nudge(d) { const base = (SAVE.calib !== null && isFinite(SAVE.calib)) ? SAVE.calib : (resumeAudio(), outLat()); SAVE.calib = Math.max(-CALIB_MAX, Math.min(CALIB_MAX, base + d)); persist(); renderSettings(); }
 $('calib-minus').addEventListener('click', () => nudge(-0.01));
 $('calib-plus').addEventListener('click', () => nudge(0.01));
@@ -4415,12 +4446,12 @@ const SETUP_UI = {
     $('setup-next1').hidden = false; $('setup-next1').focus({ preventScroll: true });
   },
 };
-function setupPadPress() {
-  if (calib.on) { calibTap(); return; }
+function setupPadPress(at) {
+  if (calib.on) { calibTap(at); return; }
   if (!$('setup-next1').hidden) return; // 測り終わったら「つぎへ」で進む
   startCalib(SETUP_UI);
 }
-$('setup-pad').addEventListener('pointerdown', e => { e.preventDefault(); setupPadPress(); });
+$('setup-pad').addEventListener('pointerdown', e => { e.preventDefault(); setupPadPress(evTime(e)); });
 function afterSetup1() {
   if (setupThen === 'songs') { setupThen = null; SAVE.songCalibDone = true; persist(); show('songs'); return; }
   showSetup(2);
