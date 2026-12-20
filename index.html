@@ -1,4 +1,4 @@
-<title>リズムトレクエスト（ポップ版56）</title>
+<title>リズムトレクエスト（ポップ版57）</title>
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子まで、7つのエリアを旅する。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1021,7 +1021,7 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
 }
 @media (prefers-reduced-motion: reduce){.stage.song.big-ill.fever #mon-art::after,.stage.song.big-ill #mon-art > [class*=dz]{animation:none}}
 /* PCの横長画面は「左に絵・右に譜面」。高さは右の列にそろえる（大きくしすぎない） */
-@media (min-width:1000px) and (min-aspect-ratio:5/4){
+@media (min-width:700px) and (min-aspect-ratio:5/4){
   #app:has(> #scr-battle:not([hidden]) .stage.song.big-ill){max-width:1160px}
   #scr-battle:has(.stage.song.big-ill){display:grid;grid-template-columns:minmax(0,1fr) 560px;grid-template-rows:minmax(0,1fr) auto auto auto auto auto minmax(0,1fr);column-gap:18px;row-gap:6px}
   #scr-battle:has(.stage.song.big-ill) > .stage{grid-column:1;grid-row:2 / 7;min-height:0}
@@ -1144,6 +1144,25 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
 .tc-cnt b{color:var(--ink);font-size:14px}
 .tc-cnt .e b{color:#ffb36b} .tc-cnt .l b{color:#7cc4ff} .tc-cnt .j b{color:#8ee6b0}
 .tc-tip{margin:7px 0 0;font-size:13.5px;line-height:1.55;color:var(--ink);font-weight:700}
+
+/* ===== 版57：横長で幅1000px未満の画面も、曲は「絵が左・譜面が右」の2列に（譜面がはみ出して止まって見えたバグの修正） ===== */
+@media (min-width:700px) and (max-width:999.98px) and (min-aspect-ratio:5/4){
+  #scr-battle:has(.stage.song.big-ill){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:12px}
+  .stage.song.big-ill .stage-ui{padding:8px 10px 10px}
+  .stage.song.big-ill .mon-zone{margin:6px 0}
+  .stage.song.big-ill .nameplate .mon-name{font-size:17px}
+  .stage.song.big-ill .skill-chip{display:none}
+  .stage.song.big-ill .hpframe{margin:0 96px 0 0}
+}
+/* スマホを横にしたとき（背が460px以下）：譜面の列を少し細くして背を低く、ボタンも低くして、1画面に収める */
+@media (min-width:700px) and (min-aspect-ratio:5/4) and (max-height:460px){
+  #scr-battle:has(.stage.song.big-ill){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);row-gap:4px}
+  #scr-battle:has(.stage.song.big-ill) > .pad{height:58px;min-height:58px}
+  #scr-battle:has(.stage.song.big-ill) > .pad small{display:none}
+}
+@media (min-width:700px) and (min-aspect-ratio:5/4) and (max-height:400px){
+  #scr-battle:has(.stage.song.big-ill){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+}
 </style>
 
 <svg id="forest" aria-hidden="true" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice"></svg>
@@ -2707,7 +2726,7 @@ function bandWarm(m) {
 
 // 攻撃が当たったときの音は、なし（2026-12-02 杉山さん：アンドロイドでは遅れて聞こえて「ゲームの邪魔にしかならない」）。
 // タップに合わせて鳴らす音は、スマホの音の遅れ（数十〜数百ms）でかならずずれるので、このゲームでは入れない
-function outLat() { return ctx ? (ctx.outputLatency || ctx.baseLatency || 0) : 0; }
+function outLat() { const v = ctx ? (ctx.outputLatency || ctx.baseLatency || 0) : 0; return isFinite(v) ? Math.min(0.5, Math.max(0, v)) : 0; } // 版57：端末がおかしな値を申告しても、表示が止まらないように0〜0.5秒に収める
 function tapOffset() {
   if (SAVE.calib !== null && isFinite(SAVE.calib)) return SAVE.calib;
   return outLat();
@@ -2879,11 +2898,13 @@ function scheduler() {
   while (B.nextT < ctx.currentTime + LOOKAHEAD) {
     const M = B.measures[B.curM], s = B.curS, t = B.nextT;
     // 0小節目のカウントは「カッ・カッ・カッ・カッ」（スティック）。そのあとは伴奏（バンド）か、メトロノームのクリック
-    if (B.song) { if (M.role === 'count' && s % M.div === 0) click(t, s === 0, B.bus); } // 曲で演奏：カウントの4つだけクリック。そのあとは曲だけ
+    const late = t < ctx.currentTime - 0.12; // 版57：タイマーが止められて遅れて積む分は、音を鳴らさずに進める（遅れた音が一度に鳴らないように）
+    if (late) { /* 音なし */ }
+    else if (B.song) { if (M.role === 'count' && s % M.div === 0) click(t, s === 0, B.bus); } // 曲で演奏：カウントの4つだけクリック。そのあとは曲だけ
     else if (M.k === 0 && M.role === 'count') bandSlot(B.X, M, s, t, false);
     else if (bandOn()) bandSlot(B.X, M, s, t, B.nori);
     else if (s % M.div === 0) click(t, s === 0, B.bus);
-    if (M.role === 'demo' && !SAVE.voiceOff) voice(t, M.types[s], B.bus); // 声のお手本は切れる（2026-12-16）
+    if (!late && M.role === 'demo' && !SAVE.voiceOff) voice(t, M.types[s], B.bus); // 声のお手本は切れる（2026-12-16）
     B.vis.push({ time: t, k: M.k, s });
     B.curS++; B.nextT = B.curS < M.n ? slotT(M, B.curS) : M.start + M.len;
     if (B.curS === M.n) {
@@ -2897,6 +2918,8 @@ function scheduler() {
 }
 
 function frame() {
+  if (!B || B.over) return;
+  scheduler(); // 版57：タイマーが端末に止められても、画面が動いているあいだは譜面の予定を積む
   if (!B || B.over) return;
   const vnow = ctx.currentTime - outLat();
   while (B.vis.length && B.vis[0].time <= vnow) applyVisual(B.vis.shift());
