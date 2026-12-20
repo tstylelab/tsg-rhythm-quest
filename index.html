@@ -1,4 +1,4 @@
-<title>リズムトレクエスト（ポップ版55）</title>
+<title>リズムトレクエスト（ポップ版56）</title>
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子まで、7つのエリアを旅する。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1127,6 +1127,23 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
 @media (min-width:900px){ .app-pill{font-size:14px;padding:8px 14px} }
 /* スマホ：「アプリにする」が出ているときは「TSG PRESENTS」と重ならないよう、全体を少し下げる */
 @media (max-width:600px){ #scr-title .title-wrap:has(#btn-install:not([hidden])){padding-top:46px} }
+
+/* ===== 版56：タイミングのくせカード（杉山さん 12-20） ===== */
+.tend-card{width:100%;box-sizing:border-box;margin:2px 0;padding:10px 14px 12px;border-radius:14px;background:rgba(8,18,34,.55);border:1.5px solid rgba(255,255,255,.14);text-align:center}
+.tend-card .tc-h{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap}
+.tend-card .tc-h small{font-size:12px;color:var(--muted);font-weight:700}
+.tend-card .tc-h b{font-family:var(--f-display);font-size:22px;font-weight:900;letter-spacing:.02em}
+.tend-card.early .tc-h b{color:#ffb36b} .tend-card.late .tc-h b{color:#7cc4ff} .tend-card.just .tc-h b{color:#8ee6b0}
+.tend-card .tc-h em{font-style:normal;font-size:12.5px;color:var(--muted)}
+.tc-meter{position:relative;height:30px;margin:8px 4px 2px;border-radius:8px;background:linear-gradient(90deg,rgba(255,179,107,.30),rgba(255,179,107,.06) 38%,rgba(142,230,176,.28) 44%,rgba(142,230,176,.28) 56%,rgba(124,196,255,.06) 62%,rgba(124,196,255,.30))}
+.tc-meter::before{content:"";position:absolute;left:50%;top:3px;bottom:3px;width:2px;margin-left:-1px;background:rgba(255,255,255,.7);border-radius:2px}
+.tc-meter i{position:absolute;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:rgba(255,255,255,.55)}
+.tc-meter .tc-mark{position:absolute;top:-4px;bottom:-4px;width:4px;margin-left:-2px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.45),0 0 10px rgba(255,255,255,.6)}
+.tc-ends{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:700;margin:0 4px}
+.tc-cnt{display:flex;justify-content:center;gap:14px;font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.tc-cnt b{color:var(--ink);font-size:14px}
+.tc-cnt .e b{color:#ffb36b} .tc-cnt .l b{color:#7cc4ff} .tc-cnt .j b{color:#8ee6b0}
+.tc-tip{margin:7px 0 0;font-size:13.5px;line-height:1.55;color:var(--ink);font-weight:700}
 </style>
 
 <svg id="forest" aria-hidden="true" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice"></svg>
@@ -3306,6 +3323,32 @@ function tendency(errs) {
   return { med, ms, text, big: ms >= 70 && errs.length >= 8, parts: parts.length >= 2 ? parts : null, worst: worst && worst.ms >= 30 ? worst : null };
 }
 
+
+// 版56：タイミングのくせカード。errs＝叩いて判定がついた音のずれ（秒・マイナスが早い）。見落とし・余分なタップは入っていない
+const TC_RANGE = 0.12, TC_JUST = 0.03; // メーターの端＝120ms／「ぴったり」と数える幅＝±30ms
+function tendCard(tq, errs) {
+  if (!tq) return '';
+  const med = tq.med, ms = tq.ms;
+  const kind = ms <= 20 ? 'just' : med < 0 ? 'early' : 'late';
+  const word = kind === 'just' ? 'ほぼぴったり' : (ms <= 45 ? '少し' : '') + (kind === 'early' ? '早め' : '遅め');
+  const sub = kind === 'just' ? '' : kind === 'early' ? (ms > 45 ? '走りぎみ' : '') : (ms > 45 ? 'もたりぎみ' : '');
+  const e = errs.filter(x => x.d < -TC_JUST).length, l = errs.filter(x => x.d > TC_JUST).length, j = errs.length - e - l;
+  const pos = d => 50 + Math.max(-1, Math.min(1, d / TC_RANGE)) * 47;
+  const dots = errs.slice(-80).map(x => `<i style="left:${pos(x.d).toFixed(1)}%"></i>`).join('');
+  const tip = kind === 'just'
+    ? 'ずれが小さく、安定しています。この感覚をキープ！'
+    : kind === 'early'
+      ? 'あせって前に出がちです。お手本の声をよく聞いて、拍を「待ってから」叩くつもりで。'
+      : '少し後ろになりがちです。拍の頭を先に感じて、ほんの少し前のめりのつもりで。';
+  return `<div class="tend-card ${kind}">
+    <div class="tc-h"><small>タイミングのくせ</small><b>${word}</b><em>${sub ? sub + '・' : ''}ずれ ${ms}ms</em></div>
+    <div class="tc-meter" aria-hidden="true">${dots}<span class="tc-mark" style="left:${pos(med / 1000).toFixed(1)}%"></span></div>
+    <div class="tc-ends" aria-hidden="true"><span>◀ 早い</span><span>ぴったり</span><span>遅い ▶</span></div>
+    <p class="tc-cnt"><span class="e">早め <b>${e}</b></span><span class="j">ぴったり <b>${j}</b></span><span class="l">遅め <b>${l}</b></span></p>
+    <p class="tc-tip">${tip}</p>
+  </div>`;
+}
+
 /* 技の記録（2026-12-11）：英語タイピングの「学習中→もう少し→覚えた」と同じ考え方。
    1小節をノーミス（全部◎か○・余分なタップなし）で叩けた技は、その戦いで「できた」。
    ちがう戦いで2回「できた」になったら「マスター」（ハードは1回でマスター。ゆっくり練習は「もう少し」まで）。下がることはない */
@@ -3472,7 +3515,7 @@ function showResult(win, info) {
   const r = $('result');
   const tq = tendency(b.errs);
   const statline = `<div class="statline"><span>◎ <b>${st.p}</b></span><span>○ <b>${st.g}</b></span><span>× <b>${st.m + st.x}</b></span><span>最大コンボ <b>${st.maxCombo}</b></span></div>`
-    + (tq ? `<p class="tendency">タイミングのくせ：<b>${tq.text}</b></p>` : '')
+    + tendCard(tq, b.errs)
     + (tq && tq.parts ? `<p class="tend-parts">${tq.parts.map(x => `<span class="${tq.worst && tq.worst.k === x.k ? 'worst' : ''}">${POS_NAME[x.k]} <b>${tendText(x.ms, x.med)}</b></span>`).join('')}</p>`
       + (tq.worst ? `<p class="tip tend-tip">${tq.worst.k === 'on' ? '拍の頭' : tq.worst.k === 'off' ? '「ンタ」の裏' : '16分の「タタ」の2つ目・4つ目'}で${tq.worst.med < 0 ? '早く（つっこみ）' : '遅く（もたり）'}なりがちです。${tq.worst.k === 'on' ? '足で拍をふんで、その足と同時に叩こう。' : tq.worst.k === 'off' ? '足を上げたときに叩く感じで、裏を「ン・タ」と口で言おう。' : '16分は「タ・タ・タ・タ」を同じ間かくで口で言いながら。休みのところも、手は止めずに動かし続けるのがコツ。'}</p>` : '') : '');
   const calibTip = (tq && tq.big)
@@ -3927,7 +3970,7 @@ function showSongResult(info) {
   h += starsHtml(info.sc, true);
   h += `<p class="song-rate">達成率<b>${info.rate}%</b>${info.isNew && info.prevBest !== null ? '<span class="newrec">ベスト更新！</span>' : ''}${!info.isNew ? `（ベスト ${info.prevBest}%）` : ''}</p>`;
   h += `<div class="statline"><span>◎ <b>${st.p}</b></span><span>○ <b>${st.g}</b></span><span>× <b>${st.m + st.x}</b></span><span>最大コンボ <b>${st.maxCombo}</b></span></div>`;
-  if (tq) h += `<p class="tendency">タイミングのくせ：<b>${tq.text}</b></p>`;
+  h += tendCard(tq, b.errs);
   if (info.opened) h += `<div class="unlock song-unlock"><span class="su-icon" aria-hidden="true">♪</span><div><small>この曲の難しさが開いた！</small><b>「${songDiffName(info.opened)}」</b></div><button class="btn" type="button" data-act="song-up" data-diff="${info.opened}">遊ぶ ▶</button></div>`;
   h += `<div class="exp-box"><div class="exp-row"><span>経験値</span><b id="exp-gain">+0</b></div>
     <div class="expbar"><i id="exp-bar" style="width:${expPct(ex.before)}%"></i></div>
