@@ -1,0 +1,20 @@
+{
+  "name": "リズムトレクエスト",
+  "short_name": "リズムクエスト",
+  "description": "リズム譜を見て、お手本と同じリズムをタップしてモンスターをたおす。遊びながらリズム譜が読めるようになる練習ゲーム（ギタースクールTSG）",
+  "lang": "ja",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#0c1422",
+  "theme_color": "#0c1422",
+  "icons": [
+    { "src": "art/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "art/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "art/icons/icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "art/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

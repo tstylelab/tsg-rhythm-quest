@@ -1,7 +1,16 @@
-<title>リズムトレクエスト（ポップ版54）</title>
+<title>リズムトレクエスト（ポップ版55）</title>
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子まで、7つのエリアを旅する。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="art/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="art/icons/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="art/icons/apple-touch-icon-180.png">
+<meta name="theme-color" content="#0c1422">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="リズムトレクエスト">
 <meta name="description" content="リズム譜を見て、お手本と同じリズムをタップしてモンスターをたおす。遊びながらリズム譜が読めるようになる、ギタースクールTSGのリズム練習ゲーム">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1104,6 +1113,20 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
   #scr-title .title-stage .art-box{width:clamp(80px,15vh,150px);height:clamp(80px,15vh,150px)}
   #scr-title .title-stage .art-box.big{width:clamp(110px,22vh,220px);height:clamp(110px,22vh,220px)}
 }
+
+/* ===== 版55：全画面・アプリにする（杉山さん 12-20） ===== */
+#scr-title .title-wrap{position:relative}
+.app-pill{position:absolute;top:calc(env(safe-area-inset-top,0px) + 2px);z-index:5;display:inline-flex;align-items:center;gap:5px;
+  padding:6px 11px;border-radius:999px;border:1.5px solid var(--glass-line);background:var(--glass);color:var(--ink);
+  font:800 12.5px/1 var(--f-body);letter-spacing:.02em;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.28)}
+.app-pill svg{width:15px;height:15px;flex:none}
+.app-pill:active{transform:translateY(1px)}
+#btn-fs{right:4px}
+#btn-install{left:4px}
+.app-pill[hidden]{display:none}
+@media (min-width:900px){ .app-pill{font-size:14px;padding:8px 14px} }
+/* スマホ：「アプリにする」が出ているときは「TSG PRESENTS」と重ならないよう、全体を少し下げる */
+@media (max-width:600px){ #scr-title .title-wrap:has(#btn-install:not([hidden])){padding-top:46px} }
 </style>
 
 <svg id="forest" aria-hidden="true" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice"></svg>
@@ -1113,6 +1136,8 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
   <!-- タイトル -->
   <section id="scr-title" class="screen">
     <div class="title-wrap">
+      <button class="app-pill" id="btn-install" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><span>アプリにする</span></button>
+      <button class="app-pill" id="btn-fs" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg><span>全画面</span></button>
       <p class="eyebrow presents">TSG PRESENTS</p>
       <h1 class="logo" aria-label="リズムトレクエスト"><span class="pop-l five" aria-hidden="true"><span class="k1">リ</span><span class="k2">ズ</span><span class="k3">ム</span><span class="k4">ト</span><span class="k5">レ</span></span><span class="ribbon" aria-hidden="true">クエスト</span></h1>
       <p class="tagline"><span class="nb">遊びながら、</span><span class="nb">リズム譜を見てすぐ叩けるようになる</span></p>
@@ -4480,5 +4505,44 @@ window.__RQ = { PAT, MONSTERS, SAVE, parseAbc, renderNotation, selfCheck: () => 
   VOICE_PACKS, VBUF, BUF, loadVoice, previewVoice, levelOf, expAt, AREAS, startTest, applyPlacement, areaOpen, isRevealed, idxOfArea, bossIdx, guitarBuffer, GTR_VOL,
   TEST_SEQ, TEST_MAX, missDmg, posOf, tendency, techIds, techCount, todayHtml, spellText, persist,
   buildOut, makeBand, bandSlot, bandStyle, BAND_STYLE, epChord, glockNote, muteGtr, guitarUp, bandSting, bandBuf, guitarStrum, bassNote, bassMidi, bandProg, BV, slotT, beatsOf, divOf, SWING, VOICE_GAIN, NORI_AT, SONGS, startSong, SONG_DIFFS };
+})();
+</script>
+
+<script>
+/* 版55：全画面・アプリにする。ゲーム本体とは切り離した小さな仕組み */
+(() => {
+  const fsBtn = document.getElementById('btn-fs'), inBtn = document.getElementById('btn-install');
+  const asApp = () => ['fullscreen', 'standalone', 'minimal-ui'].some(m => matchMedia(`(display-mode: ${m})`).matches) || navigator.standalone === true;
+  const de = document.documentElement;
+  const canFs = !!(de.requestFullscreen || de.webkitRequestFullscreen) && (document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const paint = () => {
+    const app = asApp();
+    fsBtn.hidden = app || !canFs;
+    fsBtn.querySelector('span').textContent = isFs() ? '全画面をやめる' : '全画面';
+    if (app) inBtn.hidden = true;
+  };
+  fsBtn.addEventListener('click', async () => {
+    try {
+      if (isFs()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else await (de.requestFullscreen || de.webkitRequestFullscreen).call(de, { navigationUI: 'hide' });
+    } catch (e) { /* 端末が断ったときは何もしない */ }
+    paint();
+  });
+  document.addEventListener('fullscreenchange', paint);
+  document.addEventListener('webkitfullscreenchange', paint);
+  let ask = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; if (!asApp()) inBtn.hidden = false; });
+  addEventListener('appinstalled', () => { ask = null; inBtn.hidden = true; });
+  inBtn.addEventListener('click', async () => {
+    if (!ask) return;
+    ask.prompt();
+    try { await ask.userChoice; } catch (e) {}
+    ask = null; inBtn.hidden = true;
+  });
+  paint();
+  if ('serviceWorker' in navigator && /^https:/.test(location.protocol)) {
+    addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
 })();
 </script>
