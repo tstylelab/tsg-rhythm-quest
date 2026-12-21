@@ -1,6 +1,6 @@
 <title>リズムトレクエスト</title>
-<meta name="rq-version" content="ポップ版66">
-<meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子まで、7つのエリアを旅する。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
+<meta name="rq-version" content="ポップ版67">
+<meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子まで、9つのエリアを旅する。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="manifest" href="manifest.json">
@@ -908,7 +908,7 @@ body[data-area="a9"], body[data-area="a9"] .scene{background-image:url(art/web/b
 .gear-item.locked img{filter:brightness(0) opacity(.45)}
 .gear-statcard{display:flex;flex-direction:column;gap:6px;align-items:center;padding:10px 12px 8px;border-radius:18px;background:rgba(14,22,40,.72);border:1px solid var(--glass-line);box-sizing:border-box;max-width:100%}
 .gear-stats{display:flex;gap:8px;justify-content:center;width:100%}
-.gstat{position:relative;min-width:88px;padding:6px 12px 7px;border-radius:14px;background:var(--glass);border:1px solid var(--glass-line);text-align:center}
+.gstat{position:relative;box-sizing:border-box;flex:0 1 114px;min-width:0;padding:6px 12px 7px;border-radius:14px;background:var(--glass);border:1px solid var(--glass-line);text-align:center}
 .gstat small{display:block;font-size:12px;font-weight:900;letter-spacing:.04em}
 .gstat b{display:block;font-family:var(--f-display);font-size:26px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;color:#fff}
 .gstat.atk small{color:#ffb38a} .gstat.def small{color:#9fcbff} .gstat.hp small{color:#9be8ad}
@@ -1117,12 +1117,13 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
   #scr-title .logo .pop-l.five{font-size:clamp(48px,9.4vh,110px)}
   #scr-title .logo .ribbon{font-size:clamp(20px,4vh,38px)}
   #scr-title .title-stage .art-box{width:clamp(62px,11vh,130px);height:clamp(62px,11vh,130px)}
-  #scr-title .title-stage .art-box.big{width:clamp(92px,16vh,190px);height:clamp(92px,16vh,190px)}
+  #scr-title .title-stage .art-box.big{width:clamp(92px,16vh,190px);height:clamp(92px,16vh,190px);margin-left:max(-5vw,-20px)}
+  #scr-title .title-stage .art-box:not(:first-child):not(.big){margin-left:max(-7vw,-27px)}
 }
 /* PC：列を広げて、ロゴとモンスターを大きく */
 @media (min-width:900px){
   #app:has(> #scr-title:not([hidden])){max-width:820px}
-  #scr-title .title-stage .art-box{margin-left:-26px}
+  #scr-title .title-stage .art-box,#scr-title .title-stage .art-box:not(:first-child):not(.big){margin-left:-26px}
   #scr-title .title-stage .art-box.big{margin-left:-14px}
   #scr-title .title-wrap > .steps3,#scr-title .title-wrap > .fine,#scr-title .title-wrap > .player-card{max-width:600px}
 }
@@ -2925,6 +2926,12 @@ function applyPlacement(P) {
   SAVE.curArea = t;
   persist();
 }
+(() => { // 版67
+  let top = 0, fixed = false;
+  AREAS.forEach((A, a) => { if (SAVE.open[A.id] || areaCleared(a) || (a > 0 && areaCleared(a - 1))) top = a; });
+  for (let a = 1; a < top; a++) if (!SAVE.open[AREAS[a].id] && !areaCleared(a - 1)) { SAVE.open[AREAS[a].id] = true; SAVE.revealAll[AREAS[a].id] = true; fixed = true; }
+  if (fixed) persist();
+})();
 const HARD_UP = 20;
 const ACCEL_STEP = 2, ACCEL_MAX = 12; // 特技「テンポアップ」：技が変わるたびに+2（最大+12）
 const CROWN = '<svg class="crown" viewBox="0 0 24 24" aria-label="ハードで倒した"><path d="M3 18.5h18l-1.6-10.5-4.6 4.2L12 5.5l-2.8 6.7-4.6-4.2z"/></svg>';
@@ -4215,14 +4222,15 @@ function endTest() {
   const bub = $('b-bubble'); bub.textContent = 'そこまで！ よくがんばったね'; bub.hidden = false;
   setTimeout(() => { if (B === b) showTestResult(P, T); }, 900);
 }
+// {A}＝実際のスタート地点のエリア名（版67：名前を書きこまず、showTestResult で入れる）
 const TEST_SAY = [
-  'まずは「4分の森」から。お手本をまねして、楽しくいこう！',
-  '4分の森は楽勝だね。「8分の草原」から行ってみよう！',
-  '8分の組み合わせもばっちり！ 「裏拍の洞窟」へ行ってみよう！',
-  '裏拍まで初見で読めるとは……！ 「付点とタイの空島」から始めよう！',
-  '付点とタイも読めるのか！ いよいよ16分音符。「16分のからくり街」へ行こう！',
-  '16分まで初見でいけるとは！ 「16分の火山」で、本物のフレーズに挑もう！',
-  'すごい……16分の応用まで読めるとは！ つぎは「ハネて回る遊園地」で、シャッフルと3拍子に挑もう！',
+  'まずは「{A}」から。お手本をまねして、楽しくいこう！',
+  '4分音符は楽勝だね。つぎは「{A}」に行ってみよう！',
+  '8分の組み合わせもばっちり！ つぎは「{A}」に行ってみよう！',
+  '裏拍まで初見で読めるとは……！ 「{A}」から始めよう！',
+  '付点とタイも読めるのか！ いよいよ「{A}」に挑もう！',
+  '16分まで初見でいけるとは！ 「{A}」で、もっと強くなろう！',
+  'すごい……16分の応用まで読めるとは！ 「{A}」で、本物のフレーズに挑もう！',
 ];
 function showTestResult(P, T) {
   const A = AREAS[SAVE.curArea];
@@ -4231,7 +4239,7 @@ function showTestResult(P, T) {
     return `<li><b>Lv.${L}</b><span>${TEST_LV[L]}</span>${st}</li>`;
   }).join('');
   $('result').innerHTML = `<div class="result-card"><div class="rays" aria-hidden="true"></div><h2 class="vic">レベルチェックの結果</h2>
-    <div class="art-box">${ART.golem}</div><p class="say small">「${TEST_SAY[P]}」</p>
+    <div class="art-box">${ART.golem}</div><p class="say small">「${TEST_SAY[P].replace('{A}', A.name)}」</p>
     <ul class="lv-list">${lines}</ul>
     <div class="unlock start"><span class="thumb" style="background-image:url(art/web/${A.bg}.webp)"></span><div><small>あなたのスタート地点</small><b>エリア${A.no}「${A.name}」</b></div></div>
     <p class="tip">${SAVE.curArea > 0 ? '前のエリアも開いています。いつでも戻って遊べます。' : ''}簡単すぎる・難しすぎると感じたら、設定の「レベルチェックをもう一度」でやり直せます。</p>
@@ -4877,7 +4885,7 @@ $('who-ok').addEventListener('click', () => {
   let n = 2; while (PROF.list.some(p => p.id === 'p' + n)) n++;
   const id = 'p' + n;
   // 音合わせ（イヤホンの遅れ）は端末ごとの値なので、新しいプレイヤーにも引きつぐ。レベルチェックからはじまる
-  const seed = { calib: SAVE.calib, songCalibDone: !!(SAVE.setupDone || SAVE.songCalibDone), voice: SAVE.voice, voiceChosen: SAVE.voiceChosen };
+  const seed = { calib: SAVE.calib, calibV: SAVE.calibV, quietMotion: !!SAVE.quietMotion, songCalibDone: !!(SAVE.setupDone || SAVE.songCalibDone), voice: SAVE.voice, voiceChosen: SAVE.voiceChosen };
   try { localStorage.setItem(profKey(id), JSON.stringify(seed)); } catch (e) {}
   PROF.list.push({ id, name }); saveProf(); whoSwitch(id);
 });
