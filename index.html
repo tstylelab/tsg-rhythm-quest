@@ -1,4 +1,4 @@
-<title>リズムトレクエスト（ポップ版59）</title>
+<title>リズムトレクエスト（ポップ版60）</title>
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子まで、7つのエリアを旅する。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1144,6 +1144,10 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
 .tc-cnt b{color:var(--ink);font-size:14px}
 .tc-cnt .e b{color:#ffb36b} .tc-cnt .l b{color:#7cc4ff} .tc-cnt .j b{color:#8ee6b0}
 .tc-tip{margin:7px 0 0;font-size:13.5px;line-height:1.55;color:var(--ink);font-weight:700}
+.tc-cal{margin:7px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted);font-weight:700}
+.cal-card{margin:10px 0 4px;text-align:center} .cal-card .tc-tip{text-align:left} .cal-card .tc-cal{text-align:left}
+.cal-fail{margin:8px 0 0;font-weight:700;color:#ffb36b}
+#setup-retry{margin-top:8px}
 
 /* ===== 版57：横長で幅1000px未満の画面も、曲は「絵が左・譜面が右」の2列に（譜面がはみ出して止まって見えたバグの修正） ===== */
 @media (min-width:700px) and (max-width:999.98px) and (min-aspect-ratio:5/4){
@@ -1198,10 +1202,12 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
     <div class="setup" id="setup-1">
       <p class="eyebrow">はじめる前の準備 1 / 2</p>
       <h2>音合わせ</h2>
-      <p>音の遅れを測ります。クリック音に合わせて、下のボタンを8回タップ（約10秒）。イヤホンで遊ぶ人はつけてから。</p>
+      <p>音の遅れを測ります。「カッ・カッ・カッ・カッ」のあと、「ドン・ドン・ドン…」に合わせて下のボタンを続けて叩きます（約15秒）。<b>音を聞いてから叩くのではなく、手拍子のように音と同時に。</b>イヤホンで遊ぶ人はつけてから。</p>
       <button class="calib-pad" id="setup-pad" type="button"></button>
       <p id="setup-msg" class="setup-msg"></p>
+      <div id="setup-res"></div>
       <button class="btn btn-primary btn-big" id="setup-next1" type="button" hidden>つぎへ</button>
+      <button class="btn" id="setup-retry" type="button" hidden>もう一度測る</button>
       <button class="btn-ghost" id="setup-skip1" type="button">あとで（端末の自動の値を使う）</button>
     </div>
     <div class="setup" id="setup-2" hidden>
@@ -1308,11 +1314,12 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
     <header class="topbar"><button class="btn-ghost" type="button" id="settings-back">◀ 地図</button></header>
     <div class="card">
       <h3>音合わせ（タイミング補正）</h3>
-      <p>スマホやBluetoothイヤホンは、音が少し遅れて聞こえます。ずれを測ると、判定がその端末に合います。◎が出にくいと感じたら測ってください。</p>
+      <p>スマホやBluetoothイヤホンは、音が少し遅れて聞こえます。ずれを測ると、判定がその端末に合います。イヤホンを替えたときや、◎が出にくいと感じたら測ってください。「ドン」に合わせて、手拍子のように音と同時に叩きます（約15秒）。</p>
       <p>いまの補正：<b id="calib-val"></b></p>
-      <div class="calib-pad" id="calib-pad" hidden><div>クリック音に合わせてタップ<b id="calib-count">0 / 8</b></div></div>
+      <div class="calib-pad" id="calib-pad" hidden></div>
+      <div id="calib-res"></div>
       <div class="row">
-        <button class="btn btn-primary" type="button" id="btn-calib">ずれを測る（8回タップ）</button>
+        <button class="btn btn-primary" type="button" id="btn-calib">ずれを測る（約15秒）</button>
         <button class="btn" type="button" id="calib-minus">−10ms</button>
         <button class="btn" type="button" id="calib-plus">＋10ms</button>
         <button class="btn" type="button" id="calib-auto">自動に戻す</button>
@@ -3398,7 +3405,7 @@ function tendCard(tq, errs) {
     <div class="tc-meter" aria-hidden="true">${dots}<span class="tc-mark" style="left:${pos(med / 1000).toFixed(1)}%"></span></div>
     <div class="tc-ends" aria-hidden="true"><span>◀ 早い</span><span>ぴったり</span><span>遅い ▶</span></div>
     <p class="tc-cnt"><span class="e">早め <b>${e}</b></span><span class="j">ぴったり <b>${j}</b></span><span class="l">遅め <b>${l}</b></span></p>
-    <p class="tc-tip">${tip}</p>
+    <p class="tc-tip">${tip}</p>${!tq.big && SAVE.calibV !== 2 ? `<p class="tc-cal">🎧 ${SAVE.calib === null ? 'まだ音合わせをしていません。' : '音合わせの測り方が新しく、より正確になりました。'}測ると判定がこの端末に合います。 <button class="btn-ghost small" type="button" data-act="calib">音合わせをする</button></p>` : ''}
   </div>`;
 }
 
@@ -4348,8 +4355,8 @@ function renderDex() {
 /* ========== 設定：タイミング補正（リズムトレーナーと同じ考え方） ========== */
 // 音合わせ：1秒おきのクリックに8回タップ → 最初の2回を捨てて中央値＝この端末の遅れ。
 // 設定画面と「冒険のまえの準備」画面の両方から使うので、画面ごとの表示は ui（start/progress/end）で渡す
-const calib = { on: false, timer: 0, next: 0, clicks: [], deltas: [], ui: null };
-const CALIB_TAPS = 8, CALIB_INT = 1.0, CALIB_MAX = 0.7;
+const calib = { on: false, timer: 0, next: 0, deltas: [], ui: null };
+const CALIB_TAPS = 16, CALIB_INT = 0.6, CALIB_MAX = 0.7; // 版60：テンポ100で16回（前はテンポ60で8回）
 function median(a) { const s = a.slice().sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : null; }
 function fmtCalib(v) { return `${v >= 0 ? '＋' : '－'}${Math.abs(Math.round(v * 1000))}ms`; }
 function renderSettings() {
@@ -4364,48 +4371,128 @@ function renderSettings() {
   renderVoices();
 }
 const SETTINGS_UI = {
-  start() { $('calib-pad').hidden = false; $('calib-count').textContent = `0 / ${CALIB_TAPS}`; $('btn-calib').textContent = '測るのをやめる'; },
-  progress(n) { $('calib-count').textContent = `${n} / ${CALIB_TAPS}`; },
-  end() { $('calib-pad').hidden = true; $('btn-calib').textContent = 'ずれを測る（8回タップ）'; renderSettings(); },
+  start() { $('calib-pad').hidden = false; $('calib-pad').innerHTML = CAL_WAIT_HTML; $('calib-res').innerHTML = ''; $('btn-calib').textContent = '測るのをやめる'; },
+  phase() { $('calib-pad').innerHTML = `<div>ドンに合わせて叩こう<b id="calib-count">0 / ${CALIB_TAPS}</b></div>`; },
+  progress(n) { const el = $('calib-count'); if (el) el.textContent = `${n} / ${CALIB_TAPS}`; },
+  end(res) {
+    $('calib-pad').hidden = true; $('btn-calib').textContent = 'ずれを測る（約15秒）';
+    $('calib-res').innerHTML = !res ? '' : res.fail ? `<p class="cal-fail">${CAL_FAIL}</p>` : calibCard(res);
+    renderSettings();
+  },
 };
+// 版60：音合わせの音。曲と同じ通り道（postOut）に出す（声用の圧縮は先読みで少し遅れるので通さない）
+const CAL_COUNT = 4, CAL_BEATS = 22, CAL_SKIP = 2; // カウント4つ → 「ドン」を22拍（そのうち16回叩けば終わり。最初の2回は計算に使わない）
+const CAL_WAIT_HTML = '<div>カッ・カッ・カッ・カッ のあと、ドンに合わせて<b>よく聴いて…</b></div>';
+const CAL_FAIL = 'うまく測れませんでした（叩いた回数が少なすぎました）。「ドン」に合わせて、続けて叩いてください。';
+let calNoise = null;
+function calNoiseBuf() {
+  if (calNoise && calNoise.sampleRate === ctx.sampleRate) return calNoise;
+  const n = Math.floor(ctx.sampleRate * 0.06), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  return (calNoise = b);
+}
+function calNoiseHit(t, type, freq, q, gain, dur) {
+  const sN = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+  sN.buffer = calNoiseBuf(); f.type = type; f.frequency.value = freq; if (q) f.Q.value = q;
+  g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  sN.connect(f); f.connect(g); g.connect(postOut); sN.start(t); sN.stop(t + dur + 0.02);
+}
+function calDrum(t) { // 「ドン」：低い胴の音＋はっきりした打撃音（スマホの小さなスピーカーでも、立ち上がりが聞こえるように）
+  const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine';
+  o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(70, t + 0.14);
+  g.gain.setValueAtTime(0.28, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+  o.connect(g); g.connect(postOut); o.start(t); o.stop(t + 0.24);
+  calNoiseHit(t, 'bandpass', 1400, 0.9, 0.42, 0.03);
+}
+function calHat(t) { calNoiseHit(t, 'highpass', 7000, 0, 0.07, 0.03); } // 裏の小さな「チッ」（拍の間を感じやすく、先回りしすぎないように）
+function calStick(t, accent) { // カウントの「カッ」
+  const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = accent ? 2100 : 1600;
+  g.gain.setValueAtTime(accent ? 0.22 : 0.16, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.03);
+  o.connect(g); g.connect(postOut); o.start(t); o.stop(t + 0.04);
+}
 function startCalib(ui) {
   const c = resumeAudio();
-  calib.on = true; calib.clicks = []; calib.deltas = []; calib.ui = ui;
-  calib.next = c.currentTime + 0.6;
+  clearInterval(calib.timer);
+  Object.assign(calib, { on: true, deltas: [], ui, last: -9, n: 0, shownGo: false });
+  calib.t0 = c.currentTime + 0.7;
+  calib.go = calib.t0 + CAL_COUNT * CALIB_INT; // 叩き始める拍（「ドン」の1つめ）
+  calib.end = calib.go + (CAL_BEATS - 1) * CALIB_INT;
+  calib.next = calib.t0;
   ui.start();
-  calib.timer = setInterval(() => {
-    while (calib.next < ctx.currentTime + 0.2) {
-      const t = calib.next, o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'square'; o.frequency.value = 1100;
-      g.gain.setValueAtTime(0.4, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
-      o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.06);
-      calib.clicks.push(t); calib.next += CALIB_INT;
-    }
-    clkSample();
-  }, 25);
+  calib.timer = setInterval(calTick, 25);
+}
+function calTick() {
+  if (!calib.on) return;
+  const now = ctx.currentTime;
+  while (calib.next < now + 0.2 && calib.n < CAL_COUNT + CAL_BEATS) {
+    const t = calib.next, i = calib.n;
+    if (i < CAL_COUNT) calStick(t, i === 0);
+    else { calDrum(t); if (i < CAL_COUNT + CAL_BEATS - 1) calHat(t + CALIB_INT / 2); }
+    calib.n++; calib.next += CALIB_INT;
+  }
+  clkSample();
+  // 「叩こう」の表示は、カウントの4つめ（叩き始める1拍前）。叩く拍ちょうどに画面を変えない（画面に合わせて叩かないように）
+  if (!calib.shownGo && now >= calib.go - CALIB_INT) { calib.shownGo = true; if (calib.ui && calib.ui.phase) calib.ui.phase(); }
+  if (now > calib.end + 0.5) endCalib(true); // 叩くのが途中で止まっても、リズムが終わったらそこまでで計算
 }
 function calibTap(at) {
   if (!calib.on) return;
   const t = (typeof at === 'number' && isFinite(at)) ? at : ctx.currentTime; // 版59：タップした瞬間の時刻
-  let best = null, ba = Infinity;
-  calib.clicks.forEach(c => { const a = Math.abs(t - c); if (a < ba) { ba = a; best = c; } });
-  if (best === null) return;
-  calib.deltas.push(t - best);
+  if (t < calib.go - CALIB_INT / 2) return; // カウント中のタップは数えない
+  if (t - calib.last < 0.12) return; // 二度押し
+  calib.last = t;
+  const k = Math.round((t - calib.go) / CALIB_INT);
+  calib.deltas.push(t - (calib.go + k * CALIB_INT)); // いちばん近い「ドン」とのずれ（−0.3〜＋0.3秒。大きな遅れは計算で戻す）
   if (calib.ui) calib.ui.progress(calib.deltas.length);
   if (calib.deltas.length >= CALIB_TAPS) endCalib(true);
 }
+// ずれの計算：拍の周期の上で平均の位置を出し（−0.12〜＋0.48秒として読む）→ 外れ値を除く → 真ん中6割の平均
+function calEstimate(ds, I) {
+  const w = 2 * Math.PI / I; let sx = 0, sy = 0;
+  ds.forEach(d => { sx += Math.cos(w * d); sy += Math.sin(w * d); });
+  let ph = Math.atan2(sy, sx) / w;
+  if (ph < -0.12) ph += I; // 平均で0.12秒以上「早い」のは不自然 → 大きな遅れ（Bluetoothなど）として読む
+  const un = ds.map(d => { let x = d; while (x - ph > I / 2) x -= I; while (x - ph < -I / 2) x += I; return x; });
+  const m = median(un), mad = median(un.map(x => Math.abs(x - m))) * 1.4826;
+  const kept = un.filter(x => Math.abs(x - m) <= Math.max(0.06, 2.5 * mad)).sort((x, y) => x - y);
+  const lo = Math.floor(kept.length * 0.2), hi = Math.max(lo + 1, Math.ceil(kept.length * 0.8)), mid = kept.slice(lo, hi);
+  const est = mid.reduce((x, y) => x + y, 0) / mid.length;
+  const sd = kept.length > 1 ? Math.sqrt(kept.reduce((x, y) => x + (y - est) ** 2, 0) / (kept.length - 1)) : 1;
+  return { est, sd, kept, n: kept.length, all: un.length };
+}
 function endCalib(save) {
   clearInterval(calib.timer); calib.on = false;
-  let est = null;
+  let res = null;
   if (save) {
-    const raw = calib.deltas.slice(2);
-    const m0 = median(raw);
-    const folded = raw.map(d => { let x = d; while (x - m0 > CALIB_INT / 2) x -= CALIB_INT; while (x - m0 < -CALIB_INT / 2) x += CALIB_INT; return x; });
-    const e = median(folded);
-    if (e !== null && isFinite(e)) { SAVE.calib = Math.max(-CALIB_MAX, Math.min(CALIB_MAX, e)); persist(); est = SAVE.calib; }
+    const ds = calib.deltas.slice(CAL_SKIP);
+    if (ds.length >= 8) {
+      res = calEstimate(ds, CALIB_INT);
+      res.est = Math.max(-CALIB_MAX, Math.min(CALIB_MAX, res.est));
+      res.q = res.sd <= 0.03 ? 'good' : res.sd <= 0.055 ? 'ok' : 'rough';
+      res.react = res.est - outLat() >= 0.14;
+      SAVE.calib = res.est; SAVE.calibV = 2; persist();
+    } else res = { fail: true };
   }
   const ui = calib.ui; calib.ui = null;
-  if (ui) ui.end(est);
+  if (ui) ui.end(res);
+}
+// 結果：叩いたタイミングのそろい方（点＝1回ずつのずれを、測った値を真ん中にして並べる）
+function calibCard(res) {
+  const sdMs = Math.round(res.sd * 1000), estMs = Math.round(res.est * 1000);
+  const word = res.q === 'good' ? 'とてもそろっています' : res.q === 'ok' ? 'だいたいそろっています' : 'ばらつきがあります';
+  const pos = d => 50 + Math.max(-1, Math.min(1, d / 0.1)) * 47;
+  const dots = res.kept.map(x => `<i style="left:${pos(x - res.est).toFixed(1)}%"></i>`).join('');
+  let msg = estMs >= 20 ? `この端末では、音が約${estMs}ms遅れて聞こえていました。判定をそれに合わせました。`
+    : estMs <= -20 ? `音より約${-estMs}ms早めに叩いていました。判定をそれに合わせました。`
+    : 'この端末の遅れはほとんどありませんでした。このまま遊べます。';
+  if (res.q === 'rough') msg += ' 叩くタイミングがばらついたので、もう一度測ると、より正確になります。';
+  const react = res.react ? '<p class="tc-cal">※ 遅れが大きめです。Bluetoothイヤホンなら、このままでOKです。そうでなければ、音を聞いてから叩いていたかもしれません。手拍子のように音と同時に叩くつもりで、もう一度測ってみてください。</p>' : '';
+  return `<div class="tend-card cal-card ${res.q === 'rough' ? 'early' : 'just'}">
+    <div class="tc-h"><small>叩いたタイミングのそろい方</small><b>${word}</b><em>ばらつき ±${sdMs}ms</em></div>
+    <div class="tc-meter" aria-hidden="true">${dots}</div>
+    <div class="tc-ends" aria-hidden="true"><span>◀ 早い</span><span>測った値</span><span>遅い ▶</span></div>
+    <p class="tc-tip">${msg}</p>${react}
+  </div>`;
 }
 $('btn-calib').addEventListener('click', () => { if (calib.on) endCalib(false); else startCalib(SETTINGS_UI); });
 $('calib-pad').addEventListener('pointerdown', e => { e.preventDefault(); calibTap(evTime(e)); });
@@ -4427,7 +4514,7 @@ $('btn-retest').addEventListener('click', () => { resumeAudio(); loadSounds(); s
 /* ========== 冒険のまえの準備（音合わせ → レベルの質問）。最初の1回だけ自動で出る ========== */
 function resetSetupPad() {
   $('setup-pad').innerHTML = '<div>ここをタップして始める<b>音合わせ</b></div>';
-  $('setup-msg').textContent = ''; $('setup-next1').hidden = true;
+  $('setup-msg').textContent = ''; $('setup-next1').hidden = true; $('setup-retry').hidden = true; $('setup-res').innerHTML = ''; $('setup-skip1').hidden = false;
 }
 function showSetup(step) {
   show('setup');
@@ -4435,15 +4522,14 @@ function showSetup(step) {
   if (step === 1) resetSetupPad();
 }
 const SETUP_UI = {
-  start() { $('setup-pad').innerHTML = `<div>クリック音に合わせてタップ<b id="setup-count">0 / ${CALIB_TAPS}</b></div>`; $('setup-msg').textContent = ''; },
+  start() { $('setup-pad').innerHTML = CAL_WAIT_HTML; $('setup-msg').textContent = ''; $('setup-res').innerHTML = ''; $('setup-next1').hidden = true; $('setup-retry').hidden = true; },
+  phase() { $('setup-pad').innerHTML = `<div>ドンに合わせて叩こう<b id="setup-count">0 / ${CALIB_TAPS}</b></div>`; },
   progress(n) { const el = $('setup-count'); if (el) el.textContent = `${n} / ${CALIB_TAPS}`; },
-  end(est) {
-    if (est === null) { resetSetupPad(); return; }
-    $('setup-pad').innerHTML = `<div>音合わせ完了<b>${fmtCalib(est)}</b></div>`;
-    $('setup-msg').textContent = est >= 0.02
-      ? `この端末では、音が約${Math.round(est * 1000)}ms遅れて聞こえていました。判定をそれに合わせました。`
-      : 'この端末の遅れはほとんどありませんでした。このまま遊べます。';
-    $('setup-next1').hidden = false; $('setup-next1').focus({ preventScroll: true });
+  end(res) {
+    if (!res || res.fail) { resetSetupPad(); if (res) $('setup-msg').textContent = CAL_FAIL; return; }
+    $('setup-pad').innerHTML = `<div>音合わせ完了<b>${fmtCalib(res.est)}</b></div>`;
+    $('setup-res').innerHTML = calibCard(res);
+    $('setup-next1').hidden = false; $('setup-retry').hidden = false; $('setup-skip1').hidden = true; $('setup-next1').focus({ preventScroll: true }); // 測り終わったら「あとで」は隠す
   },
 };
 function setupPadPress(at) {
@@ -4457,6 +4543,7 @@ function afterSetup1() {
   showSetup(2);
 }
 $('setup-skip1').addEventListener('click', afterSetup1);
+$('setup-retry').addEventListener('click', () => { if (!calib.on) startCalib(SETUP_UI); }); // 版60
 $('setup-next1').addEventListener('click', afterSetup1);
 // 準備2：腕試し（おすすめ）か、自分で選ぶ（0＝はじめて／1＝4分・8分なら読める／2＝裏拍も読める）
 $('btn-test').addEventListener('click', () => { resumeAudio(); loadSounds(); startTest(); });
