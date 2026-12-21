@@ -1,5 +1,5 @@
 <title>リズムトレクエスト</title>
-<meta name="rq-version" content="ポップ版63">
+<meta name="rq-version" content="ポップ版64">
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子まで、7つのエリアを旅する。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -946,8 +946,10 @@ body[data-area="a7"], body[data-area="a7"] .scene{background-image:url(art/web/b
 .song-soon span{display:block}
 .song-note{font-size:12px;color:var(--muted);line-height:1.7;margin:0;padding-left:1.1em}
 /* 版34：動線（タイトル・地図の入口、難しさの鍵、つぎの曲） */
-.title-songs{display:inline-flex;flex-direction:column;align-items:center;gap:1px;margin-top:-6px;padding:10px 28px;font-size:17px;border-radius:16px}
-.title-songs small{font-size:11.5px;font-weight:700;color:var(--muted)}
+/* 版64：トップの2つの入口（リズムトレ／曲で演奏）は同じ大きさで横に並べる */
+.title-modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(560px,100%);margin:0 auto}
+.title-modes .tm-btn{width:100%;min-height:64px;padding:12px 8px;font-size:clamp(15px,4.3vw,21px);letter-spacing:.03em;line-height:1.3;display:flex;align-items:center;justify-content:center;text-align:center}
+.title-modes .tm-songs{color:#fff;background:linear-gradient(180deg,#9b7bff,#6a48e0 55%,#5534c4);border:1px solid #d6c8ff;box-shadow:0 5px 0 #3b2490,0 10px 24px rgba(80,50,200,.35),inset 0 1px 0 rgba(255,255,255,.4)}
 .song-entry{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:10px 14px;text-align:left;cursor:pointer;color:#fff;font:inherit;background:linear-gradient(135deg,rgba(255,214,102,.20),rgba(46,74,120,.92) 55%,rgba(18,30,52,.95))}
 .song-entry .se-faces{display:flex;flex:none}
 .song-entry .se-faces img{width:44px;height:44px;border-radius:50%;object-fit:contain;background:rgba(255,248,225,.92);border:2px solid #fff3c4;margin-left:-12px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
@@ -1198,8 +1200,10 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
       <div class="title-stage" id="title-lineup"></div>
       <button class="who-btn" id="btn-who" type="button"></button>
       <div class="player-card frame" id="title-player" hidden></div>
-      <button class="btn-fight" id="btn-start" type="button">リズムの冒険に出る</button>
-      <button class="btn title-songs" id="btn-title-songs" type="button">♪ 曲で演奏する</button>
+      <div class="title-modes">
+        <button class="btn-fight tm-btn" id="btn-start" type="button">リズムトレ開始</button>
+        <button class="btn-fight tm-btn tm-songs" id="btn-title-songs" type="button">♪ 曲で演奏する</button>
+      </div>
       <p class="steps-h">遊び方</p>
       <div class="steps3">
         <button class="step" type="button" data-how="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><b>① お手本を<wbr>聴く</b><span class="more">くわしく</span></button>
@@ -1270,7 +1274,7 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
     <div class="area-banner frame">
       <p class="eyebrow">曲で演奏</p>
       <h2>歌に合わせて叩こう</h2>
-      <details class="song-how"><summary>遊び方をくわしく</summary><ul class="song-note"><li>「ふつう」は洞窟の主、「むずかしい」は空島の主を倒すと開きます（レベルチェックで先のエリアから始めた人は、はじめから開いています）</li><li>叩いても音は鳴りません。曲だけが流れます</li><li>うまく叩くとノリゲージがたまって、相手が踊り出します。ミスしても減りません</li><li>サビはフィーバー！ 点数が2倍になります</li><li>イヤホンかスピーカーで、音を出して遊んでください</li></ul></details>
+      <details class="song-how"><summary>遊び方をくわしく</summary><ul class="song-note"><li>「ふつう」はエリア3のボス、「むずかしい」はエリア4のボスを倒すと開きます（レベルチェックで先のエリアから始めた人は、はじめから開いています）</li><li>叩いても音は鳴りません。曲だけが流れます</li><li>うまく叩くとノリゲージがたまって、相手が踊り出します。ミスしても減りません</li><li>サビはフィーバー！ 点数が2倍になります</li><li>イヤホンかスピーカーで、音を出して遊んでください</li></ul></details>
       <p class="song-new" id="song-new" hidden></p>
     </div>
     <p class="song-loading" id="song-loading" aria-live="polite"></p>
@@ -1682,24 +1686,24 @@ Object.assign(PAT, {
   g14: { name: '休み＋付点2分', yomi: 'ンンタアアアアア', abc: 'z2 c6' },
 });
 const AREAS = [
-  { id: 'a1', no: 1, name: '4分の森', bg: 'bg_forest', boss: '森の主', stage: 'ステージ0・1',
-    desc: '4分・2分・8分音符と休符。森の主「カチコチ大樹」が待っている。' },
-  { id: 'a2', no: 2, name: '8分の草原', bg: 'bg_meadow', boss: '草原の主', stage: 'ステージ2',
-    desc: '「タタ」「タアタタ」……8分音符の組み合わせ。草原の主「ブンブンミル」が風を起こしている。' },
-  { id: 'a3', no: 3, name: '裏拍の洞窟', bg: 'bg_cave', boss: '洞窟の主', stage: 'ステージ3',
-    desc: '「ンタ ンタ」と、拍の裏から入るリズム。洞窟の主「ウラドラゴン」が眠っている。' },
+  { id: 'a1', no: 1, name: '4分音符', bg: 'bg_forest', boss: 'ボス', stage: 'ステージ0・1',
+    desc: '4分・2分・8分音符と休符。ボス「カチコチ大樹」が待っている。' },
+  { id: 'a2', no: 2, name: '8分音符', bg: 'bg_meadow', boss: 'ボス', stage: 'ステージ2',
+    desc: '「タタ」「タアタタ」……8分音符の組み合わせ。ボス「ブンブンミル」が風を起こしている。' },
+  { id: 'a3', no: 3, name: '裏拍', bg: 'bg_cave', boss: 'ボス', stage: 'ステージ3',
+    desc: '「ンタ ンタ」と、拍の裏から入るリズム。ボス「ウラドラゴン」が眠っている。' },
   // 2026-12-11 追加
-  { id: 'a4', no: 4, name: '付点とタイの空島', bg: 'bg_sky', boss: '空島の主', stage: 'ステージ4・5',
-    desc: '「タアアタ」とはねる付点と、音をつなぐタイ。空島の主「ノビクジラ」が雲の海を泳いでいる。' },
-  { id: 'a5', no: 5, name: '16分のからくり街', bg: 'bg_clockwork', boss: '街の主', stage: 'ステージ6',
-    desc: '「タタタタ」……1拍に4つの16分音符。からくり街の主「ボンボンドケイ」が時を刻んでいる。' },
-  { id: 'a6', no: 6, name: '16分の火山', bg: 'bg_volcano', boss: '火山の主', stage: 'ステージ6・11',
-    desc: 'ソロ・ランやシンコペーション。本物の曲に出てくる16分のフレーズ。火山の主「マグマグマ」がほえている。' },
+  { id: 'a4', no: 4, name: '付点とタイ', bg: 'bg_sky', boss: 'ボス', stage: 'ステージ4・5',
+    desc: '「タアアタ」とはねる付点と、音をつなぐタイ。ボス「ノビクジラ」が雲の海を泳いでいる。' },
+  { id: 'a5', no: 5, name: '16分音符', bg: 'bg_clockwork', boss: 'ボス', stage: 'ステージ6',
+    desc: '「タタタタ」……1拍に4つの16分音符。ボス「ボンボンドケイ」が時を刻んでいる。' },
+  { id: 'a6', no: 6, name: '16分応用', bg: 'bg_volcano', boss: 'ボス', stage: 'ステージ6・11',
+    desc: 'ソロ・ランやシンコペーション。本物の曲に出てくる16分のフレーズ。ボス「マグマグマ」がほえている。' },
   // 2026-12-11 ポップ版7
-  { id: 'a7', no: 7, name: 'ハネて回る遊園地', short: '遊園地', bg: 'bg_park', boss: '遊園地の主', stage: 'ステージ7・9',
-    desc: '「タッ・タ」とハネるシャッフルと、1・2・3で回る3拍子。遊園地の主「カンランシャキング」が観覧車を回している。' },
+  { id: 'a7', no: 7, name: 'シャッフルと3拍子', bg: 'bg_park', boss: 'ボス', stage: 'ステージ7・9',
+    desc: '「タッ・タ」とハネるシャッフルと、1・2・3で数える3拍子。ボス「カンランシャキング」が観覧車を回している。' },
 ];
-const NEXT_TEASER = { no: 8, name: 'ハネる16分と12/8の……（準備中）', desc: '16分のシャッフル・12/8拍子・3連符のエリアは準備中です。' };
+const NEXT_TEASER = { no: 8, name: '16分のシャッフル・12/8拍子（準備中）', desc: '16分のシャッフル・12/8拍子・3連符のエリアは準備中です。' };
 
 /* ========== モンスター ========== */
 const MONSTERS = [
@@ -1730,7 +1734,7 @@ const MONSTERS = [
   { id: 'boss', area: 0, name: 'カチコチ大樹', bpm: 80, mode: 'rush', kill: 10, boss: true,
     moves: ['q4', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12'],
     skill: 'お手本なし', skillText: 'お手本なし。1小節ごとにリズムが変わる。「つぎ ▶」の段の譜面を先読みしよう！',
-    flavor: '4分の森の主。体がメトロノームになっていて、千年のあいだ森の拍を刻み続けている。',
+    flavor: 'エリア1のボス。体がメトロノームになっていて、千年のあいだ森の拍を刻み続けている。',
     teach: 'エリア1の総まとめ（初見）',
     say: { appear: '……カチ……コチ……。森の拍を乱すのは、そなたか', lose: '見事……そなたの拍、確かに森に響いた', win: '拍が揺れておるぞ。出直してまいれ' } },
   // ---- エリア2「8分の草原」（ステージ2：8分音符の組み合わせ） ----
@@ -1761,7 +1765,7 @@ const MONSTERS = [
   { id: 'bunbunmill', area: 1, name: 'ブンブンミル', bpm: 90, mode: 'rush', kill: 10, boss: true,
     moves: ['e0', 'e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'e8', 'e9', 'p11'],
     skill: 'お手本なし', skillText: 'お手本なし。1小節ごとにリズムが変わる。「つぎ ▶」の段の譜面を先読みしよう！',
-    flavor: '8分の草原の主。羽根がひと回りするたびに、8分音符の風が草原を吹きぬける。',
+    flavor: 'エリア2のボス。羽根がひと回りするたびに、8分音符の風が草原を吹きぬける。',
     teach: 'エリア2の総まとめ（初見）',
     say: { appear: 'ブーン……ブーン……。わが風の拍子に、ついてこられるか', lose: '見事だ……風がおまえを祝福している', win: '風に吹き飛ばされたな。もう一度来るがいい' } },
   // ---- エリア3「裏拍の洞窟」（ステージ3：裏拍） ----
@@ -1792,7 +1796,7 @@ const MONSTERS = [
   { id: 'uradragon', area: 2, name: 'ウラドラゴン', bpm: 85, mode: 'rush', kill: 10, boss: true,
     moves: ['u1', 'u2', 'u3', 'u4', 'u5', 'u6', 'u7', 'u8', 'u9', 'u10', 'u11', 'u12', 'u13'],
     skill: 'お手本なし', skillText: 'お手本なし。1小節ごとにリズムが変わる。「つぎ ▶」の段の譜面を先読みしよう！',
-    flavor: '裏拍の洞窟の主。体じゅうの水晶が、裏拍に合わせて光る。',
+    flavor: 'エリア3のボス。体じゅうの水晶が、裏拍に合わせて光る。',
     teach: 'エリア3の総まとめ（初見）',
     say: { appear: '……グルル。表しか知らぬ者よ、裏の世界へようこそ', lose: '……見事。おまえの裏拍、水晶に刻んでおこう', win: 'グルル……表に逃げたな。裏で待っておるぞ' } },
   // ---- エリア4「付点とタイの空島」（ステージ4：付点・ステージ5：タイ） ----
@@ -1823,7 +1827,7 @@ const MONSTERS = [
   { id: 'nobikujira', area: 3, name: 'ノビクジラ', bpm: 80, mode: 'rush', kill: 10, boss: true,
     moves: ['d1', 'd2', 'd3', 'd5', 'd6', 'd7', 'd8', 'd9', 'd10', 'd11', 'd12', 'd13', 't1', 't2', 't3', 't4', 't5', 't6', 't7', 't8', 't9'],
     skill: 'お手本なし', skillText: 'お手本なし。1小節ごとにリズムが変わる。「つぎ ▶」の段の譜面を先読みしよう！',
-    flavor: '付点とタイの空島の主。背中に島をのせて雲の海を泳ぐ。ひと声「ブオーーーー」と鳴くと、空じゅうの音がつながる。',
+    flavor: 'エリア4のボス。背中に島をのせて雲の海を泳ぐ。ひと声「ブオーーーー」と鳴くと、空じゅうの音がつながる。',
     teach: 'エリア4の総まとめ（初見）',
     say: { appear: '……ブオーーーー。音をつなぐ者よ、わが歌の長さを読めるか', lose: '見事……おまえの拍は、雲の果てまでつながった', win: 'ブオー……音が途切れておるぞ。もう一度、空へ来い' } },
   // ---- エリア5「16分のからくり街」（ステージ6：16分音符 入門）。ハードは+10 ----
@@ -1854,7 +1858,7 @@ const MONSTERS = [
   { id: 'bonbondokei', area: 4, name: 'ボンボンドケイ', bpm: 64, mode: 'rush', kill: 10, boss: true, hardUp: 10,
     moves: ['s0', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's12', 's13', 's14', 's15'],
     skill: 'お手本なし', skillText: 'お手本なし。1小節ごとにリズムが変わる。「つぎ ▶」の段の譜面を先読みしよう！',
-    flavor: 'からくり街の主。街じゅうの歯車は、この大時計の16分の刻みで動いている。',
+    flavor: 'エリア5のボス。街じゅうの歯車は、この大時計の16分の刻みで動いている。',
     teach: 'エリア5の総まとめ（初見）',
     say: { appear: '……ボーン、ボーン。わが16分の刻み、乱すことは許さぬ', lose: '見事……今日からおまえの刻みで、街を動かそう', win: 'ボーン……刻みが乱れておる。出直してまいれ' } },
   // ---- エリア6「16分の火山」（ステージ6の後半・ステージ11：16分音符 応用）。ハードは+10 ----
@@ -1885,7 +1889,7 @@ const MONSTERS = [
   { id: 'magumaguma', area: 5, name: 'マグマグマ', bpm: 64, mode: 'rush', kill: 10, boss: true, hardUp: 10,
     moves: ['s11', 's14', 's15', 'h2', 'h3', 'h6', 'h7', 'h8', 'h9', 'h10', 'h11', 'h12', 'h13', 'h14', 'h15', 'h16', 'h17', 'h18', 'h19', 'h20', 'h21', 'h22', 'h23', 'h24', 'h25', 'h26'],
     skill: 'お手本なし', skillText: 'お手本なし。1小節ごとにリズムが変わる。「つぎ ▶」の段の譜面を先読みしよう！',
-    flavor: '16分の火山の主。マグマの体に、大きな石の太鼓をさげている。この太鼓が鳴ると、火山が16分で噴き上がる。',
+    flavor: 'エリア6のボス。マグマの体に、大きな石の太鼓をさげている。この太鼓が鳴ると、火山が16分で噴き上がる。',
     teach: 'エリア6の総まとめ（初見）',
     say: { appear: 'グオオオ……！ わが16分の太鼓、受けてみよ！', lose: '見事……おまえのリズム、火山の底まで響いたぞ', win: 'グオオ……リズムが冷えておるぞ。燃やし直してこい' } },
   // ---- エリア7「ハネて回る遊園地」（ステージ7：8分音符のシャッフル・ステージ9：3拍子） ----
@@ -1916,7 +1920,7 @@ const MONSTERS = [
   { id: 'kanranshaking', area: 6, name: 'カンランシャキング', bpm: 86, mode: 'rush', kill: 10, boss: true,
     moves: ['w6', 'w9', 'w10', 'w11', 'w12', 'v13', 'v14', 'v16', 'v17', 'v20', 'v21'],
     skill: 'お手本なし', skillText: 'お手本なし。1小節ごとにリズムが変わり、4拍子と3拍子が入れかわる（どちらもハネる）。「つぎ ▶」の段で、拍の数も先読みしよう！',
-    flavor: 'ハネて回る遊園地の主。観覧車の体をゆらして、園じゅうの乗り物をハネるリズムで回している。',
+    flavor: 'エリア7のボス。観覧車の体をゆらして、園じゅうの乗り物をハネるリズムで回している。',
     teach: 'エリア7の総まとめ（初見）',
     say: { appear: 'ようこそ、わが遊園地へ！ 4つで回るか、3つで回るか……見きわめてみよ！', lose: '見事！ 今日からおまえのリズムで、観覧車を回そう', win: 'ハッハッハ！ 回る数をまちがえたな。また遊びにまいれ' } },
 ];
@@ -3903,7 +3907,7 @@ function renderSongs() {
 }
 $('song-list').addEventListener('click', e => {
   const lk = e.target.closest('button[data-lock]');
-  if (lk) { const d = lk.dataset.lock, A = AREAS[SONG_LOCK[d]]; $('song-loading').textContent = `「${songDiffName(d)}」は、この曲の「${songDiffName(SONG_PREV[d])}」でランクB（70%）か、${A.boss}を倒すと開きます。`; return; }
+  if (lk) { const d = lk.dataset.lock, A = AREAS[SONG_LOCK[d]]; $('song-loading').textContent = `「${songDiffName(d)}」は、この曲の「${songDiffName(SONG_PREV[d])}」でランクB（70%）か、エリア${A.no}のボスを倒すと開きます。`; return; }
   const b = e.target.closest('button[data-song]'); if (!b || b.disabled) return;
   startSong(b.dataset.song, b.dataset.diff);
 });
@@ -4783,7 +4787,7 @@ function renderTitle() {
   $('btn-who').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><b>${escH(profName())}</b><span>切りかえ ▾</span>`;
   const has = (SAVE.exp || 0) > 0 || SAVE.setupDone;
   const pc = $('title-player'); pc.hidden = !has; if (has) pc.innerHTML = playerCardHtml();
-  $('btn-start').textContent = has ? 'リズムトレ再開' : 'リズムの冒険に出る'; // 2026-12-16「つづきから・冒険に出るは子供っぽすぎる」
+  $('btn-start').textContent = has ? 'リズムトレ再開' : 'リズムトレ開始'; // 版64：横並びで1行に収まるよう // 2026-12-16「つづきから・冒険に出るは子供っぽすぎる」
 }
 // バトルの景色：奥と手前の2列の木・霧・ホタル
 function drawScene() {
