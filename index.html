@@ -1,5 +1,5 @@
 <title>リズムトレクエスト</title>
-<meta name="rq-version" content="ポップ版62">
+<meta name="rq-version" content="ポップ版63">
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子まで、7つのエリアを旅する。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -349,6 +349,10 @@ button{font-family:inherit;color:inherit}
 .quiet-motion .art .pend{animation:none}
 .cal-quiet{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(127,209,255,.10);border:1px solid rgba(127,209,255,.35)}
 .cal-quiet p{text-align:left;margin:0 0 8px;font-size:13.5px;line-height:1.7} .cal-quiet p:last-child{margin-bottom:0} .cal-quiet .row{gap:8px;flex-wrap:wrap;justify-content:center}
+.move-box{margin:10px 0;padding:10px 12px;border-radius:12px;background:rgba(255,210,77,.10);border:1px solid rgba(255,210,77,.4)}
+.move-box p{margin:0 0 8px;font-size:13.5px;line-height:1.7} .move-box ul{margin:0 0 8px;padding-left:1.3em;font-size:13.5px}
+.move-reset{margin-top:14px}
+#move-msg:empty{display:none}
 .how-faq details{border:1px solid var(--glass-line);border-radius:12px;background:rgba(255,255,255,.05);padding:9px 12px}
 .how-faq summary{cursor:pointer;font-weight:800;font-size:14px;color:#fff}
 .how-faq p{margin:6px 0 2px;font-size:13.5px;line-height:1.7;color:var(--muted)}
@@ -1358,7 +1362,16 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
     </div>
     <div class="card">
       <h3>記録</h3>
+      <p>記録は、この端末のブラウザの中にだけ入っています。ファイルに書き出しておくと、別の端末やアプリに引っこしたり、消えてしまったときにもどしたりできます。</p>
       <div class="row">
+        <button class="btn btn-primary" type="button" id="btn-export">記録を書き出す</button>
+        <button class="btn" type="button" id="btn-import">記録を読み込む</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+      </div>
+      <div id="import-confirm" class="move-box" hidden></div>
+      <p id="move-msg"></p>
+      <p id="undo-row" hidden><button class="btn-ghost small" type="button" id="btn-undo-import"></button></p>
+      <div class="row move-reset">
         <button class="btn" type="button" id="btn-reset">記録を消す</button>
         <span id="reset-confirm" class="row" hidden>
           <button class="btn btn-gold" type="button" id="btn-reset-yes">消す</button>
@@ -4231,6 +4244,86 @@ $('how-next').addEventListener('click', () => { const i = +$('how-next').dataset
 $('how-close').addEventListener('click', () => { $('how').hidden = true; });
 $('how').addEventListener('click', e => { if (e.target === $('how')) $('how').hidden = true; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('how').hidden) $('how').hidden = true; });
+
+/* 版63：記録の引っこし（書き出し・読み込み） */
+const MOVE_APP = 'tsg-rhythm-quest', MOVE_BAK = 'tsg-rhythm-quest-backup';
+const DEVICE_KEYS = ['calib', 'calibV', 'quietMotion']; // 端末ごとの値（イヤホンの遅れなど）。引っこし先の端末のものを使う
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const jpDate = iso => { const d = new Date(iso); return isNaN(d) ? '' : `${d.getMonth() + 1}月${d.getDate()}日 ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; };
+function readAllSaves() {
+  persist(); const saves = {};
+  PROF.list.forEach(x => { try { saves[x.id] = x.id === PROF.cur ? JSON.parse(JSON.stringify(SAVE)) : JSON.parse(localStorage.getItem(profKey(x.id)) || '{}'); } catch (e) { saves[x.id] = {}; } });
+  return { app: MOVE_APP, v: 1, at: new Date().toISOString(), players: { list: PROF.list.map(x => ({ id: x.id, name: x.name })), cur: PROF.cur }, saves };
+}
+function whoLine(pack) { return pack.players.list.map(x => `${escH(x.name)}（Lv.${levelOf((pack.saves[x.id] || {}).exp || 0)}）`).join('、'); }
+function checkPack(v) {
+  if (!v || v.app !== MOVE_APP || !v.players || !Array.isArray(v.players.list) || !v.saves || typeof v.saves !== 'object') return null;
+  const list = v.players.list.filter(x => x && typeof x.id === 'string' && /^p\d{1,3}$/.test(x.id) && typeof x.name === 'string' && v.saves[x.id] && typeof v.saves[x.id] === 'object' && !Array.isArray(v.saves[x.id]))
+    .slice(0, PROF_MAX).map(x => ({ id: x.id, name: x.name.trim().slice(0, 10) || 'プレイヤー' }));
+  if (!list.length || new Set(list.map(x => x.id)).size !== list.length) return null;
+  const saves = {}; list.forEach(x => { saves[x.id] = v.saves[x.id]; });
+  return { app: MOVE_APP, v: 1, at: v.at, players: { list, cur: list.some(x => x.id === v.players.cur) ? v.players.cur : list[0].id }, saves };
+}
+function writePack(pack, keepDevice) {
+  const dev = {}; DEVICE_KEYS.forEach(k => { if (SAVE[k] !== undefined) dev[k] = SAVE[k]; });
+  PROF.list.forEach(x => { try { localStorage.removeItem(profKey(x.id)); } catch (e) {} });
+  pack.players.list.forEach(x => {
+    const d = Object.assign({}, pack.saves[x.id]);
+    if (keepDevice) { DEVICE_KEYS.forEach(k => { delete d[k]; }); Object.assign(d, dev); if (!('calib' in dev)) d.calib = null; }
+    localStorage.setItem(profKey(x.id), JSON.stringify(d));
+  });
+  localStorage.setItem(PROF_KEY, JSON.stringify(pack.players));
+}
+$('btn-export').addEventListener('click', () => {
+  const pack = readAllSaves(), name = `リズムトレクエスト_記録_${ymd(new Date())}.json`;
+  const url = URL.createObjectURL(new Blob([JSON.stringify(pack)], { type: 'application/json' }));
+  const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+  $('import-confirm').hidden = true;
+  $('move-msg').innerHTML = `✅ 「${escH(name)}」を書き出しました（ふつうは「ダウンロード」のフォルダに入ります）。入っている記録：${whoLine(pack)}。<br>別の端末へ引っこすときは、このファイルをLINE・メール・Googleドライブなどで送って、引っこし先の「記録を読み込む」で選んでください。`;
+});
+let movePending = null;
+$('btn-import').addEventListener('click', () => { $('import-file').value = ''; $('import-file').click(); });
+$('import-file').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  $('move-msg').textContent = ''; movePending = null;
+  let pack = null;
+  try { if (f.size < 3e6) pack = checkPack(JSON.parse(await f.text())); } catch (err) {}
+  if (!pack) { $('import-confirm').hidden = true; $('move-msg').textContent = 'このファイルは読み込めませんでした。「記録を書き出す」で作ったファイル（リズムトレクエスト_記録_….json）を選んでください。'; return; }
+  movePending = pack;
+  const now = readAllSaves();
+  $('import-confirm').innerHTML = `<p><b>このファイルの記録</b>（${jpDate(pack.at)}に書き出し）</p><ul><li>${whoLine(pack)}</li></ul>
+    <p>読み込むと、この端末のいまの記録（${whoLine(now)}）は、ファイルの中身に入れかわります。音合わせの値は、この端末のものを残します。</p>
+    <div class="row"><button class="btn btn-primary" type="button" id="btn-import-yes">読み込む</button><button class="btn" type="button" id="btn-import-no">やめる</button></div>`;
+  $('import-confirm').hidden = false;
+});
+$('import-confirm').addEventListener('click', e => {
+  if (e.target.id === 'btn-import-no') { movePending = null; $('import-confirm').hidden = true; return; }
+  if (e.target.id !== 'btn-import-yes' || !movePending) return;
+  try {
+    localStorage.setItem(MOVE_BAK, JSON.stringify(readAllSaves())); // 読み込む前の記録をとっておく
+    writePack(movePending, true);
+    sessionStorage.setItem('rq-moved', 'import');
+  } catch (err) { $('move-msg').textContent = '読み込みに失敗しました（端末の空き容量が足りないかもしれません）。'; return; }
+  location.reload();
+});
+$('btn-undo-import').addEventListener('click', () => {
+  let bak = null; try { bak = checkPack(JSON.parse(localStorage.getItem(MOVE_BAK) || 'null')); } catch (e) {}
+  if (!bak) { $('undo-row').hidden = true; return; }
+  if ($('btn-undo-import').dataset.armed !== '1') { $('btn-undo-import').dataset.armed = '1'; $('btn-undo-import').textContent = `もう一度押すと、読み込む前の記録（${whoLine(bak).replace(/<[^>]+>/g, '')}）にもどします`; return; }
+  try { writePack(bak, true); localStorage.removeItem(MOVE_BAK); sessionStorage.setItem('rq-moved', 'undo'); } catch (e) { return; }
+  location.reload();
+});
+function renderMove() {
+  let bak = null; try { bak = JSON.parse(localStorage.getItem(MOVE_BAK) || 'null'); } catch (e) {}
+  $('undo-row').hidden = !bak; const b = $('btn-undo-import'); b.dataset.armed = '';
+  if (bak) b.textContent = `↩ 読み込む前の記録にもどす（${jpDate(bak.at)}の状態）`;
+}
+setTimeout(() => {
+  const moved = sessionStorage.getItem('rq-moved'); if (!moved) return;
+  sessionStorage.removeItem('rq-moved'); show('settings');
+  $('move-msg').textContent = moved === 'import' ? `✅ 記録を読み込みました（いまのプレイヤー：${profName()}）。まちがえたときは、下の「読み込む前の記録にもどす」でもどせます。` : '✅ 読み込む前の記録にもどしました。';
+  setTimeout(() => $('move-msg').scrollIntoView({ block: 'center' }), 100);
+}, 0);
 $('btn-help').addEventListener('click', () => howShow(0)); // 版61：地図の「遊び方」も、タイトルと同じ窓（①〜③＋④こまったとき）
 { const m = document.querySelector('meta[name="rq-version"]'); $('ver-line').textContent = 'リズムトレクエスト ' + (m ? m.content.replace('ポップ', '') : ''); } // 版61：設定のいちばん下に版
 
@@ -4376,6 +4469,7 @@ function renderSettings() {
     : `自動（${ctx ? Math.round(outLat() * 1000) + 'ms' : '端末の値'}）`;
   $('opt-unlock').checked = !!SAVE.unlockAll;
   $('opt-quiet').checked = !!SAVE.quietMotion;
+  if (typeof renderMove === 'function') renderMove();
   if (SAVE.unlockAll) $('teacher-opts').open = true; // 版61：入れてあるときは開いて見せる
   $('opt-band').checked = bandOn();
   $('opt-voice').checked = !SAVE.voiceOff;
@@ -4533,7 +4627,7 @@ document.addEventListener('click', e => {
     : '<p>✅ 動く目印をもどしました。</p>';
 });
 const resetWho = () => PROF.list.length > 1 ? `「${profName()}」の` : ''; // 版61：消すのは、いまのプレイヤーの記録だけ
-$('btn-reset').addEventListener('click', () => { $('reset-confirm').hidden = false; $('reset-msg').textContent = `${resetWho()}倒したモンスター・開いたエリア・レベル・覚えたリズム・装備・曲のランクとハイスコアを消します。音合わせと声の設定は残ります。消すと元にもどせません。`; });
+$('btn-reset').addEventListener('click', () => { $('reset-confirm').hidden = false; $('reset-msg').textContent = `${resetWho()}倒したモンスター・開いたエリア・レベル・覚えたリズム・装備・曲のランクとハイスコアを消します。音合わせと声の設定は残ります。消すと元にもどせません（先に「記録を書き出す」でとっておけば、読み込んでもどせます）。`; });
 $('btn-reset-no').addEventListener('click', () => { $('reset-confirm').hidden = true; $('reset-msg').textContent = ''; });
 $('btn-reset-yes').addEventListener('click', () => {
   SAVE.defeated = {}; SAVE.hard = {}; SAVE.passed = false; SAVE.revealUpTo = 0; SAVE.exp = 0;
