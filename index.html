@@ -1,5 +1,5 @@
 <title>リズムトレクエスト</title>
-<meta name="rq-version" content="ポップ版64">
+<meta name="rq-version" content="ポップ版65">
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子まで、7つのエリアを旅する。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -813,6 +813,8 @@ body[data-area="a4"], body[data-area="a4"] .scene{background-image:url(art/web/b
 body[data-area="a5"], body[data-area="a5"] .scene{background-image:url(art/web/bg_clockwork.webp)}
 body[data-area="a6"], body[data-area="a6"] .scene{background-image:url(art/web/bg_volcano.webp)}
 body[data-area="a7"], body[data-area="a7"] .scene{background-image:url(art/web/bg_park.webp)}
+body[data-area="a8"], body[data-area="a8"] .scene{background-image:url(art/web/bg_harbor.webp)}
+body[data-area="a9"], body[data-area="a9"] .scene{background-image:url(art/web/bg_oasis.webp)}
 /* 16分の譜面：1拍に4文字なので、読みがなは少し小さく・字間をつめて */
 .nota.n16 .kana{font-size:14.5px;letter-spacing:-.04em}
 .nota.n16 .bn{font-size:10.5px}
@@ -1240,7 +1242,7 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
         <button class="level" type="button" data-level="1"><b>4分・8分音符なら読める</b><span>エリア2から</span></button>
         <button class="level" type="button" data-level="2"><b>裏拍も読める</b><span>エリア3から</span></button>
         <button class="level" type="button" data-level="3"><b>付点・タイも読める</b><span>エリア4から</span></button>
-        <button class="level" type="button" data-level="4"><b>16分音符も読める</b><span>エリア5から</span></button>
+        <button class="level" type="button" data-level="4"><b>16分音符も読める</b><span>エリア6から</span></button>
       </div>
     </div>
   </section>
@@ -1448,7 +1450,7 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
           <details><summary>◎が出にくい・イヤホンを替えた</summary><p>設定の「音合わせ」で、端末の音の遅れを測り直してください。Bluetoothイヤホンは音が遅れて聞こえるので、つけたまま測ります。譜面の上を進む光が音より先に動いて見えるときは、設定の「リズムに合わせて動く目印」で消せます。</p></details>
           <details><summary>もっと強い相手と戦いたい</summary><p>地図のいちばん下のボスには、ほかのモンスターをとばして、いきなり挑めます。勝てばつぎのエリアが開きます。倒したモンスターには「ハード」（テンポ+20・16分のエリアは+10・お手本なし）も出ます。</p></details>
           <details><summary>「覚えたリズム」って？</summary><p>1小節をノーミスで叩けたリズムは「もう少し」、ちがう戦いでもう一度できたら「マスター」になります。結果の画面から、苦手なリズムだけをゆっくり練習することもできます。</p></details>
-          <details><summary>16分音符・ハネるリズム・3拍子の読み方</summary><p>16分音符のエリア（5・6）は、1拍を「タ・タ・タ・タ」の4つに分けて読みます（読みがなも1拍4文字）。エリア7で譜面の右上に「ハネる」とあるときは、8分音符の2つ目を拍の後ろ寄り（3連符の3つ目）に置きます。「3拍子」は1小節に3拍です。</p></details>
+          <details><summary>16分音符・ハネるリズム・3拍子の読み方</summary><p>16分音符のエリア（6〜9）は、1拍を「タ・タ・タ・タ」の4つに分けて読みます（読みがなも1拍4文字）。エリア5で譜面の右上に「ハネる」とあるときは、8分音符の2つ目を拍の後ろ寄り（3連符の3つ目）に置きます。「3拍子」は1小節に3拍です。</p></details>
           <details><summary>音について（クリック・伴奏）</summary><p>たたかいの間は、メトロノームのクリックが鳴ります。1小節をノーミスで叩けると「キラキラーン」と鳴ります。バンドの伴奏は、設定で入れられます。</p></details>
         </div>
       </section>
@@ -1656,10 +1658,41 @@ const ART_FILE = { donguri: "donguri", ghost: "ghost", owl: "owl", bee: "bee", b
   futeneko: "futeneko", tsunagidai: "tsunagidai", yasumikurage: "yasumikurage", musubidori: "musubidori", nobikujira: "nobikujira",
   zenmainezumi: "zenmainezumi", haguruman: "haguruman", shuppogitsune: "shuppogitsune", karakuripierrot: "karakuripierrot", bonbondokei: "bonbondokei",
   tatamander: "tatamander", kaenuma: "kaenuma", hitoyasumigame: "hitoyasumigame", hinokodancer: "hinokodancer", magumaguma: "magumaguma",
-  haneusagi: "haneusagi", bluesbulldog: "bluesbulldog", kaitenmokuba: "kaitenmokuba", waltzflamingo: "waltzflamingo", kanranshaking: "kanranshaking" };
+  haneusagi: "haneusagi", bluesbulldog: "bluesbulldog", kaitenmokuba: "kaitenmokuba", waltzflamingo: "waltzflamingo", kanranshaking: "kanranshaking",
+  ntakamome: "ntakamome", tantagani: "tantagani", nnazarashi: "nnazarashi", uranamiiruka: "uranamiiruka", ikarikraken: "ikarikraken",
+  takkarakuda: "takkarakuda", syncosasori: "syncosasori", tsunagihebi: "tsunagihebi", sansannifennec: "sansannifennec", futenx: "futenx" };
 const ART = {};
 for (const k in ART_FILE) ART[k] = `<img src="art/web/${ART_FILE[k]}.webp" alt="" draggable="false" decoding="async">`;
 
+// 版65：16分を強化する2エリアのリズム（読みは譜面から作った）
+Object.assign(PAT, {
+  x1: { name: 'ンタタタのくり返し', yomi: 'ンタタタンタタタンタタタンタタタ', abc: 'z/c/c/c/ z/c/c/c/ z/c/c/c/ z/c/c/c/' },
+  x2: { name: 'タタンタのくり返し', yomi: 'タタンタタタンタタタンタタタンタ', abc: 'c/c/z/c/ c/c/z/c/ c/c/z/c/ c/c/z/c/' },
+  x3: { name: '4分＋ンタタタ', yomi: 'タアアアンタタタタアアアンタタタ', abc: 'c2 z/c/c/c/ c2 z/c/c/c/' },
+  x4: { name: 'ンタタタ＋8分×2', yomi: 'ンタタタタアタアンタタタタアタア', abc: 'z/c/c/c/ cc z/c/c/c/ cc' },
+  x5: { name: 'タンタタ＋4分', yomi: 'タンタタタアアアタンタタタアアア', abc: 'c/z/c/c/ c2 c/z/c/c/ c2' },
+  x6: { name: 'タタンタ＋8分×2', yomi: 'タタンタタアタアタタンタタアタア', abc: 'c/c/z/c/ cc c/c/z/c/ cc' },
+  x7: { name: 'タタタン＋ンタタタ', yomi: 'タタタンンタタタタタタンンタタタ', abc: 'c/c/c/z/ z/c/c/c/ c/c/c/z/ z/c/c/c/' },
+  x8: { name: 'ンンタタのくり返し', yomi: 'ンンタタンンタタンンタタンンタタ', abc: 'zc/c/ zc/c/ zc/c/ zc/c/' },
+  x9: { name: '16分の裏だけ（ンタンタ）', yomi: 'ンタンタンタンタンタンタンタンタ', abc: 'z/c/z/c/ z/c/z/c/ z/c/z/c/ z/c/z/c/' },
+  x10: { name: '16分の休符ミックスA', yomi: 'ンタタタタタンタタアアアタアタア', abc: 'z/c/c/c/ c/c/z/c/ c2 cc' },
+  x11: { name: '16分の休符ミックスB', yomi: 'タンタタンタタタタタタンタアアア', abc: 'c/z/c/c/ z/c/c/c/ c/c/c/z/ c2' },
+  x12: { name: '16分の休符ミックスC', yomi: 'ンンタタンタタタタタンタタアアア', abc: 'zc/c/ z/c/c/c/ c/c/z/c/ c2' },
+  x13: { name: '16分の休符ミックスD', yomi: 'ンタンタタアタアンタタタタアアア', abc: 'z/c/z/c/ cc z/c/c/c/ c2' },
+  k1: { name: 'タアアタ＋4分', yomi: 'タアアタタアアアタアアタタアアア', abc: 'c3/2c/ c2 c3/2c/ c2' },
+  k2: { name: 'タタアア＋4分', yomi: 'タタアアタアアアタタアアタアアア', abc: 'c/c3/2 c2 c/c3/2 c2' },
+  k3: { name: 'タタアタ＋8分×2', yomi: 'タタアタタアタアタタアタタアタア', abc: 'c/cc/ cc c/cc/ cc' },
+  k4: { name: 'タアアタ＋タタタタ', yomi: 'タアアタタタタタタアアタタタタタ', abc: 'c3/2c/ c/c/c/c/ c3/2c/ c/c/c/c/' },
+  k5: { name: 'タアアタ＋タタアア', yomi: 'タアアタタタアアタアアタタタアア', abc: 'c3/2c/ c/c3/2 c3/2c/ c/c3/2' },
+  k6: { name: 'タタアタ＋4分', yomi: 'タタアタタアアアタタアタタアアア', abc: 'c/cc/ c2 c/cc/ c2' },
+  k7: { name: '16分のタイA', yomi: 'タタタタアアアアタタタタアアアア', abc: 'c/c/c/c/- c2 c/c/c/c/- c2' },
+  k8: { name: '16分のタイB', yomi: 'タアタタアアタタアアタタアアアア', abc: 'cc/c/- cc/c/- cc/c/- c2' },
+  k9: { name: '16分のタイC', yomi: 'タタタアアタタアアタタタタアアア', abc: 'c/c/c- c/c/c- c/c/c/c/ c2' },
+  k10: { name: '3・3・2（付点8分の連続）', yomi: 'タアアタアアタアタアアタアアタア', abc: 'c3/2c3/2c c3/2c3/2c' },
+  k11: { name: '付点16分ミックス', yomi: 'タアアタタタアタタタアアタアアア', abc: 'c3/2c/ c/cc/ c/c3/2 c2' },
+  k12: { name: '付点とタイのミックスA', yomi: 'タタアタアタタアタアアタタアアア', abc: 'c/cc/- c/c/c c3/2c/ c2' },
+  k13: { name: '付点とタイのミックスB', yomi: 'タアアタアタアアタアタタタアアア', abc: 'c3/2c/- c/c3/2 cc/c/ c2' },
+});
 /* ========== エリア（リズムトレーナーのステージの順。1エリア＝4体＋主） ========== */
 // 曲で演奏（ポップ版18）で使う：全音符・2分音符×2・全休符（1小節まるごとお休み）
 Object.assign(PAT, {
@@ -1686,24 +1719,34 @@ Object.assign(PAT, {
   g14: { name: '休み＋付点2分', yomi: 'ンンタアアアアア', abc: 'z2 c6' },
 });
 const AREAS = [
+  // 版65：易しい順に並べ直した（記号 a1… は前のまま。番号 no が画面に出る）
   { id: 'a1', no: 1, name: '4分音符', bg: 'bg_forest', boss: 'ボス', stage: 'ステージ0・1',
     desc: '4分・2分・8分音符と休符。ボス「カチコチ大樹」が待っている。' },
   { id: 'a2', no: 2, name: '8分音符', bg: 'bg_meadow', boss: 'ボス', stage: 'ステージ2',
     desc: '「タタ」「タアタタ」……8分音符の組み合わせ。ボス「ブンブンミル」が風を起こしている。' },
   { id: 'a3', no: 3, name: '裏拍', bg: 'bg_cave', boss: 'ボス', stage: 'ステージ3',
     desc: '「ンタ ンタ」と、拍の裏から入るリズム。ボス「ウラドラゴン」が眠っている。' },
-  // 2026-12-11 追加
   { id: 'a4', no: 4, name: '付点とタイ', bg: 'bg_sky', boss: 'ボス', stage: 'ステージ4・5',
     desc: '「タアアタ」とはねる付点と、音をつなぐタイ。ボス「ノビクジラ」が雲の海を泳いでいる。' },
-  { id: 'a5', no: 5, name: '16分音符', bg: 'bg_clockwork', boss: 'ボス', stage: 'ステージ6',
-    desc: '「タタタタ」……1拍に4つの16分音符。ボス「ボンボンドケイ」が時を刻んでいる。' },
-  { id: 'a6', no: 6, name: '16分応用', bg: 'bg_volcano', boss: 'ボス', stage: 'ステージ6・11',
-    desc: 'ソロ・ランやシンコペーション。本物の曲に出てくる16分のフレーズ。ボス「マグマグマ」がほえている。' },
-  // 2026-12-11 ポップ版7
-  { id: 'a7', no: 7, name: 'シャッフルと3拍子', bg: 'bg_park', boss: 'ボス', stage: 'ステージ7・9',
+  { id: 'a7', no: 5, name: 'シャッフルと3拍子', bg: 'bg_park', boss: 'ボス', stage: 'ステージ7・9',
     desc: '「タッ・タ」とハネるシャッフルと、1・2・3で数える3拍子。ボス「カンランシャキング」が観覧車を回している。' },
+  { id: 'a5', no: 6, name: '16分音符', bg: 'bg_clockwork', boss: 'ボス', stage: 'ステージ6',
+    desc: '「タタタタ」……1拍に4つの16分音符。ボス「ボンボンドケイ」が時を刻んでいる。' },
+  { id: 'a8', no: 7, name: '16分の休符と裏', bg: 'bg_harbor', boss: 'ボス', stage: 'ステージ6（強化）',
+    desc: '「ンタタタ」「タンタタ」……16分の休符と、拍の裏の16分。ボス「イカリクラーケン」が、金のいかりをかまえている。' },
+  { id: 'a9', no: 8, name: '16分の付点とタイ', bg: 'bg_oasis', boss: 'ボス', stage: 'ステージ6（強化）',
+    desc: '「タアアタ」「タタアタ」とはねる16分と、拍をまたぐタイ。ボス「フテンクス」が、オアシスの神殿を守っている。' },
+  { id: 'a6', no: 9, name: '16分応用', bg: 'bg_volcano', boss: 'ボス', stage: 'ステージ6・11',
+    desc: 'ソロ・ランやシンコペーション。本物の曲に出てくる16分のフレーズ。ボス「マグマグマ」がほえている。' },
 ];
-const NEXT_TEASER = { no: 8, name: '16分のシャッフル・12/8拍子（準備中）', desc: '16分のシャッフル・12/8拍子・3連符のエリアは準備中です。' };
+if (SAVE.areaV !== 2) {
+  const OLD = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7'];
+  OLD.forEach((id, i) => { if (i > 0 && (SAVE.open[id] || SAVE.cleared[OLD[i - 1]])) SAVE.open[id] = true; });
+  if (SAVE.open.a6) { SAVE.open.a8 = true; SAVE.open.a9 = true; } // 16分応用まで来ていた人には、新しい16分の2エリアも開いておく
+  const cur = OLD[SAVE.curArea | 0]; SAVE.curArea = Math.max(0, AREAS.findIndex(A => A.id === cur));
+  SAVE.areaV = 2; persist();
+}
+const NEXT_TEASER = { no: 10, name: '3連符（準備中）', desc: '3連符・6/8と12/8拍子・16分のシャッフル・総まとめのエリアを準備中です。' };
 
 /* ========== モンスター ========== */
 const MONSTERS = [
@@ -1830,99 +1873,161 @@ const MONSTERS = [
     flavor: 'エリア4のボス。背中に島をのせて雲の海を泳ぐ。ひと声「ブオーーーー」と鳴くと、空じゅうの音がつながる。',
     teach: 'エリア4の総まとめ（初見）',
     say: { appear: '……ブオーーーー。音をつなぐ者よ、わが歌の長さを読めるか', lose: '見事……おまえの拍は、雲の果てまでつながった', win: 'ブオー……音が途切れておるぞ。もう一度、空へ来い' } },
-  // ---- エリア5「16分のからくり街」（ステージ6：16分音符 入門）。ハードは+10 ----
-  { id: 'zenmainezumi', area: 4, name: 'ゼンマイネズミ', bpm: 60, mode: 'call', kill: 4, hardUp: 10,
-    moves: ['s0', 's2', 's1'], // 16分4つ → 16分2つ＋8分 → 8分＋16分2つ（16分の教え方の定番の順）
-    skill: '', skillText: '特別なルールはなし。1拍に4つの「タタタタ」。お手本と同じはやさで、口で言いながらまねしよう。',
-    flavor: '背中のゼンマイを巻くと、16分音符のはやさで走り出すネズミ。止まり方は知らない。',
-    teach: '16分音符と、8分＋16分',
-    say: { appear: 'チチチチ！ ゼンマイ満タン！ ぼくの足音、数えられる？', lose: 'チ……チ……（ゼンマイが切れて止まった）', win: 'チチチチ！ 1拍に4つ、まだ数えきれてないね！' } },
-  { id: 'haguruman', area: 4, name: 'ハグルマン', bpm: 60, mode: 'call', kill: 4, fog: true, hardUp: 10,
-    moves: ['s3', 's4', 's5'],
-    skill: '光のガイドなし', skillText: 'あなたの番は、蒸気で「今ここ」の光が見えない。「タアアタ」「タタアア」の16分の位置を、自分で数えよう。',
-    flavor: '歯車の体を持つ紳士。歯が4つずつ並んでいて、1拍を4つに刻む。蒸気で旅人の目をくらませるのが得意。',
-    teach: '付点8分と16分の組み合わせ',
-    say: { appear: 'ごきげんよう。わたくしの歯車、4つずつ数えられますかな？', lose: 'お見事……わたくしの歯車も、あなたの拍にかみ合いました', win: '歯車が1つ、ずれておりますな' } },
-  { id: 'shuppogitsune', area: 4, name: 'シュッポギツネ', bpm: 62, mode: 'call', kill: 4, rest: true, hardUp: 10,
-    moves: ['s9', 's10', 's12'],
-    skill: '休符で叩くと反撃2倍', skillText: '休符のところで叩くと、反撃が2倍！ 「シュッ」と蒸気をはくあいだ（ン）は、音を出さずに待とう。',
-    flavor: '街を走る汽車の車掌ギツネ。「タタ・シュッ」と走っては休むのが、からくり街の時刻表。',
-    teach: '16分と休符',
-    say: { appear: 'シュッポ！ 出発進行〜！ 休符で叩いたら、乗り遅れだよ', lose: 'シュ〜……終点です。お見事でした！（汽笛を鳴らして去っていった）', win: 'シュッポ！ 休符のところで飛び乗ったね〜' } },
-  { id: 'karakuripierrot', area: 4, name: 'カラクリピエロ', bpm: 64, mode: 'once', kill: 4, hardUp: 10,
-    moves: ['s6', 's7', 's8', 's13'],
-    skill: 'お手本は最初の1回だけ', skillText: 'お手本は、それぞれのリズムで最初の1回だけ。2回目からは譜面を読んで戦おう。',
-    flavor: 'ゼンマイじかけのピエロ。16分音符をお手玉にして、くるくる入れかえる。どの玉が次に落ちてくるかは、譜面にしか書いていない。',
-    teach: '16分の組み合わせを初見で読む',
-    say: { appear: 'ハイッ！ 4つの玉の入れかえ、見ぬけるかな〜？', lose: 'おみごと！ 拍手〜！（ばねで跳ねて消えた）', win: 'ハイッ、玉を落としちゃった〜' } },
-  { id: 'bonbondokei', area: 4, name: 'ボンボンドケイ', bpm: 64, mode: 'rush', kill: 10, boss: true, hardUp: 10,
-    moves: ['s0', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's12', 's13', 's14', 's15'],
-    skill: 'お手本なし', skillText: 'お手本なし。1小節ごとにリズムが変わる。「つぎ ▶」の段の譜面を先読みしよう！',
-    flavor: 'エリア5のボス。街じゅうの歯車は、この大時計の16分の刻みで動いている。',
-    teach: 'エリア5の総まとめ（初見）',
-    say: { appear: '……ボーン、ボーン。わが16分の刻み、乱すことは許さぬ', lose: '見事……今日からおまえの刻みで、街を動かそう', win: 'ボーン……刻みが乱れておる。出直してまいれ' } },
-  // ---- エリア6「16分の火山」（ステージ6の後半・ステージ11：16分音符 応用）。ハードは+10 ----
-  { id: 'tatamander', area: 5, name: 'タタマンダー', bpm: 62, mode: 'call', kill: 4, hardUp: 10,
-    moves: ['h6', 'h7', 's11'],
-    skill: '', skillText: '特別なルールはなし。16分が流れるように続くソロのリズム。お手本と同じに、口で言いながらまねしよう。',
-    flavor: 'お腹を太鼓にして、16分音符をドコドコ叩く火トカゲ。しっぽの炎は、ノッてくるほど大きくなる。',
-    teach: '16分のソロ・ラン',
-    say: { appear: 'ドコドコドコドコ！ 燃えてきたー！ ついてこれる？', lose: 'ドコ……ドコ……（しっぽの火が小さくなって逃げていった）', win: 'ドコドコ！ まだまだ火力が足りないね！' } },
-  { id: 'kaenuma', area: 5, name: 'カエンウマ', bpm: 64, mode: 'call', kill: 4, kana: true, hardUp: 10,
-    moves: ['h14', 'h15', 'h8'],
-    skill: '読みがな（タ・ー・ン）なし', skillText: 'あなたの番は、カタカナが消える。「タタア」「タアアタ」のギャロップを、音符の形で読もう。',
-    flavor: '溶岩の上を駆けぬける炎の馬。ひづめの音は、いつも「タタア・タタア」のギャロップ。',
-    teach: 'ギャロップ（16分＋8分）と付点8分',
-    say: { appear: 'ヒヒーン！ このギャロップ、カタカナなしで読めるか！', lose: 'ヒヒン……いい走りだった（火の粉を残して駆けていった）', win: 'ヒヒーン！ ひづめの音が乱れているぞ' } },
-  { id: 'hitoyasumigame', area: 5, name: 'ヒトヤスミガメ', bpm: 62, mode: 'call', kill: 4, rest: true, hardUp: 10,
-    moves: ['h12', 'h13', 'h18'],
-    skill: '休符で叩くと反撃2倍', skillText: '休符のところで叩くと、反撃が2倍！ 16分の休みは一瞬。手は止めずに、音だけ出さないつもりで。',
-    flavor: '火山のふもとで、お茶を飲みながらひと休みしている大ガメ。16分のすき間の「ン」を、なによりも大事にしている。',
-    teach: '16分の休符まじりのフレーズ',
-    say: { appear: 'ずず……（お茶をすする）……休みの「ン」は、一瞬でも休みじゃよ', lose: 'ほっほっ。よい間じゃった。おかわりをいれようかの', win: '休みで叩いたのう。お茶がこぼれたわい' } },
-  { id: 'hinokodancer', area: 5, name: 'ヒノコダンサー', bpm: 62, mode: 'once', kill: 4, accel: true, hardUp: 10,
-    moves: ['h10', 'h11', 'h16', 'h22'],
-    skill: 'だんだん速くなる', skillText: 'お手本は各リズムの最初の1回だけ。しかもリズムが変わるたびにテンポが2ずつ上がる（最大+12）。裏から入るシンコペーションに、あわてずについていこう。',
-    flavor: '火の粉から生まれた踊り子。拍の裏でステップをふみ、踊るほどに速くなる。',
-    teach: '16分のシンコペーション（テンポアップ）',
-    say: { appear: 'さあ、踊りましょ。だんだん速くなるけど、ついてこられる？', lose: 'ふふっ、いいステップ。また踊ってね（火の粉になって散った）', win: 'あら、もう息切れ？' } },
-  { id: 'magumaguma', area: 5, name: 'マグマグマ', bpm: 64, mode: 'rush', kill: 10, boss: true, hardUp: 10,
-    moves: ['s11', 's14', 's15', 'h2', 'h3', 'h6', 'h7', 'h8', 'h9', 'h10', 'h11', 'h12', 'h13', 'h14', 'h15', 'h16', 'h17', 'h18', 'h19', 'h20', 'h21', 'h22', 'h23', 'h24', 'h25', 'h26'],
-    skill: 'お手本なし', skillText: 'お手本なし。1小節ごとにリズムが変わる。「つぎ ▶」の段の譜面を先読みしよう！',
-    flavor: 'エリア6のボス。マグマの体に、大きな石の太鼓をさげている。この太鼓が鳴ると、火山が16分で噴き上がる。',
-    teach: 'エリア6の総まとめ（初見）',
-    say: { appear: 'グオオオ……！ わが16分の太鼓、受けてみよ！', lose: '見事……おまえのリズム、火山の底まで響いたぞ', win: 'グオオ……リズムが冷えておるぞ。燃やし直してこい' } },
-  // ---- エリア7「ハネて回る遊園地」（ステージ7：8分音符のシャッフル・ステージ9：3拍子） ----
-  { id: 'haneusagi', area: 6, name: 'ハネウサギ', bpm: 80, mode: 'call', kill: 4,
+  // ---- エリア5「シャッフルと3拍子」（版65：もとのエリア7）（ステージ7：8分音符のシャッフル・ステージ9：3拍子） ----
+  { id: 'haneusagi', area: 4, name: 'ハネウサギ', bpm: 80, mode: 'call', kill: 4,
     moves: ['w1', 'w2', 'w3'],
     skill: '', skillText: '特別なルールはなし。シャッフルは、8分の2つ目が「後ろ寄り」。「タッ・タ　タッ・タ」とスキップする感じで、お手本をそのまままねしよう。',
     flavor: '遊園地の入り口でタンバリンを鳴らしている、陽気なウサギ。まっすぐ歩けず、いつもスキップ（ハネるリズム）で移動する。',
     teach: 'シャッフルの8分',
     say: { appear: 'ハイッ、ハイッ！ まっすぐ歩くなんてつまらないよ。いっしょにハネよう！', lose: 'ハネすぎて、つかれちゃった〜（スキップで帰っていった）', win: 'あれれ、まっすぐ歩いてるよ？ もっとハネて！' } },
-  { id: 'bluesbulldog', area: 6, name: 'ブルースブルドッグ', bpm: 80, mode: 'call', kill: 4, rest: true,
+  { id: 'bluesbulldog', area: 4, name: 'ブルースブルドッグ', bpm: 80, mode: 'call', kill: 4, rest: true,
     moves: ['w4', 'w5', 'w7', 'w8'],
     skill: '休符で叩くと反撃2倍', skillText: '休符のところで叩くと、反撃が2倍！ ハネるリズムの「ン」は、体でノリながら音だけ止めよう。',
     flavor: '遊園地のすみでハーモニカを吹いている、ブルース好きのブルドッグ。休符の「間」にこそ味があると信じている。',
     teach: 'シャッフルの休符',
     say: { appear: 'よう……ブルースは、吹かない「間」で語るもんさ', lose: '……いいノリだ。おまえさんの間、しびれたぜ（ハーモニカを吹きながら去っていった）', win: '間を埋めちゃあ、ブルースにならねえな' } },
-  { id: 'kaitenmokuba', area: 6, name: 'カイテンモクバ', bpm: 90, mode: 'call', kill: 4,
+  { id: 'kaitenmokuba', area: 4, name: 'カイテンモクバ', bpm: 90, mode: 'call', kill: 4,
     moves: ['v1', 'v3', 'v4', 'v5'],
     skill: '', skillText: '特別なルールはなし。1小節に3拍の「3拍子」。「1・2・3、1・2・3」と、くるくる回るように数えながらまねしよう。',
     flavor: 'メリーゴーラウンドから抜け出してきた木馬。1・2・3、1・2・3……3拍子でしか回れない。',
     teach: '3拍子の基本',
     say: { appear: 'ヒヒン♪ 1・2・3、1・2・3。いっしょに回りましょう？', lose: 'ヒヒン……目が回っちゃった（くるくる回りながら帰っていった）', win: '4つ数えたでしょう？ わたしの世界は3つでひと回りよ' } },
-  { id: 'waltzflamingo', area: 6, name: 'ワルツフラミンゴ', bpm: 92, mode: 'once', kill: 5,
+  { id: 'waltzflamingo', area: 4, name: 'ワルツフラミンゴ', bpm: 92, mode: 'once', kill: 5,
     moves: ['v2', 'v8', 'v10', 'v11', 'v12'],
     skill: 'お手本は最初の1回だけ', skillText: 'お手本は、それぞれのリズムで最初の1回だけ。3拍子の裏拍やシンコペーションも、2回目からは譜面を読んで踊ろう。',
     flavor: '片足でくるくる踊る、遊園地いちばんのワルツの名手。1拍目を「ブン」と踏んで、2・3拍目は軽やかに。',
     teach: '3拍子の裏拍とシンコペ',
     say: { appear: 'ようこそ、舞踏会へ。わたくしのワルツ、ついてこられるかしら？', lose: 'すてきなステップでしたわ。また踊ってくださる？（くるりと回って去っていった）', win: 'あら、足を踏まれてしまいましたわ' } },
-  { id: 'kanranshaking', area: 6, name: 'カンランシャキング', bpm: 86, mode: 'rush', kill: 10, boss: true,
+  { id: 'kanranshaking', area: 4, name: 'カンランシャキング', bpm: 86, mode: 'rush', kill: 10, boss: true,
     moves: ['w6', 'w9', 'w10', 'w11', 'w12', 'v13', 'v14', 'v16', 'v17', 'v20', 'v21'],
     skill: 'お手本なし', skillText: 'お手本なし。1小節ごとにリズムが変わり、4拍子と3拍子が入れかわる（どちらもハネる）。「つぎ ▶」の段で、拍の数も先読みしよう！',
-    flavor: 'エリア7のボス。観覧車の体をゆらして、園じゅうの乗り物をハネるリズムで回している。',
-    teach: 'エリア7の総まとめ（初見）',
+    flavor: 'エリア5のボス。観覧車の体をゆらして、園じゅうの乗り物をハネるリズムで回している。',
+    teach: 'エリア5の総まとめ（初見）',
     say: { appear: 'ようこそ、わが遊園地へ！ 4つで回るか、3つで回るか……見きわめてみよ！', lose: '見事！ 今日からおまえのリズムで、観覧車を回そう', win: 'ハッハッハ！ 回る数をまちがえたな。また遊びにまいれ' } },
+  // ---- エリア6「16分音符」（版65：もとのエリア5）（ステージ6：16分音符 入門）。ハードは+10 ----
+  { id: 'zenmainezumi', area: 5, name: 'ゼンマイネズミ', bpm: 60, mode: 'call', kill: 4, hardUp: 10,
+    moves: ['s0', 's2', 's1'], // 16分4つ → 16分2つ＋8分 → 8分＋16分2つ（16分の教え方の定番の順）
+    skill: '', skillText: '特別なルールはなし。1拍に4つの「タタタタ」。お手本と同じはやさで、口で言いながらまねしよう。',
+    flavor: '背中のゼンマイを巻くと、16分音符のはやさで走り出すネズミ。止まり方は知らない。',
+    teach: '16分音符と、8分＋16分',
+    say: { appear: 'チチチチ！ ゼンマイ満タン！ ぼくの足音、数えられる？', lose: 'チ……チ……（ゼンマイが切れて止まった）', win: 'チチチチ！ 1拍に4つ、まだ数えきれてないね！' } },
+  { id: 'haguruman', area: 5, name: 'ハグルマン', bpm: 60, mode: 'call', kill: 4, fog: true, hardUp: 10,
+    moves: ['s3', 's4', 's5'],
+    skill: '光のガイドなし', skillText: 'あなたの番は、蒸気で「今ここ」の光が見えない。「タアアタ」「タタアア」の16分の位置を、自分で数えよう。',
+    flavor: '歯車の体を持つ紳士。歯が4つずつ並んでいて、1拍を4つに刻む。蒸気で旅人の目をくらませるのが得意。',
+    teach: '付点8分と16分の組み合わせ',
+    say: { appear: 'ごきげんよう。わたくしの歯車、4つずつ数えられますかな？', lose: 'お見事……わたくしの歯車も、あなたの拍にかみ合いました', win: '歯車が1つ、ずれておりますな' } },
+  { id: 'shuppogitsune', area: 5, name: 'シュッポギツネ', bpm: 62, mode: 'call', kill: 4, rest: true, hardUp: 10,
+    moves: ['s9', 's10', 's12'],
+    skill: '休符で叩くと反撃2倍', skillText: '休符のところで叩くと、反撃が2倍！ 「シュッ」と蒸気をはくあいだ（ン）は、音を出さずに待とう。',
+    flavor: '街を走る汽車の車掌ギツネ。「タタ・シュッ」と走っては休むのが、からくり街の時刻表。',
+    teach: '16分と休符',
+    say: { appear: 'シュッポ！ 出発進行〜！ 休符で叩いたら、乗り遅れだよ', lose: 'シュ〜……終点です。お見事でした！（汽笛を鳴らして去っていった）', win: 'シュッポ！ 休符のところで飛び乗ったね〜' } },
+  { id: 'karakuripierrot', area: 5, name: 'カラクリピエロ', bpm: 64, mode: 'once', kill: 4, hardUp: 10,
+    moves: ['s6', 's7', 's8', 's13'],
+    skill: 'お手本は最初の1回だけ', skillText: 'お手本は、それぞれのリズムで最初の1回だけ。2回目からは譜面を読んで戦おう。',
+    flavor: 'ゼンマイじかけのピエロ。16分音符をお手玉にして、くるくる入れかえる。どの玉が次に落ちてくるかは、譜面にしか書いていない。',
+    teach: '16分の組み合わせを初見で読む',
+    say: { appear: 'ハイッ！ 4つの玉の入れかえ、見ぬけるかな〜？', lose: 'おみごと！ 拍手〜！（ばねで跳ねて消えた）', win: 'ハイッ、玉を落としちゃった〜' } },
+  { id: 'bonbondokei', area: 5, name: 'ボンボンドケイ', bpm: 64, mode: 'rush', kill: 10, boss: true, hardUp: 10,
+    moves: ['s0', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's12', 's13', 's14', 's15'],
+    skill: 'お手本なし', skillText: 'お手本なし。1小節ごとにリズムが変わる。「つぎ ▶」の段の譜面を先読みしよう！',
+    flavor: 'エリア6のボス。街じゅうの歯車は、この大時計の16分の刻みで動いている。',
+    teach: 'エリア6の総まとめ（初見）',
+    say: { appear: '……ボーン、ボーン。わが16分の刻み、乱すことは許さぬ', lose: '見事……今日からおまえの刻みで、街を動かそう', win: 'ボーン……刻みが乱れておる。出直してまいれ' } },
+  // ---- エリア7「16分の休符と裏」（版65・新）。ハードは+10 ----
+  { id: 'ntakamome', area: 6, name: 'ンタカモメ', bpm: 60, mode: 'call', kill: 4, hardUp: 10,
+    moves: ['x1', 'x3', 'x4'],
+    skill: '', skillText: '特別なルールはなし。拍の頭が「ン」になる16分。休みのところも手は止めずに、口で「ン」と言おう。',
+    flavor: '港の杭の上で「ンタタタ！」と鳴くカモメ。1拍目をわざと休むのが、このカモメの流儀。',
+    teach: '16分休符から入る（ンタタタ）',
+    say: { appear: 'ンタタタ！ ンタタタ！ 最初の「ン」を聞き逃すなよ！', lose: 'ン……ンタ……（羽をたたんで飛んでいった）', win: 'ンタタタ！ 頭の休みで叩いちゃったね！' } },
+  { id: 'tantagani', area: 6, name: 'タンタガニ', bpm: 62, mode: 'call', kill: 4, hardUp: 10,
+    moves: ['x5', 'x6', 'x2'],
+    skill: '', skillText: '特別なルールはなし。拍の中の16分が休みになる形。はさみを「タ・ン・タ・タ」と鳴らすつもりで。',
+    flavor: '大きなはさみをカスタネットのように鳴らすカニ。「タンタタ」「タタンタ」と、すき間のあるリズムが得意。',
+    teach: '拍の中の16分休符（タンタタ・タタンタ）',
+    say: { appear: 'カチ・ン・カチカチ！ このすき間、まねできるかな？', lose: 'カチ……まいった（横歩きで帰っていった）', win: 'カチカチ！ すき間が埋まっちゃってるよ！' } },
+  { id: 'nnazarashi', area: 6, name: 'ンンアザラシ', bpm: 62, mode: 'call', kill: 4, rest: true, hardUp: 10,
+    moves: ['x8', 'x7', 'x12'],
+    skill: '休符で叩くと反撃2倍', skillText: '休符のところで叩くと、反撃が2倍！ 8分の休み・16分の休みが続けて出てくる。「シーッ」の時間を大事に。',
+    flavor: '桟橋でいつも昼寝しているアザラシ。「シーッ」と言いながら、休みの長さをきっちり数えている。',
+    teach: '8分休符・16分休符の組み合わせ',
+    say: { appear: 'シーッ……休みの「ン」は、音と同じくらい大事なんだ……', lose: 'ふあぁ……いい間だった。もうひと眠りしよう', win: 'シーッ！ 休みで叩いたね。起きちゃったよ' } },
+  { id: 'uranamiiruka', area: 6, name: 'ウラナミイルカ', bpm: 62, mode: 'once', kill: 4, accel: true, hardUp: 10,
+    moves: ['x9', 'x10', 'x11', 'x13'],
+    skill: 'だんだん速くなる', skillText: 'お手本は各リズムの最初の1回だけ。しかもリズムが変わるたびにテンポが2ずつ上がる（最大+12）。16分の裏（2つ目と4つ目）だけを叩く形にも挑戦！',
+    flavor: '波の裏をくぐって跳ねるイルカ。拍の裏の16分に乗るのが大好きで、跳ねるほど速くなる。',
+    teach: '16分の裏（テンポアップ）',
+    say: { appear: 'キュイッ！ 波の裏に乗っていくよ。だんだん速くなるからね！', lose: 'キュイ〜！ いい波乗りだった！（しぶきを上げて泳いでいった）', win: 'キュイッ？ 波に置いていかれちゃったね' } },
+  { id: 'ikarikraken', area: 6, name: 'イカリクラーケン', bpm: 64, mode: 'rush', kill: 10, boss: true, hardUp: 10,
+    moves: ['x1', 'x2', 'x3', 'x4', 'x5', 'x6', 'x7', 'x8', 'x9', 'x10', 'x11', 'x12', 'x13'],
+    skill: 'お手本なし', skillText: 'お手本なし。1小節ごとにリズムが変わる。「つぎ ▶」の段の譜面を先読みしよう！',
+    flavor: 'エリア7のボス。金のいかりをかかえた、大イカの船長。10本の足で、16分の休みと裏を自由自在にあやつる。',
+    teach: 'エリア7の総まとめ（初見）',
+    say: { appear: 'いかりを上げろォ！ 16分の休み、ひとつでも乗り遅れたら海の底だ！', lose: '見事な舵さばきだ……おまえを、この港の船長と認めよう', win: 'ガッハッハ！ 休みで叩いたな。出直してこい！' } },
+  // ---- エリア8「16分の付点とタイ」（版65・新）。ハードは+10 ----
+  { id: 'takkarakuda', area: 7, name: 'タッカラクダ', bpm: 60, mode: 'call', kill: 4, hardUp: 10,
+    moves: ['k1', 'k2', 'k5'],
+    skill: '', skillText: '特別なルールはなし。「タアアタ」（付点8分＋16分）と「タタアア」（16分＋付点8分）。はずむ歩き方をまねしよう。',
+    flavor: 'はずむ足どりで砂漠を行くラクダ。歩くリズムは、いつも「タアアタ・タアアタ」。',
+    teach: '付点8分＋16分・16分＋付点8分',
+    say: { appear: 'タッカ、タッカ……このはずむ歩き、ついてこられる？', lose: 'タッカ……いい足どりだね（ゆっくり歩いていった）', win: 'タッカ！ 足がもつれているよ' } },
+  { id: 'syncosasori', area: 7, name: 'シンコサソリ', bpm: 62, mode: 'call', kill: 4, kana: true, hardUp: 10,
+    moves: ['k3', 'k6', 'k4'],
+    skill: '読みがな（タ・ー・ン）なし', skillText: 'あなたの番は、カタカナが消える。「タタアタ」（16分のシンコペーション）を、音符の形で読もう。',
+    flavor: 'しっぽをタイの形に丸めて踊るサソリ。拍の真ん中をのばす「タタアタ」が決めポーズ。',
+    teach: '16分のシンコペーション（タタアタ）',
+    say: { appear: 'チャッ・チャー・チャッ！ 読みがななしで、このリズム読めるかい？', lose: 'チャッ……いいステップだったぜ（砂にもぐっていった）', win: 'チャッ！ 真ん中ののばしが短いぜ' } },
+  { id: 'tsunagihebi', area: 7, name: 'ツナギヘビ', bpm: 60, mode: 'call', kill: 4, hardUp: 10,
+    moves: ['k7', 'k8', 'k9'],
+    skill: '', skillText: '特別なルールはなし。タイでつながった音は叩かない。「ア」のところは、叩かずにのばしたまま次を待とう。',
+    flavor: '体を輪のようにつなげてのびるヘビ。拍と拍を、タイでなめらかにつなぐのが得意。',
+    teach: '拍をまたぐ16分のタイ',
+    say: { appear: 'シュルル……つながった音は、叩いちゃだめだよ……', lose: 'シュル……きれいにつながったね（するすると去っていった）', win: 'シュルル……タイのところで叩いたね' } },
+  { id: 'sansannifennec', area: 7, name: 'サンサンニフェネック', bpm: 62, mode: 'once', kill: 4, accel: true, hardUp: 10,
+    moves: ['k10', 'k11', 'k12', 'k13'],
+    skill: 'だんだん速くなる', skillText: 'お手本は各リズムの最初の1回だけ。しかもリズムが変わるたびにテンポが2ずつ上がる（最大+12）。3・3・2のはずむリズムに、あわてずついていこう。',
+    flavor: '大きな耳でリズムを聞き分ける砂漠のキツネ。指のシンバルで「3・3・2」を刻み、踊るほど速くなる。',
+    teach: '付点8分の連続（3・3・2）・付点とタイのミックス（テンポアップ）',
+    say: { appear: 'チン・チン・チ！ 3・3・2で踊ろう。だんだん速くなるよ！', lose: 'チン！ いいノリだった！（くるっと回って消えた）', win: 'チン？ ノリが崩れちゃったね' } },
+  { id: 'futenx', area: 7, name: 'フテンクス', bpm: 64, mode: 'rush', kill: 10, boss: true, hardUp: 10,
+    moves: ['k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7', 'k8', 'k9', 'k10', 'k11', 'k12', 'k13'],
+    skill: 'お手本なし', skillText: 'お手本なし。1小節ごとにリズムが変わる。「つぎ ▶」の段の譜面を先読みしよう！',
+    flavor: 'エリア8のボス。オアシスの神殿を守る石の守り神。体に刻まれた付点の模様が、金色に光っている。',
+    teach: 'エリア8の総まとめ（初見）',
+    say: { appear: '……旅の者よ。付点とタイの謎、解けるか', lose: '見事……神殿の扉を開こう。先へ進むがよい', win: '……まだ謎は解けておらぬ。出直すがよい' } },
+  // ---- エリア9「16分応用」（版65：もとのエリア6）（ステージ6の後半・ステージ11：16分音符 応用）。ハードは+10 ----
+  { id: 'tatamander', area: 8, name: 'タタマンダー', bpm: 62, mode: 'call', kill: 4, hardUp: 10,
+    moves: ['h6', 'h7', 's11'],
+    skill: '', skillText: '特別なルールはなし。16分が流れるように続くソロのリズム。お手本と同じに、口で言いながらまねしよう。',
+    flavor: 'お腹を太鼓にして、16分音符をドコドコ叩く火トカゲ。しっぽの炎は、ノッてくるほど大きくなる。',
+    teach: '16分のソロ・ラン',
+    say: { appear: 'ドコドコドコドコ！ 燃えてきたー！ ついてこれる？', lose: 'ドコ……ドコ……（しっぽの火が小さくなって逃げていった）', win: 'ドコドコ！ まだまだ火力が足りないね！' } },
+  { id: 'kaenuma', area: 8, name: 'カエンウマ', bpm: 64, mode: 'call', kill: 4, kana: true, hardUp: 10,
+    moves: ['h14', 'h15', 'h8'],
+    skill: '読みがな（タ・ー・ン）なし', skillText: 'あなたの番は、カタカナが消える。「タタア」「タアアタ」のギャロップを、音符の形で読もう。',
+    flavor: '溶岩の上を駆けぬける炎の馬。ひづめの音は、いつも「タタア・タタア」のギャロップ。',
+    teach: 'ギャロップ（16分＋8分）と付点8分',
+    say: { appear: 'ヒヒーン！ このギャロップ、カタカナなしで読めるか！', lose: 'ヒヒン……いい走りだった（火の粉を残して駆けていった）', win: 'ヒヒーン！ ひづめの音が乱れているぞ' } },
+  { id: 'hitoyasumigame', area: 8, name: 'ヒトヤスミガメ', bpm: 62, mode: 'call', kill: 4, rest: true, hardUp: 10,
+    moves: ['h12', 'h13', 'h18'],
+    skill: '休符で叩くと反撃2倍', skillText: '休符のところで叩くと、反撃が2倍！ 16分の休みは一瞬。手は止めずに、音だけ出さないつもりで。',
+    flavor: '火山のふもとで、お茶を飲みながらひと休みしている大ガメ。16分のすき間の「ン」を、なによりも大事にしている。',
+    teach: '16分の休符まじりのフレーズ',
+    say: { appear: 'ずず……（お茶をすする）……休みの「ン」は、一瞬でも休みじゃよ', lose: 'ほっほっ。よい間じゃった。おかわりをいれようかの', win: '休みで叩いたのう。お茶がこぼれたわい' } },
+  { id: 'hinokodancer', area: 8, name: 'ヒノコダンサー', bpm: 62, mode: 'once', kill: 4, accel: true, hardUp: 10,
+    moves: ['h10', 'h11', 'h16', 'h22'],
+    skill: 'だんだん速くなる', skillText: 'お手本は各リズムの最初の1回だけ。しかもリズムが変わるたびにテンポが2ずつ上がる（最大+12）。裏から入るシンコペーションに、あわてずについていこう。',
+    flavor: '火の粉から生まれた踊り子。拍の裏でステップをふみ、踊るほどに速くなる。',
+    teach: '16分のシンコペーション（テンポアップ）',
+    say: { appear: 'さあ、踊りましょ。だんだん速くなるけど、ついてこられる？', lose: 'ふふっ、いいステップ。また踊ってね（火の粉になって散った）', win: 'あら、もう息切れ？' } },
+  { id: 'magumaguma', area: 8, name: 'マグマグマ', bpm: 64, mode: 'rush', kill: 10, boss: true, hardUp: 10,
+    moves: ['s11', 's14', 's15', 'h2', 'h3', 'h6', 'h7', 'h8', 'h9', 'h10', 'h11', 'h12', 'h13', 'h14', 'h15', 'h16', 'h17', 'h18', 'h19', 'h20', 'h21', 'h22', 'h23', 'h24', 'h25', 'h26'],
+    skill: 'お手本なし', skillText: 'お手本なし。1小節ごとにリズムが変わる。「つぎ ▶」の段の譜面を先読みしよう！',
+    flavor: 'エリア9のボス。マグマの体に、大きな石の太鼓をさげている。この太鼓が鳴ると、火山が16分で噴き上がる。',
+    teach: 'エリア9の総まとめ（初見）',
+    say: { appear: 'グオオオ……！ わが16分の太鼓、受けてみよ！', lose: '見事……おまえのリズム、火山の底まで響いたぞ', win: 'グオオ……リズムが冷えておるぞ。燃やし直してこい' } },
 ];
 // 腕試しの案内役（敵ではない）と、出す譜面（だんだんむずかしく）
 // 2026-12-02 杉山さん「次の小節が何かわからないし、1拍目も間に合うはずがない」→ どの譜面も、叩く前に1小節まるごと「読む時間」をとる。
@@ -2643,7 +2748,7 @@ function bplay(X, buf, t, vol, o) { // X＝{ c, out }。o：pan（左右）／le
 }
 // エリアごとのコード進行（1小節に1つ）。3拍子の小節はワルツの進行
 const BAND_PROG = { a1: ['G', 'Em', 'C', 'D'], a2: ['C', 'Am', 'F', 'G'], a3: ['Am', 'F', 'G', 'Em'], a4: ['D', 'Bm', 'G', 'A'],
-  a5: ['E', 'C#m', 'A', 'B'], a6: ['Em', 'C', 'D', 'B7'], a7: ['A7', 'D7', 'A7', 'E7'], waltz: ['G', 'D7', 'D7', 'G', 'C', 'G', 'D7', 'G'] };
+  a5: ['E', 'C#m', 'A', 'B'], a6: ['Em', 'C', 'D', 'B7'], a7: ['A7', 'D7', 'A7', 'E7'], a8: ['D', 'A', 'Bm', 'G'], a9: ['Am', 'F', 'G', 'E7'], waltz: ['G', 'D7', 'D7', 'G', 'C', 'G', 'D7', 'G'] };
 function bandProg(area, beats) { return beats === 3 ? BAND_PROG.waltz : BAND_PROG[(AREAS[area] || AREAS[0]).id] || BAND_PROG.a1; }
 function bandChord(M) { // 4拍子と3拍子が入れかわるボスでも、それぞれの進行が順に進むように（拍子ごとに数える）
   const pr = bandProg(B.mon.area, M.beats), key = M.beats === 3 ? 'w' : 'n'; B.bar[key] = (B.bar[key] || 0) + 1; return pr[(B.bar[key] - 1) % pr.length]; }
@@ -2666,7 +2771,7 @@ function bandSting(X, kind, t, chord) {
   bplay(X, bassNote(c, bassMidi(chord)), T, BV.sBass, { len: 1.6 });
 }
 // 版40：エリアごとの伴奏の曲調（森＝フォーク／草原＝ポップ／洞窟＝裏拍のレゲエ風／空島＝ふんわり／からくり街＝オルゴール／火山＝ロック／遊園地＝スウィング）
-const BAND_STYLE = { a1: 'folk', a2: 'pop', a3: 'reggae', a4: 'dreamy', a5: 'clock', a6: 'rock', a7: 'swing' };
+const BAND_STYLE = { a1: 'folk', a2: 'pop', a3: 'reggae', a4: 'dreamy', a5: 'clock', a6: 'rock', a7: 'swing', a8: 'reggae', a9: 'clock' };
 function bandStyle(area) { return BAND_STYLE[(AREAS[area] || AREAS[0]).id] || 'folk'; }
 function bandPeek(M) { const pr = bandProg(B.mon.area, M.beats), key = M.beats === 3 ? 'w' : 'n'; return pr[(B.bar[key] || 0) % pr.length]; } // つぎの小節の和音（ベースのつなぎの音に使う）
 // 伴奏：刻みごとに呼ぶ。0小節目のカウントは「カッ・カッ・カッ・カッ」とシェイカー。3拍子はワルツ「ブン・チャッ・チャッ」
@@ -2812,9 +2917,12 @@ function applyPlacement(P) {
   P = Math.max(0, Math.min(TEST_MAX, P | 0));
   SAVE.placement = Math.max(SAVE.placement || 0, P); SAVE.setupDone = true;
   const last = AREAS.length - 1;
-  for (let a = 0; a < Math.min(P, AREAS.length); a++) SAVE.revealAll[AREAS[a].id] = true;
-  for (let a = 1; a <= Math.min(P, last); a++) SAVE.open[AREAS[a].id] = true;
-  SAVE.curArea = Math.min(P, last);
+  // 版65：P（0〜6）→ はじめるエリア。4＝16分音符（手前のシャッフルも開く）／5＝16分の休符と裏／6＝16分応用
+  const PLACE_AREA = ['a1', 'a2', 'a3', 'a4', 'a5', 'a8', 'a6'];
+  const t = Math.min(last, Math.max(0, AREAS.findIndex(A => A.id === PLACE_AREA[P])));
+  for (let a = 0; a < t; a++) SAVE.revealAll[AREAS[a].id] = true;
+  for (let a = 1; a <= t; a++) SAVE.open[AREAS[a].id] = true;
+  SAVE.curArea = t;
   persist();
 }
 const HARD_UP = 20;
@@ -4140,7 +4248,7 @@ function areaClearHtml(a, info) {
   const songUnlock = so.length ? `<div class="unlock song-unlock"><span class="su-icon" aria-hidden="true">♪</span><div><small>曲の難しさが開いた！</small><b>「${so.map(songDiffName).join('」「')}」</b></div><button class="btn" type="button" data-act="song-open">曲えらびへ</button></div>` : '';
   return `<div class="area-clear"><p class="ac-title">AREA CLEAR!</p><p class="ac-sub">エリア${A.no}「${A.name}」制覇</p><div class="parade">${parade}</div>${songUnlock}
     ${NA ? `<div class="unlock"><span class="thumb" style="background-image:url(art/web/${NA.bg}.webp)"></span><div><small>新しいエリアが開いた！</small><b>エリア${NA.no}「${NA.name}」</b></div></div>`
-      : `<p class="tip">エリア${NEXT_TEASER.no}（16分のシャッフル・12/8拍子）は準備中です。ここまで遊んでくれてありがとう！ 各エリアのボスやハード、リズムのマスターにも挑戦してみてください。</p>`}</div>`;
+      : `<p class="tip">エリア${NEXT_TEASER.no}（3連符）からは準備中です。ここまで遊んでくれてありがとう！ 各エリアのボスやハード、リズムのマスターにも挑戦してみてください。</p>`}</div>`;
 }
 // 図鑑に登録したときのカード（くるっと回って出てくる）
 function dexCardHtml(i) {
