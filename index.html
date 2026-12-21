@@ -1,5 +1,5 @@
 <title>リズムトレクエスト</title>
-<meta name="rq-version" content="ポップ版61">
+<meta name="rq-version" content="ポップ版62">
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子まで、7つのエリアを旅する。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -346,6 +346,9 @@ button{font-family:inherit;color:inherit}
 .teacher-only{margin-top:14px} .teacher-only summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--muted)} .teacher-only .check{margin-top:8px}
 .ver-line{text-align:center;margin:6px 0 18px;opacity:.75}
 .how-faq{display:grid;gap:6px;margin-top:8px}
+.quiet-motion .art .pend{animation:none}
+.cal-quiet{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(127,209,255,.10);border:1px solid rgba(127,209,255,.35)}
+.cal-quiet p{text-align:left;margin:0 0 8px;font-size:13.5px;line-height:1.7} .cal-quiet p:last-child{margin-bottom:0} .cal-quiet .row{gap:8px;flex-wrap:wrap;justify-content:center}
 .how-faq details{border:1px solid var(--glass-line);border-radius:12px;background:rgba(255,255,255,.05);padding:9px 12px}
 .how-faq summary{cursor:pointer;font-weight:800;font-size:14px;color:#fff}
 .how-faq p{margin:6px 0 2px;font-size:13.5px;line-height:1.7;color:var(--muted)}
@@ -1332,6 +1335,11 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
         <button class="btn" type="button" id="calib-auto">自動に戻す</button>
       </div>
     </div>
+    <div class="card" id="quiet-card">
+      <h3>リズムに合わせて動く目印</h3>
+      <p>譜面の上を進む光・拍ごとに光る攻撃ボタン・拍に合わせて弾むモンスターのことです。Bluetoothイヤホンなどで音が遅れて届くと、これが音より先に動いて見えて、つられて早く叩いてしまいます。そのときは消して、音だけを聴いて叩いてください（判定は変わりません）。</p>
+      <label class="check"><input type="checkbox" id="opt-quiet"> 動く目印を消す（音だけを聴いて叩く）</label>
+    </div>
     <div class="card">
       <h3>お手本の声</h3>
       <label class="check"><input type="checkbox" id="opt-voice"> お手本の小節で、声の「タ・ア・ン」を鳴らす。切ると、お手本の小節は譜面とクリックだけになります（目で読む練習）</label>
@@ -1420,7 +1428,7 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
         <p class="how-lead">気になるところを押すと、くわしく出ます。</p>
         <div class="how-faq">
           <details><summary>むずかしくて勝てない</summary><p>「ゆっくり練習」（テンポ−10）で慣れてから挑みましょう。図鑑に載るのは、基準のテンポで倒したときだけです。簡単すぎる・難しすぎると感じたら、設定の「レベルチェックをもう一度」で、いまの腕前に合ったエリアを開き直せます。</p></details>
-          <details><summary>◎が出にくい・イヤホンを替えた</summary><p>設定の「音合わせ」で、端末の音の遅れを測り直してください。Bluetoothイヤホンは音が遅れて聞こえるので、つけたまま測ります。</p></details>
+          <details><summary>◎が出にくい・イヤホンを替えた</summary><p>設定の「音合わせ」で、端末の音の遅れを測り直してください。Bluetoothイヤホンは音が遅れて聞こえるので、つけたまま測ります。譜面の上を進む光が音より先に動いて見えるときは、設定の「リズムに合わせて動く目印」で消せます。</p></details>
           <details><summary>もっと強い相手と戦いたい</summary><p>地図のいちばん下のボスには、ほかのモンスターをとばして、いきなり挑めます。勝てばつぎのエリアが開きます。倒したモンスターには「ハード」（テンポ+20・16分のエリアは+10・お手本なし）も出ます。</p></details>
           <details><summary>「覚えたリズム」って？</summary><p>1小節をノーミスで叩けたリズムは「もう少し」、ちがう戦いでもう一度できたら「マスター」になります。結果の画面から、苦手なリズムだけをゆっくり練習することもできます。</p></details>
           <details><summary>16分音符・ハネるリズム・3拍子の読み方</summary><p>16分音符のエリア（5・6）は、1拍を「タ・タ・タ・タ」の4つに分けて読みます（読みがなも1拍4文字）。エリア7で譜面の右上に「ハネる」とあるときは、8分音符の2つ目を拍の後ろ寄り（3連符の3つ目）に置きます。「3拍子」は1小節に3拍です。</p></details>
@@ -1461,7 +1469,7 @@ function loadSave() {
   catch (e) { return {}; }
 }
 const DEFAULT_VOICE = 'vv-tsumugi';
-const SAVE = Object.assign({ defeated: {}, hard: {}, calib: null, unlockAll: false, setupDone: false, revealUpTo: 0, passed: false, voice: DEFAULT_VOICE, voiceChosen: false, exp: 0,
+const SAVE = Object.assign({ defeated: {}, hard: {}, calib: null, quietMotion: false, unlockAll: false, setupDone: false, revealUpTo: 0, passed: false, voice: DEFAULT_VOICE, voiceChosen: false, exp: 0,
   cleared: {}, open: {}, revealAll: {}, lose: {}, curArea: 0, placement: null, tech: {}, day: null, streak: 0, band: true, bgm: false, voiceOff: false, gear: null }, loadSave());
 // エリアごとの記録（2026-12-01 エリア2・3を追加）：cleared＝主を倒した／open＝腕試しなどで開いた／revealAll＝全員を出してある／lose＝続けて負けた回数
 ['cleared', 'open', 'revealAll', 'lose', 'tech'].forEach(k => { if (!SAVE[k] || typeof SAVE[k] !== 'object') SAVE[k] = {}; });
@@ -2965,7 +2973,8 @@ function frame() {
 
 function applyVisual(ev) {
   const M = B.measures[ev.k];
-  if (ev.s % M.div === 0) { // 拍ごとに攻撃ボタンが光る（足ぶみの目安）。モンスターも拍で「ぴょこっ」と弾む
+  const QM = !!SAVE.quietMotion; // 版62：動く目印を消す設定（音が遅れて届く端末用）
+  if (ev.s % M.div === 0 && !QM) { // 拍ごとに攻撃ボタンが光る（足ぶみの目安）。モンスターも拍で「ぴょこっ」と弾む
     pad.classList.add('beat'); setTimeout(() => pad.classList.remove('beat'), 110);
     const im = $('mon-art').firstElementChild;
     if (im && B.song && B.song.lv) { im.classList.remove('bop', 'bop1', 'dz1a', 'dz1b', 'dz2a', 'dz2b', 'dz3a', 'dz3b'); void im.offsetWidth; im.classList.add('dz' + B.song.lv + ((ev.s / M.div) % 2 ? 'b' : 'a')); }
@@ -2976,13 +2985,13 @@ function applyVisual(ev) {
   // 「今ここ」の光（霧のあいだは消える）
   const cur = document.getElementById('cur');
   if (cur) {
-    const hide = M.role === 'count' || (B.mon.fog && M.role === 'play');
+    const hide = QM || M.role === 'count' || (B.mon.fog && M.role === 'play');
     cur.setAttribute('x', hide ? -200 : curX(ev.s, 4 / M.div, 4 / M.beats));
   }
   if (M.role === 'count' && ev.s % M.div === 0) setTurn('count', ev.s / M.div + 1, M);
   if (M.role === 'demo') {
     const type = M.types[ev.s];
-    if (type === 'hit') retrigger($('mon-wrap'), 'sing');
+    if (type === 'hit' && !QM) retrigger($('mon-wrap'), 'sing');
     if (B.mon.rest) $('mon-art').classList.toggle('rest-fade', type === 'rest');
   } else if (B.mon.rest) {
     $('mon-art').classList.remove('rest-fade');
@@ -4366,6 +4375,7 @@ function renderSettings() {
     ? `${fmtCalib(v)}（測った値）`
     : `自動（${ctx ? Math.round(outLat() * 1000) + 'ms' : '端末の値'}）`;
   $('opt-unlock').checked = !!SAVE.unlockAll;
+  $('opt-quiet').checked = !!SAVE.quietMotion;
   if (SAVE.unlockAll) $('teacher-opts').open = true; // 版61：入れてあるときは開いて見せる
   $('opt-band').checked = bandOn();
   $('opt-voice').checked = !SAVE.voiceOff;
@@ -4488,12 +4498,19 @@ function calibCard(res) {
     : estMs <= -20 ? `音より約${-estMs}ms早めに叩いていました。判定をそれに合わせました。`
     : 'この端末の遅れはほとんどありませんでした。このまま遊べます。';
   if (res.q === 'rough') msg += ' 叩くタイミングがばらついたので、もう一度測ると、より正確になります。';
-  const react = res.react ? '<p class="tc-cal">※ 遅れが大きめです。Bluetoothイヤホンなら、このままでOKです。そうでなければ、音を聞いてから叩いていたかもしれません。手拍子のように音と同時に叩くつもりで、もう一度測ってみてください。</p>' : '';
+  // 版62：音が大きく遅れて届いている（端末の申告より、測った値がずっと大きい）＝Bluetoothイヤホンなどのとき、動く目印を消すか聞く
+  const late = res.est >= 0.15 && res.est - outLat() >= 0.10;
+  let quiet = '';
+  if (late && !SAVE.quietMotion) quiet = `<div class="cal-quiet"><p>🎧 音が約${estMs}ms遅れて届いています（Bluetoothイヤホンなどのとき）。このままだと、譜面の上を進む光や拍で光るボタンが音より先に動いて見えて、つられて早く叩いてしまいます。<b>動く目印を消して、音だけを聴いて叩きますか？</b>（判定は変わりません。設定でいつでももどせます）</p><div class="row"><button class="btn btn-primary" type="button" data-quiet="on">動く目印を消す</button><button class="btn" type="button" data-quiet="keep">このまま</button></div></div>`;
+  else if (late) quiet = '<div class="cal-quiet"><p>🎧 動く目印は消してあります（音だけを聴いて叩く設定）。イヤホンを外したら、設定の「リズムに合わせて動く目印」でもどせます。</p></div>';
+  else if (SAVE.quietMotion && res.est < 0.10) quiet = `<div class="cal-quiet"><p>音の遅れはほとんどありません。消してある動く目印（譜面の上を進む光など）を、もどしますか？</p><div class="row"><button class="btn btn-primary" type="button" data-quiet="off">動く目印をもどす</button><button class="btn" type="button" data-quiet="keep">このまま</button></div></div>`;
+  const react = !res.react ? '' : late ? '<p class="tc-cal">※ Bluetoothイヤホンでないのに遅れが大きいときは、音を聞いてから叩いていたかもしれません。手拍子のように音と同時に叩くつもりで、もう一度測ってみてください。</p>'
+    : '<p class="tc-cal">※ 遅れが大きめです。Bluetoothイヤホンなら、このままでOKです。そうでなければ、音を聞いてから叩いていたかもしれません。手拍子のように音と同時に叩くつもりで、もう一度測ってみてください。</p>';
   return `<div class="tend-card cal-card ${res.q === 'rough' ? 'early' : 'just'}">
     <div class="tc-h"><small>叩いたタイミングのそろい方</small><b>${word}</b><em>ばらつき ±${sdMs}ms</em></div>
     <div class="tc-meter" aria-hidden="true">${dots}</div>
     <div class="tc-ends" aria-hidden="true"><span>◀ 早い</span><span>測った値</span><span>遅い ▶</span></div>
-    <p class="tc-tip">${msg}</p>${react}
+    <p class="tc-tip">${msg}</p>${quiet}${react}
   </div>`;
 }
 $('btn-calib').addEventListener('click', () => { if (calib.on) endCalib(false); else startCalib(SETTINGS_UI); });
@@ -4503,6 +4520,18 @@ $('calib-minus').addEventListener('click', () => nudge(-0.01));
 $('calib-plus').addEventListener('click', () => nudge(0.01));
 $('calib-auto').addEventListener('click', () => { SAVE.calib = null; persist(); renderSettings(); });
 $('opt-unlock').addEventListener('change', e => { SAVE.unlockAll = e.target.checked; persist(); });
+// 版62：動く目印を消す
+function setQuiet(on) { SAVE.quietMotion = !!on; persist(); document.body.classList.toggle('quiet-motion', SAVE.quietMotion); const c = $('opt-quiet'); if (c) c.checked = SAVE.quietMotion; }
+document.body.classList.toggle('quiet-motion', !!SAVE.quietMotion);
+$('opt-quiet').addEventListener('change', e => setQuiet(e.target.checked));
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-quiet]'); if (!b) return;
+  const box = b.closest('.cal-quiet'), on = b.dataset.quiet === 'on', keep = b.dataset.quiet === 'keep';
+  if (!keep) setQuiet(on);
+  if (box) box.innerHTML = keep ? '<p>このままにしました。あとから設定の「リズムに合わせて動く目印」で消せます。</p>'
+    : on ? '<p>✅ 動く目印を消しました。音だけを聴いて叩いてください。イヤホンを外したら、設定の「リズムに合わせて動く目印」でもどせます。</p>'
+    : '<p>✅ 動く目印をもどしました。</p>';
+});
 const resetWho = () => PROF.list.length > 1 ? `「${profName()}」の` : ''; // 版61：消すのは、いまのプレイヤーの記録だけ
 $('btn-reset').addEventListener('click', () => { $('reset-confirm').hidden = false; $('reset-msg').textContent = `${resetWho()}倒したモンスター・開いたエリア・レベル・覚えたリズム・装備・曲のランクとハイスコアを消します。音合わせと声の設定は残ります。消すと元にもどせません。`; });
 $('btn-reset-no').addEventListener('click', () => { $('reset-confirm').hidden = true; $('reset-msg').textContent = ''; });
