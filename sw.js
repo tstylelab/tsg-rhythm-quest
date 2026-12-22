@@ -1,4 +1,4 @@
-// リズムトレクエスト — Service Worker（版55）
+// リズムトレクエスト — Service Worker（版55・版70で修正）
 // 目的は「アプリとして入れられるようにする」ことだけ。
 // ・ページ（index.html）は必ずネットから最新を取る。電波がないときだけ、前に取ったページを出す
 // ・音・絵・フォントには手を出さない（ブラウザのふつうの読み込みのまま）→ 直した版がすぐ届く・端末の容量を食わない
@@ -18,7 +18,8 @@ self.addEventListener('fetch', (e) => {
     const cache = await caches.open(CACHE);
     try {
       const res = await fetch(req);
-      if (res && res.ok) cache.put('./', res.clone());
+      // 版70：控えるのはアプリのページ（HTML）だけ。動画や絵を直接開いたときに、控えが入れかわらないように
+      if (res && res.status === 200 && (res.headers.get('Content-Type') || '').includes('text/html')) cache.put('./', res.clone());
       return res;
     } catch (err) {
       return (await cache.match('./')) || Response.error();

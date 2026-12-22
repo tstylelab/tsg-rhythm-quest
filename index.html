@@ -1,5 +1,5 @@
 <title>リズムトレクエスト</title>
-<meta name="rq-version" content="ポップ版69">
+<meta name="rq-version" content="ポップ版70">
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子まで、9つのエリアを旅する。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1147,6 +1147,19 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
 @media (max-width:899px){.tboss-tag{left:auto;right:0;transform:none}} /* 長い名前でも画面の右に切れない */
 @media (min-width:900px){.tboss{margin-left:-14px}.tboss-tag{font-size:13.5px;padding:5px 14px 6px}.tboss-tag b{font-size:16px}}
 
+/* ===== 版70：遊び方の動画 ===== */
+.steps-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 10px;margin:6px 0 -2px}
+.steps-row .steps-h{margin:0}
+.vid-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px 16px 6px 12px;border-radius:99px;border:0;background:#fff;color:#1d2440;font:800 14px/1.3 var(--f-body);cursor:pointer;box-shadow:0 3px 0 rgba(20,20,40,.45)}
+.vid-btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(20,20,40,.45)}
+.vid-btn svg{width:18px;height:18px;flex:none;color:#6a48e0}
+.how-card > .vid-btn{display:flex;width:100%;margin:0 0 12px}
+#vid{z-index:30;padding:10px}
+.vid-modal .vid-card{max-width:min(1100px,calc((100vh - 110px) * 16 / 9));max-width:min(1100px,calc((100dvh - 110px) * 16 / 9));max-height:none;overflow:visible;padding:10px;display:grid;gap:10px}
+.vid-modal video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#000;border-radius:10px}
+.vid-modal .btn{justify-self:center;min-width:140px}
+.vid-err{margin:0;text-align:center;font-size:14px;color:#fff}
+
 /* ===== 版55：全画面・アプリにする（杉山さん 12-20） ===== */
 #scr-title .title-wrap{position:relative}
 .app-pill{position:absolute;top:calc(env(safe-area-inset-top,0px) + 2px);z-index:5;display:inline-flex;align-items:center;gap:5px;
@@ -1221,7 +1234,7 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
         <button class="btn-fight tm-btn" id="btn-start" type="button">リズムトレ開始</button>
         <button class="btn-fight tm-btn tm-songs" id="btn-title-songs" type="button">♪ 曲で演奏する</button>
       </div>
-      <p class="steps-h">遊び方</p>
+      <div class="steps-row"><p class="steps-h">遊び方</p><button class="vid-btn" type="button" data-video><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z"/></svg><span>動画で見る（54秒）</span></button></div>
       <div class="steps3">
         <button class="step" type="button" data-how="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><b>① お手本を<wbr>聴く</b><span class="more">くわしく</span></button>
         <button class="step" type="button" data-how="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v6"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4 14.5a1.6 1.6 0 0 1 2.6-1.8L9 15"/></svg><b>② まねして<wbr>タップ</b><span class="more">くわしく</span></button>
@@ -1421,8 +1434,16 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
     </div>
   </div>
 
+  <div class="modal vid-modal" id="vid" hidden>
+    <div class="card vid-card" role="dialog" aria-label="遊び方の動画">
+      <video id="vid-el" controls playsinline preload="none"></video>
+      <p class="vid-err" id="vid-err" hidden>動画を読み込めませんでした。電波のよい所で、もう一度開いてください。</p>
+      <button class="btn" type="button" id="vid-close">とじる</button>
+    </div>
+  </div>
   <div class="modal" id="how" hidden>
     <div class="card how-card" role="dialog" aria-label="遊び方">
+      <button class="vid-btn" type="button" data-video><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z"/></svg><span>動画で見る（54秒）</span></button>
       <div class="how-tabs" role="tablist">
         <button type="button" class="how-tab" data-how="0">① 聴く</button><button type="button" class="how-tab" data-how="1">② タップ</button><button type="button" class="how-tab" data-how="2">③ 攻撃</button><button type="button" class="how-tab" data-how="3">④ ヘルプ</button>
       </div>
@@ -4383,7 +4404,24 @@ document.querySelectorAll('#scr-title .step[data-how], #how .how-tab').forEach(b
 $('how-next').addEventListener('click', () => { const i = +$('how-next').dataset.i; if (i < 3) howShow(i + 1); else $('how').hidden = true; });
 $('how-close').addEventListener('click', () => { $('how').hidden = true; });
 $('how').addEventListener('click', e => { if (e.target === $('how')) $('how').hidden = true; });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('how').hidden) $('how').hidden = true; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('how').hidden && $('vid').hidden) $('how').hidden = true; });
+// 版70：遊び方の動画。押したときだけ読み込む。閉じたら止めて、残りの読み込みもやめる
+const VIDEO_SRC = 'video/tutorial.mp4?v=70';
+function videoOpen() {
+  const v = $('vid-el'); $('vid-err').hidden = true; $('vid').hidden = false;
+  v.src = VIDEO_SRC; const r = v.play(); if (r && r.catch) r.catch(() => {}); // 自動で始まらない端末では、再生ボタンを押してもらう
+}
+function videoClose() {
+  const v = $('vid-el'); if ($('vid').hidden) return;
+  if (document.fullscreenElement === v) document.exitFullscreen().catch(() => {});
+  v.pause(); v.removeAttribute('src'); v.load(); $('vid').hidden = true;
+}
+document.querySelectorAll('[data-video]').forEach(b => b.addEventListener('click', videoOpen));
+$('vid-close').addEventListener('click', videoClose);
+$('vid').addEventListener('click', e => { if (e.target === $('vid')) videoClose(); });
+$('vid-el').addEventListener('error', () => { if ($('vid-el').getAttribute('src')) $('vid-err').hidden = false; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') videoClose(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) $('vid-el').pause(); });
 
 /* 版63：記録の引っこし（書き出し・読み込み） */
 const MOVE_APP = 'tsg-rhythm-quest', MOVE_BAK = 'tsg-rhythm-quest-backup';
