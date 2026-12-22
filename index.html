@@ -1,5 +1,5 @@
 <title>リズムトレクエスト</title>
-<meta name="rq-version" content="ポップ版68">
+<meta name="rq-version" content="ポップ版69">
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子まで、9つのエリアを旅する。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1109,7 +1109,7 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
 #scr-title .title-stage{gap:0;padding:4px 0 16px;margin-top:-4px}
 #scr-title .title-stage .art-box{width:clamp(72px,22vw,150px);height:clamp(72px,22vw,150px);margin-left:-7vw;filter:drop-shadow(0 6px 6px rgba(0,0,0,.28))}
 #scr-title .title-stage .art-box:first-child{margin-left:0}
-#scr-title .title-stage .art-box:nth-child(2n){transform:translateY(-8%)}
+#scr-title .title-stage > .art-box:nth-child(2n){transform:translateY(-8%)}
 #scr-title .title-stage .art-box.big{width:clamp(104px,32vw,220px);height:clamp(104px,32vw,220px);margin-left:-5vw;transform:none}
 #scr-title .title-stage::after{left:2%;right:2%;height:28px;bottom:6px;background:radial-gradient(ellipse,rgba(10,30,20,.42),transparent 70%)}
 /* 背の低い画面（「冒険に出る」まで1画面に収める） */
@@ -1132,6 +1132,20 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
   #scr-title .title-stage .art-box{width:clamp(80px,15vh,150px);height:clamp(80px,15vh,150px)}
   #scr-title .title-stage .art-box.big{width:clamp(110px,22vh,220px);height:clamp(110px,22vh,220px)}
 }
+
+/* ===== 版69：トップの「今いるエリアのボス」 ===== */
+.tboss{position:relative;display:block;flex:none;margin-left:-5vw}
+#scr-title .title-stage .tboss .art-box.big{margin-left:0}
+@media (max-height:760px){.tboss{margin-left:max(-5vw,-20px)}}
+.tboss-tag{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;white-space:nowrap;padding:4px 11px 5px;border-radius:11px;
+  background:rgba(12,20,38,.9);border:1.5px solid var(--gold);color:#fff;font:800 11.5px/1.25 var(--f-body);box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.tboss-tag b{color:var(--gold);font-size:13.5px}
+
+#scr-title .title-stage{padding-bottom:22px}
+.tboss .sil img{opacity:.92;filter:brightness(0) saturate(0) drop-shadow(0 0 1.5px #ffe9a8) drop-shadow(0 0 7px rgba(255,214,102,.95))!important}
+.tboss .q{display:block;position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);z-index:2;font:800 clamp(40px,11vmin,76px)/1 var(--f-display);color:var(--gold);-webkit-text-stroke:5px var(--outline);paint-order:stroke fill}
+@media (max-width:899px){.tboss-tag{left:auto;right:0;transform:none}} /* 長い名前でも画面の右に切れない */
+@media (min-width:900px){.tboss{margin-left:-14px}.tboss-tag{font-size:13.5px;padding:5px 14px 6px}.tboss-tag b{font-size:16px}}
 
 /* ===== 版55：全画面・アプリにする（杉山さん 12-20） ===== */
 #scr-title .title-wrap{position:relative}
@@ -4849,10 +4863,16 @@ function drawForest() {
   for (let x = -40; x < 1260; x += 48 + rnd() * 46) s += tree(x, 306, 100 + rnd() * 70, 30 + rnd() * 14, '#0b1c19');
   $('forest').innerHTML = s;
 }
+// 版69：いま挑んでいるエリアのボス（倒していたら、つぎの倒していないボス）。全部倒していたら -1
+function titleBossArea() {
+  const n = AREAS.length; let a = Number.isInteger(SAVE.curArea) ? Math.max(0, Math.min(SAVE.curArea, n - 1)) : 0; while (a > 0 && !areaOpen(a)) a--;
+  for (let k = 0; k < n; k++) { const x = (a + k) % n; if (!areaCleared(x)) return x; }
+  return -1;
+}
 function drawTitle() {
-  // エリア1〜7の旅の広がりが見えるように、いろいろなエリアから（最後のエリアの主は影のまま）
+  const a = titleBossArea(), i = bossIdx(a < 0 ? AREAS.length - 1 : a), m = MONSTERS[i], sil = a >= 0 && !isRevealed(i); // 影かどうかは地図と同じ決まり
   $('title-lineup').innerHTML = ['donguri', 'futeneko', 'zenmainezumi', 'haneusagi'].map(id => `<span class="art-box">${ART[id]}</span>`).join('')
-    + `<span class="art-box big sil">${ART.kanranshaking}</span>`;
+    + `<span class="tboss"><span class="art-box big${sil ? ' sil' : ''}">${ART[m.id]}</span>${sil ? '<i class="q" aria-hidden="true">？</i>' : ''}<span class="tboss-tag">${a < 0 ? '<b>全エリアクリア！</b>' : `エリア${AREAS[a].no}のボス<b>${sil ? '？？？' : m.name}</b>`}</span></span>`;
 }
 // プレイヤーの切りかえ・追加・名前の変更・消す（消すのは2回押したときだけ）
 let whoEditId = null, whoDelArmed = false;
@@ -4906,6 +4926,7 @@ $('who-del').addEventListener('click', () => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('who').hidden) $('who').hidden = true; });
 function renderTitle() {
+  drawTitle();
   $('btn-who').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><b>${escH(profName())}</b><span>切りかえ ▾</span>`;
   const has = (SAVE.exp || 0) > 0 || SAVE.setupDone;
   const pc = $('title-player'); pc.hidden = !has; if (has) pc.innerHTML = playerCardHtml();
@@ -4929,7 +4950,6 @@ function drawScene() {
 }
 
 drawForest();
-drawTitle();
 drawScene();
 renderTitle();
 renderCredits();
