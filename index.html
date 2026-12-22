@@ -1,5 +1,5 @@
 <title>リズムトレクエスト</title>
-<meta name="rq-version" content="ポップ版67">
+<meta name="rq-version" content="ポップ版68">
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子まで、9つのエリアを旅する。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -884,8 +884,8 @@ body[data-area="a9"], body[data-area="a9"] .scene{background-image:url(art/web/b
    位置は箱に対する％（中心x・中心y・幅）で、GEAR の place に書く */
 .hero-fig{position:relative;display:inline-block;aspect-ratio:1/1;flex:none}
 .hero-fig .hg{position:absolute;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;transform:translate(-50%,-50%)}
-.hero-fig .hg.base{left:50%;top:50%;width:100%}
-.hero-fig .hg.back{z-index:1}.hero-fig .hg.weapon{z-index:2}.hero-fig .hg.base{z-index:3}.hero-fig .hg.head{z-index:4}.hero-fig .hg.pet{z-index:5}
+.hero-fig .hg.base,.hero-fig .hg.full{left:50%;top:50%;width:100%}
+.hero-fig .hg.back,.hero-fig .hg.inner{z-index:1}.hero-fig .hg.base{z-index:2}.hero-fig .hg.front{z-index:3}.hero-fig .hg.head{z-index:4}.hero-fig .hg.weapon{z-index:5}.hero-fig .hg.hand{z-index:6}.hero-fig .hg.pet{z-index:7}
 .player-card .hero-fig{width:84px;grid-row:span 2;margin:-10px -4px -6px -8px}
 .mebar .who .hero-fig{width:40px;margin:-12px 0 -8px -6px;vertical-align:middle}
 .pc-gear{grid-column:1/-1;margin-top:6px;width:100%}
@@ -2067,53 +2067,53 @@ const AVATAR = '<svg class="avatar" viewBox="0 0 48 48" aria-hidden="true"><path
    杉山さん「ステージをクリアすると武器などが手に入り、自分で見られて、主人公に着けていける。子どもが喜ぶ」。
    見た目だけ（強さは変わらない）。モンスターを基準テンポで初めて倒すと、決まった装備がもらえる（全部のモンスターではない）。
    place＝主人公の箱に対する％（中心x・中心y・幅）。主人公ごとに頭の位置が少し違うときは placeB を使う */
-const HEROES = [{ id: 'a', name: '男の子', img: 'hero_a' }, { id: 'b', name: '女の子', img: 'hero_b_teal' }];
+const HEROES = [{ id: 'a', name: '男の子', img: 'hero_a' }, { id: 'b', name: '女の子', img: 'hero_b_teal2' }];
 const SLOTS = [{ id: 'head', name: 'あたま' }, { id: 'weapon', name: '武器' }, { id: 'back', name: 'せなか' }, { id: 'pet', name: 'おとも' }];
 const GEAR = [
   { id: 'acorn', slot: 'head', name: 'どんぐりのかぶと', img: 'gear_acorn', from: 'donguri', desc: 'どんぐりのぼうしを、じょうぶなかぶとにしたもの。',
-    place: { x: 50, y: 14.6, w: 37.4 } },
+    place: { x: 50, y: 15.2, w: 44 }, cut: [40, 19, 60] },
   { id: 'owlcape', slot: 'back', name: 'フクロウの羽マント', img: 'gear_owlcape', from: 'owl', desc: '夜の森のフクロウの羽でできたマント。',
     place: { x: 50, y: 49.6, w: 60 } },
   { id: 'bee', slot: 'pet', name: 'おともミツバチ', img: 'gear_bee', from: 'bee', desc: 'いっしょに旅をしてくれる、小さなミツバチ。',
     place: { x: 77, y: 29, w: 33 } },
   { id: 'metronome', slot: 'weapon', name: 'メトロノームの剣', img: 'gear_metronome', from: 'boss', desc: 'カチコチ大樹から手に入れた、拍を刻む剣。',
-    place: { x: 29.8, y: 43.1, w: 50 } },
+    place: { x: 29.7, y: 43.1, w: 50 } },
   { id: 'leafhat', slot: 'head', name: 'タヌキのはっぱ帽子', img: 'gear_leafhat', from: 'tatanuki', desc: 'タタヌキが頭にのせていた、大きなはっぱの帽子。',
-    place: { x: 49.9, y: 14.6, w: 38.3 } },
+    place: { x: 50, y: 15.0, w: 45.5 }, cut: [40, 18.5, 60] },
   { id: 'squirrel', slot: 'pet', name: 'おともリス', img: 'gear_squirrel', from: 'futagorisu', desc: 'どんぐりの太鼓をたたく、小さなリス。',
     place: { x: 77.2, y: 29.3, w: 33.1 } },
   { id: 'windspear', slot: 'weapon', name: '風車のやり', img: 'gear_windspear', from: 'bunbunmill', desc: 'ブンブンミルの羽根でできた、風を起こすやり。',
-    place: { x: 29.8, y: 43.1, w: 50.1 } },
+    place: { x: 29.7, y: 39.5, w: 50.1 } },
   { id: 'mushroomcap', slot: 'head', name: 'キノコのぼうし', img: 'gear_mushroomcap', from: 'ntakinoko', desc: '休符の形の水玉が光る、キノコのかぶと。',
-    place: { x: 49.9, y: 16.3, w: 38.2 } },
+    place: { x: 50, y: 15.8, w: 50 }, cut: [40, 19, 60] },
   { id: 'batwings', slot: 'back', name: 'コウモリのつばさ', img: 'gear_batwings', from: 'urakomori', desc: '洞窟を飛びまわるコウモリのつばさ。',
     place: { x: 50.1, y: 41.0, w: 64.0 } },
   { id: 'crystalsword', slot: 'weapon', name: '水晶のドラゴンソード', img: 'gear_crystalsword', from: 'uradragon', desc: 'ウラドラゴンの水晶でできた、青く光る剣。',
-    place: { x: 29.8, y: 43.1, w: 50.1 } },
+    place: { x: 29.7, y: 40.1, w: 50.1 } },
   { id: 'cloudcat', slot: 'pet', name: 'おともネコ', img: 'gear_cloudcat', from: 'futeneko', desc: '雲の上でいつも昼寝している、のんびりネコ。',
     place: { x: 77.2, y: 29.3, w: 33.1 } },
   { id: 'birdwings', slot: 'back', name: 'ムスビドリのつばさ', img: 'gear_birdwings', from: 'musubidori', desc: '空島の鳥の、空色の羽のつばさ。',
     place: { x: 50.0, y: 40.0, w: 66.0 } },
   { id: 'whalestaff', slot: 'weapon', name: 'くじらのつえ', img: 'gear_whalestaff', from: 'nobikujira', desc: 'ノビクジラの雲から作った、長いつえ。',
-    place: { x: 29.8, y: 43.1, w: 50.1 } },
+    place: { x: 29.7, y: 38.9, w: 50.1 } },
   { id: 'goggles', slot: 'head', name: '歯車のゴーグル帽', img: 'gear_goggles', from: 'haguruman', desc: 'からくり街の技師がかぶる、ゴーグルつきの帽子。',
-    place: { x: 49.9, y: 14.0, w: 38.2 } },
+    place: { x: 50, y: 14.4, w: 45 }, cut: [40, 19, 60] },
   { id: 'windupkey', slot: 'back', name: 'ゼンマイのねじ', img: 'gear_windupkey', from: 'zenmainezumi', desc: 'せなかにつける、金色のゼンマイ。',
-    place: { x: 50.0, y: 47.8, w: 59.9 } },
+    place: { x: 50.0, y: 38.0, w: 56.0 } },
   { id: 'clocksword', slot: 'weapon', name: '時計の針の剣', img: 'gear_clocksword', from: 'bonbondokei', desc: 'ボンボンドケイの長い針でできた剣。',
-    place: { x: 29.8, y: 43.1, w: 50.0 } },
+    place: { x: 29.7, y: 40.5, w: 50.0 } },
   { id: 'flamecape', slot: 'back', name: 'ほのおのマント', img: 'gear_flamecape', from: 'kaenuma', desc: 'カエンウマのたてがみのような、ほのお模様のマント。',
     place: { x: 50.1, y: 51.3, w: 60.0 } },
   { id: 'turtle', slot: 'pet', name: 'おともカメ', img: 'gear_turtle', from: 'hitoyasumigame', desc: '湯気にのってふわふわついてくる、のんびりカメ。',
     place: { x: 77.2, y: 29.3, w: 33.4 } },
   { id: 'magmahammer', slot: 'weapon', name: 'マグマの太鼓ハンマー', img: 'gear_magmahammer', from: 'magumaguma', desc: 'マグマグマが太鼓をたたいていた、大きなハンマー。',
-    place: { x: 29.8, y: 43.1, w: 50.1 } },
-  { id: 'boater', slot: 'head', name: 'むぎわらのカンカン帽', img: 'gear_boater', from: 'haneusagi', desc: 'ハネウサギとおそろいの、リボンつきの帽子。',
-    place: { x: 49.9, y: 16.2, w: 38.2 } },
+    place: { x: 29.7, y: 39.9, w: 50.1 } },
+  { id: 'boater', slot: 'head', name: 'むぎわらのカンカン帽', img: 'gear_boater2', from: 'haneusagi', desc: 'ハネウサギとおそろいの、リボンつきの帽子。',
+    place: { x: 50, y: 13.6, w: 32.6 }, cut: [49, 18.6, 51], flat: true },
   { id: 'flamingo', slot: 'pet', name: 'おともフラミンゴ', img: 'gear_flamingo', from: 'waltzflamingo', desc: '片足でくるくる回る、小さなフラミンゴ。',
     place: { x: 77.1, y: 29.3, w: 38.0 } },
   { id: 'kingbaton', slot: 'weapon', name: '王様の指揮棒', img: 'gear_kingbaton', from: 'kanranshaking', desc: 'カンランシャキングの、観覧車のかざりがついた指揮棒。',
-    place: { x: 29.8, y: 43.1, w: 50.1 } },
+    place: { x: 29.7, y: 39.3, w: 50.1 } },
 ];
 const GEAR_BY = Object.fromEntries(GEAR.map(g => [g.id, g]));
 /* 版53：装備の強さの数字（杉山さん 12-17・12-20）。決まり：リズム練習の中身は変えない（12-17「バトルでは見た目だけの数字、曲ではスコアだけが上がる」）
@@ -2155,12 +2155,18 @@ function grantGearFor(monId) {
 }
 for (const id in SAVE.defeated) if (SAVE.defeated[id]) grantGearFor(id);
 const gearImg = g => `art/web/${g.img}.webp`;
-// 主人公＋装備を重ねた絵
+// 主人公＋装備を重ねた絵。版68：後ろから せなか → 主人公 → せなかの前の部品（肩） → 帽子 → 武器 → にぎった手 → おとも
+const GEAR_FRONT = { owlcape: 'front_owlcape', flamecape: 'front_flamecape', batwings: 'front_strap_bat', birdwings: 'front_strap_bird', windupkey: 'front_strap_key' };
 function heroFig(cls) {
   const G = gearSave(), H = HEROES.find(h => h.id === G.hero) || HEROES[0], E = G.equip;
   const layer = slot => { const g = GEAR_BY[E[slot]]; if (!g) return ''; const P = (H.id === 'b' && g.placeB) || g.place;
-    return `<img class="hg ${slot}" src="${gearImg(g)}" alt="" draggable="false" style="left:${P.x}%;top:${P.y}%;width:${P.w}%">`; };
-  return `<span class="hero-fig ${cls || ''}" aria-hidden="true">${layer('back')}${layer('weapon')}<img class="hg base" src="art/web/${H.img}.webp" alt="" draggable="false">${layer('head')}${layer('pet')}</span>`;
+    return `<img class="hg ${slot}" src="${slot === 'head' ? `art/web/${g.img}_w.webp` : gearImg(g)}" alt="" draggable="false" style="left:${P.x}%;top:${P.y}%;width:${P.w}%">`; };
+  const full = (name, c) => `<img class="hg full ${c}" src="art/web/${name}_${H.id}.webp" alt="" draggable="false">`; // 主人公と同じ大きさの絵（位置は絵の中で合わせてある）
+  const hat = GEAR_BY[E.head], C = hat && hat.cut; // 帽子より上にはみ出す髪を切る（帽子の中に入っている所）
+  const clip = C ? ` style="clip-path:polygon(0 ${C[1]}%,${C[0]}% ${C[1]}%,${C[0]}% 0,${C[2]}% 0,${C[2]}% ${C[1]}%,100% ${C[1]}%,100% 100%,0 100%)"` : '';
+  const inner = hat && !hat.flat ? `<img class="hg inner" src="${gearImg(hat)}" alt="" draggable="false" style="left:${hat.place.x}%;top:${hat.place.y}%;width:${hat.place.w}%">` : ''; // 帽子の内側（頭の後ろ）
+  const front = GEAR_BY[E.back] && GEAR_FRONT[E.back] ? full(GEAR_FRONT[E.back], 'front') : '', armed = !!GEAR_BY[E.weapon], hand = armed ? `<img class="hg full hand" src="art/web/grip_front.webp" alt="" draggable="false">` : ''; // 指だけ（武器の前）
+  return `<span class="hero-fig ${cls || ''}" aria-hidden="true">${layer('back')}${inner}<img class="hg base" src="art/web/${armed ? `hero_${H.id}_grip` : H.img}.webp" alt="" draggable="false"${clip}>${front}${layer('head')}${layer('weapon')}${hand}${layer('pet')}</span>`;
 }
 const gearNewCount = () => { const G = gearSave(); return GEAR.filter(g => G.owned[g.id] && !G.seen[g.id]).length; };
 function escH(t) { return String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
