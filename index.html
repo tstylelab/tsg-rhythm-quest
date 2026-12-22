@@ -1,5 +1,5 @@
 <title>リズムトレクエスト</title>
-<meta name="rq-version" content="ポップ版70">
+<meta name="rq-version" content="ポップ版71">
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子まで、9つのエリアを旅する。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1147,6 +1147,78 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
 @media (max-width:899px){.tboss-tag{left:auto;right:0;transform:none}} /* 長い名前でも画面の右に切れない */
 @media (min-width:900px){.tboss{margin-left:-14px}.tboss-tag{font-size:13.5px;padding:5px 14px 6px}.tboss-tag b{font-size:16px}}
 
+/* ===== 版71：図鑑のアルバム・腕試しと図鑑の入口 ===== */
+.sub-modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(560px,100%);margin:0 auto}
+#map-subs{width:100%}
+.sm-btn{display:flex;align-items:center;gap:5px;min-width:0;min-height:62px;padding:5px 5px 5px 4px;border-radius:16px;color:#fff;font-family:inherit;text-align:left;cursor:pointer}
+.sm-btn .art-box{flex:none;width:clamp(42px,11.6vw,56px);height:clamp(42px,11.6vw,56px);filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.sm-btn .sm-t{display:grid;gap:2px;min-width:0}
+.sm-btn b{font-family:var(--f-display);font-weight:800;font-size:clamp(13px,3.65vw,18px);line-height:1.2;white-space:nowrap;letter-spacing:0}
+.sm-btn small{font-size:12px;font-weight:800;line-height:1.3}
+.sm-btn.trial{background:linear-gradient(180deg,#ff9350,#e2582a 60%,#c8461c);border:1px solid #ffd3b8;box-shadow:0 4px 0 #8c2e10,inset 0 1px 0 rgba(255,255,255,.4)}
+.sm-btn.dex{background:linear-gradient(180deg,#3fa9e8,#1f73bd 60%,#185f9f);border:1px solid #bfe4ff;box-shadow:0 4px 0 #0f3f6d,inset 0 1px 0 rgba(255,255,255,.4)}
+.sm-btn:active{transform:translateY(2px)}
+.keep-note{color:var(--sun)!important;font-weight:700}
+.dex-head h2{line-height:1.1}
+.dex-head h2 small{font-size:.55em}
+.dex-sum{display:flex;flex-wrap:wrap;gap:4px 16px;font-weight:800;color:#fff!important}
+.dex-pages{display:grid;gap:14px}
+.dex-page{border-radius:18px;padding:10px;background:var(--glass);border:1px solid var(--glass-line);display:grid;gap:8px}
+.dex-page.full{border:2px solid var(--gold);padding:9px}
+.dex-page header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dex-page h3{font-family:var(--f-display);font-weight:800;font-size:18px;line-height:1.2;color:#fff}
+.dex-page h3 small{display:block;font:800 12px/1.5 var(--f-body);color:var(--sun)}
+.dex-tech{text-align:right;font-size:12px;font-weight:700;color:#cfdaea}
+.dex-left{flex:none;font-size:13px;font-weight:800;color:#fff}
+.dex-page.full .dex-left{background:var(--gold);color:#3a2a05;border-radius:99px;padding:3px 12px}
+.dex-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dxc{display:flex;flex-direction:column;min-width:0;padding:0;border:2px solid #fff3c4;border-radius:13px;overflow:hidden;background:#15243b;color:#fff;font-family:inherit;cursor:pointer;box-shadow:0 3px 0 rgba(8,16,30,.55)}
+.dxc.boss{grid-column:span 2}
+.dxc.hard{border-color:var(--gold)}
+.dxc.unk{border-color:rgba(255,255,255,.28)}
+.dxc:active{transform:translateY(2px)}
+.dxc-pic{position:relative;display:grid;place-items:center;width:100%;height:108px;background:var(--bg) center 78%/cover}
+.dxc-pic .art-box{width:auto;height:98px;aspect-ratio:1;filter:drop-shadow(0 4px 4px rgba(0,0,0,.4))}
+.dxc.boss .dxc-pic{overflow:hidden}.dxc.boss .dxc-pic .art-box{height:106px}
+.dxc.unk .dxc-pic{background:linear-gradient(rgba(16,28,56,.62),rgba(16,28,56,.62)),var(--bg) center 78%/cover}
+.dxc .sil img,.dexv-pic .sil img{opacity:.85}
+.dxc .q,.dexv-pic .q{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 34px/1 var(--f-display);color:#fff;-webkit-text-stroke:5px var(--outline);paint-order:stroke fill}
+.dexv-pic .q{font-size:76px;color:var(--gold)}
+.dxc-no{position:absolute;left:5px;top:5px;z-index:1;min-width:20px;box-sizing:border-box;text-align:center;padding:1px 6px;border-radius:99px;background:rgba(12,20,38,.82);color:#fff;font-size:11.5px;font-weight:800;line-height:1.5}
+.dxc.boss .dxc-no{background:var(--gold);color:#3a2a05}
+.dxc-cap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 2px 6px;text-align:center}
+.dxc-cap b{font-size:clamp(11px,3.1vw,12.5px);line-height:1.25;font-weight:800;word-break:keep-all;letter-spacing:-.01em}
+.dxc.boss .dxc-cap b{font-size:15px}
+.dxc-st{display:flex;align-items:center;justify-content:center}
+.dxc-st .stars svg{width:15px;height:15px}.dxc-st .crown{width:16px;height:16px;vertical-align:0}
+.dxc-yet{font-size:11px;color:#b9c6da;font-weight:700;word-break:keep-all}
+@media (min-width:900px){#app:has(> #scr-dex:not([hidden])){max-width:900px}.dex-cards{grid-template-columns:repeat(6,minmax(0,1fr))}.dxc-pic{height:128px}.dxc-pic .art-box{height:116px}.dxc.boss .dxc-pic .art-box{height:124px}.dxc-cap b{font-size:13.5px}.dxc.boss .dxc-cap b{font-size:17px}}
+/* PCで背の低い画面：4つの入口まで最初の画面に入れる */
+@media (min-width:900px) and (max-height:900px){#scr-title .logo .pop-l.five{font-size:clamp(56px,11vh,120px)}#scr-title .title-stage .art-box{width:clamp(64px,10vh,130px);height:clamp(64px,10vh,130px)}#scr-title .title-stage .art-box.big{width:clamp(92px,15vh,190px);height:clamp(92px,15vh,190px)}#scr-title .title-stage{padding-bottom:16px}}
+#dexv{z-index:40;padding:12px}
+#dexv,#dexv *{touch-action:pan-y;overscroll-behavior:contain} /* 横になぞったとき、ブラウザの「前のページに戻る」を起こさない */
+.dexv-card{max-width:440px!important;height:640px;max-height:calc(100vh - 24px)!important;max-height:calc(100dvh - 24px)!important;padding:0!important;gap:0!important;display:flex!important;flex-direction:column;overflow:hidden!important;border:2px solid #fff3c4!important;border-radius:20px!important;background:#15243b!important}
+.dexv-pic{position:relative;flex:1 1 330px;min-height:150px;display:grid;place-items:center;background:center 78%/cover}
+.dexv-pic .art-box{position:absolute;inset:14px 48px 8px;width:auto;height:auto;filter:drop-shadow(0 8px 8px rgba(0,0,0,.45))}
+.dexv-pic .art-box img{width:100%;height:100%;object-fit:contain}
+.dexv-pic .dxc-no{left:10px;top:10px;font-size:14px;padding:2px 12px}
+.dexv-ar{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:56px;border-radius:14px;border:1px solid rgba(255,255,255,.6);background:rgba(12,20,38,.72);color:#fff;font-size:18px;cursor:pointer}
+.dexv-ar.l{left:6px}.dexv-ar.r{right:6px}
+.dexv-txt{flex:0 0 268px;min-height:0;overflow-y:auto;padding:12px 16px 4px;display:grid;align-content:center;gap:8px;text-align:center;justify-items:center}
+.dexv-txt h3{font-family:var(--f-display);font-weight:800;font-size:24px;line-height:1.2;color:var(--sun)}
+.dexv-txt p{color:#fff;font-size:14.5px;line-height:1.6}
+.dexv-txt p{line-break:strict;word-break:auto-phrase}
+.dexv-act .go{background:linear-gradient(180deg,var(--gold-1),var(--gold-2) 50%,var(--gold-3));color:var(--gold-ink);border:0;box-shadow:0 4px 0 #a06f14}
+#scr-map .topbar .btn-ghost{white-space:nowrap;padding-inline:clamp(8px,2.8vw,14px)}
+#scr-map .topbar{gap:6px}
+.dexv-txt small{display:block;color:#b9c6da;font-size:12px;font-weight:800}
+.dexv-st{display:flex;align-items:center;gap:10px}.dexv-hard{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:800;color:var(--gold)}
+.dexv-act{flex:none;display:grid;grid-template-columns:1.4fr 1fr;gap:10px;padding:10px 16px 14px}
+.dexv-act.one{grid-template-columns:1fr}
+.dc-go{white-space:nowrap;padding:8px 16px;font-size:14px}
+.dexcard .dc-go{grid-column:1/-1}
+@media (max-height:480px) and (orientation:landscape){.dexv-card{max-width:760px!important;display:grid!important;grid-template-columns:44% 1fr;grid-template-rows:minmax(0,1fr) auto;height:auto}.dexv-txt{height:auto}.dexv-pic{grid-row:1/3;height:auto}}
+
 /* ===== 版70：遊び方の動画 ===== */
 .steps-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 10px;margin:6px 0 -2px}
 .steps-row .steps-h{margin:0}
@@ -1234,13 +1306,14 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
         <button class="btn-fight tm-btn" id="btn-start" type="button">リズムトレ開始</button>
         <button class="btn-fight tm-btn tm-songs" id="btn-title-songs" type="button">♪ 曲で演奏する</button>
       </div>
+      <div class="sub-modes" id="title-subs"></div>
       <div class="steps-row"><p class="steps-h">遊び方</p><button class="vid-btn" type="button" data-video><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z"/></svg><span>動画で見る（54秒）</span></button></div>
       <div class="steps3">
         <button class="step" type="button" data-how="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><b>① お手本を<wbr>聴く</b><span class="more">くわしく</span></button>
         <button class="step" type="button" data-how="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v6"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4 14.5a1.6 1.6 0 0 1 2.6-1.8L9 15"/></svg><b>② まねして<wbr>タップ</b><span class="more">くわしく</span></button>
         <button class="step" type="button" data-how="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg><b>③ 合えば<wbr>攻撃！</b><span class="more">くわしく</span></button>
       </div>
-      <p class="fine">音が出ます・イヤホンがおすすめ</p>
+      <p class="fine">音が出ます・イヤホンは有線がおすすめ</p>
       <p class="fine" id="credit-line"></p>
     </div>
   </section>
@@ -1259,10 +1332,11 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
       <button class="btn-ghost" id="setup-skip1" type="button">あとで（端末の自動の値を使う）</button>
     </div>
     <div class="setup" id="setup-2" hidden>
-      <p class="eyebrow">はじめる前の準備 2 / 2</p>
+      <p class="eyebrow" id="setup2-eb">はじめる前の準備 2 / 2</p>
       <h2><span class="nb">レベルチェックで、</span><span class="nb">始めるエリアを</span><span class="nb">決めよう</span></h2>
       <div class="golem-intro"><span class="art-box"><img src="art/web/golem.webp" alt="" draggable="false"></span><p class="say">「やあ。きみのリズムの腕前を、ちょっと見せておくれ」</p></div>
-      <p>譜面を読んでタップ（1〜2分）。ちょうどいいエリアから始められます。</p>
+      <p><span class="nb">譜面を読んでタップ（1〜2分）。</span><span class="nb">ちょうどいいエリアから始められます。</span></p>
+      <p class="keep-note" id="setup2-keep" hidden><span class="nb">倒した記録と、開いているエリアは、</span><span class="nb">そのまま残ります。</span></p>
       <button class="btn-fight" id="btn-test" type="button">レベルチェックをする</button>
       <p class="pick-label">自分で選ぶ場合</p>
       <div class="level-choices">
@@ -1272,6 +1346,7 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
         <button class="level" type="button" data-level="3"><b>付点・タイも読める</b><span>エリア4から</span></button>
         <button class="level" type="button" data-level="4"><b>16分音符も読める</b><span>エリア6から</span></button>
       </div>
+      <button class="btn-ghost" id="setup-back2" type="button" hidden>◀ もどる</button>
     </div>
   </section>
 
@@ -1282,12 +1357,12 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
       <div class="spacer"></div>
       <button class="btn-ghost" type="button" data-go="songs">♪ 曲で演奏</button>
       <button class="btn-ghost" type="button" id="btn-help">遊び方</button>
-      <button class="btn-ghost" type="button" data-go="dex">図鑑</button>
       <button class="btn-ghost" type="button" data-go="settings">設定</button>
     </header>
     <div class="player-card frame" id="map-player"></div>
     <div class="area-tabs" id="area-tabs"></div>
     <button class="song-entry frame" type="button" id="map-songs" data-go="songs"></button>
+    <div class="sub-modes" id="map-subs"></div>
     <div class="area-banner frame">
       <p class="eyebrow" id="area-no"></p>
       <h2 id="area-name"></h2>
@@ -1345,9 +1420,9 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
 
   <!-- 図鑑 -->
   <section id="scr-dex" class="screen" hidden>
-    <header class="topbar"><button class="btn-ghost" type="button" data-go="map">◀ 地図</button></header>
-    <div class="area-banner"><p class="eyebrow">モンスター図鑑</p><h2>全エリア</h2><p id="dex-count"></p></div>
-    <div class="dex-grid" id="dex-grid"></div>
+    <header class="topbar"><button class="btn-ghost" type="button" id="dex-back">◀ 地図</button></header>
+    <div class="area-banner frame dex-head" id="dex-head"></div>
+    <div class="dex-pages" id="dex-grid"></div>
   </section>
 
   <!-- 装備（主人公の着せかえ） -->
@@ -1434,6 +1509,9 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
     </div>
   </div>
 
+  <div class="modal" id="dexv" hidden>
+    <div class="card dexv-card" role="dialog" aria-label="モンスター図鑑" id="dexv-card"></div>
+  </div>
   <div class="modal vid-modal" id="vid" hidden>
     <div class="card vid-card" role="dialog" aria-label="遊び方の動画">
       <video id="vid-el" controls playsinline preload="none"></video>
@@ -2209,7 +2287,7 @@ function playerCardHtml(withBtn) {
   const x = SAVE.exp || 0, lv = levelOf(x), n = gearNewCount();
   return `${heroFig()}<div class="pc-name">${PROF.list.length > 1 ? `<span class="pc-who">${escH(profName())}</span>` : ''}<span class="lv">Lv.${lv}</span>${titleOf(lv)}</div>
     <div><div class="expbar"><i style="width:${expPct(x)}%"></i></div><div class="pc-exp">つぎのレベルまで ${expAt(lv + 1) - x} EXP</div><div class="pc-stats">${statChips(myStats())}</div></div>${todayHtml()}`
-    + (withBtn ? `<button class="btn small pc-gear" type="button" data-go="gear">装備を見る・着せかえる${n ? `（新しい装備 ${n}）` : ''}</button>` : '');
+    + (withBtn ? `<button class="btn small pc-gear" type="button" data-go="gear">装備を見る・着せかえる${n ? `<span class="nb">（新しい装備 ${n}）</span>` : ''}</button>` : '');
 }
 function renderGear() {
   const G = gearSave(), mon = id => MONSTERS.find(m => m.id === id);
@@ -4295,14 +4373,14 @@ function areaClearHtml(a, info) {
   const parade = idxOfArea(a).map((j, n) => `<span class="art-box" style="--d:${(n * 0.12).toFixed(2)}s">${ART[MONSTERS[j].id]}</span>`).join('');
   const so = info.songOpened || [];
   const songUnlock = so.length ? `<div class="unlock song-unlock"><span class="su-icon" aria-hidden="true">♪</span><div><small>曲の難しさが開いた！</small><b>「${so.map(songDiffName).join('」「')}」</b></div><button class="btn" type="button" data-act="song-open">曲えらびへ</button></div>` : '';
-  return `<div class="area-clear"><p class="ac-title">AREA CLEAR!</p><p class="ac-sub">エリア${A.no}「${A.name}」制覇</p><div class="parade">${parade}</div>${songUnlock}
+  return `<div class="area-clear"><p class="ac-title">AREA CLEAR!</p><p class="ac-sub">エリア${A.no}「${A.name}」制覇</p><div class="parade">${parade}</div><button class="btn small dc-go" type="button" data-dexv="${bossIdx(a)}">ボスを図鑑で見る</button>${songUnlock}
     ${NA ? `<div class="unlock"><span class="thumb" style="background-image:url(art/web/${NA.bg}.webp)"></span><div><small>新しいエリアが開いた！</small><b>エリア${NA.no}「${NA.name}」</b></div></div>`
       : `<p class="tip">エリア${NEXT_TEASER.no}（3連符）からは準備中です。ここまで遊んでくれてありがとう！ 各エリアのボスやハード、リズムのマスターにも挑戦してみてください。</p>`}</div>`;
 }
 // 図鑑に登録したときのカード（くるっと回って出てくる）
 function dexCardHtml(i) {
   const m = MONSTERS[i], A = AREAS[m.area];
-  return `<div class="dexcard"><span class="dc-new">NEW</span><span class="art-box">${ART[m.id]}</span><div><small>図鑑に登録！ No.${A.no}-${noInArea(i)}</small><b>${m.name}</b><span>ハードが出た！</span></div></div>`;
+  return `<div class="dexcard"><span class="dc-new">NEW</span><span class="art-box">${ART[m.id]}</span><div><small>図鑑に登録！ No.${A.no}-${noInArea(i)}</small><b>${m.name}</b><span>ハードが出た！</span></div><button class="btn small dc-go" type="button" data-dexv="${i}">図鑑で見る</button></div>`;
 }
 
 $('result').addEventListener('click', e => {
@@ -4374,7 +4452,7 @@ function show(name) {
   SCREENS.forEach(n => { $('scr-' + n).hidden = n !== name; });
   if (name === 'title' || name === 'setup') setArea(0);
   if (name === 'title') renderTitle();
-  if (name === 'map') { renderMap(); renderSongEntry(); }
+  if (name === 'map') { renderMap(); renderSongEntry(); renderSubs('map-subs', 'map'); }
   if (name === 'songs') renderSongs();
   if (name === 'dex') renderDex();
   if (name === 'gear') renderGear();
@@ -4383,7 +4461,10 @@ function show(name) {
   if (name === 'map') requestAnimationFrame(() => { const n = document.querySelector('.tnode.is-next'); if (n && n.getBoundingClientRect().bottom > innerHeight - 8) n.scrollIntoView({ block: 'center' }); });
 }
 document.addEventListener('click', e => {
-  const go = e.target.closest('[data-go]'); if (go) { if (go.dataset.go === 'settings') settingsFrom = null; if (go.dataset.go === 'songs') songsFrom = 'map'; show(go.dataset.go); return; }
+  const dv = e.target.closest('[data-dexv]'); if (dv) { dexOpen(+dv.dataset.dexv); return; }
+  const dx = e.target.closest('[data-dex]'); if (dx) { dexFrom = dx.dataset.dex; show('dex'); return; }
+  const tr = e.target.closest('[data-trial]'); if (tr) { openTrial(tr.dataset.trial); return; }
+  const go = e.target.closest('[data-go]'); if (go) { if (go.dataset.go === 'dex') dexFrom = 'map'; if (go.dataset.go === 'settings') settingsFrom = null; if (go.dataset.go === 'songs') songsFrom = 'map'; show(go.dataset.go); return; }
   const enc = e.target.closest('[data-enc]'); if (enc && !enc.disabled) { renderEncounter(+enc.dataset.enc); return; }
   const tab = e.target.closest('button[data-tab]'); if (tab && !tab.disabled) { const k = +tab.dataset.tab; if (Number.isInteger(k) && AREAS[k]) { SAVE.curArea = k; persist(); show('map'); } }
 });
@@ -4620,17 +4701,60 @@ function renderEncounter(i, note) {
 // 設定の画面を出会いの画面から開いたときは、「もどる」で出会いの画面へ帰る（地図から開いたときは地図へ）
 let settingsFrom = null;
 
+// 版71：図鑑はアルバム。1エリア＝1ページで、その場所の景色に5体が並ぶ。押すと大きな絵（#dexv）が開く
+let dexFrom = 'map';
+const DEX_NAME = { bluesbulldog: 'ブルース<wbr>ブルドッグ', sansannifennec: 'サンサン<wbr>ニフェネック', kanranshaking: 'カンラン<wbr>シャキング' }; // 長い名前の折り返し場所
+const dexNo = i => MONSTERS[i].boss ? 'BOSS' : `No.${AREAS[MONSTERS[i].area].no}-${noInArea(i)}`;
+const dexDone = () => MONSTERS.filter(m => SAVE.defeated[m.id]).length;
 function renderDex() {
-  const done = MONSTERS.filter(m => SAVE.defeated[m.id]).length;
-  $('dex-count').textContent = `登録 ${done} / ${MONSTERS.length}　（基準テンポで倒すと登録されます）`;
+  const N = MONSTERS.length, done = dexDone(), st = MONSTERS.reduce((a, m) => a + (SAVE.defeated[m.id] || 0), 0), hd = MONSTERS.filter(m => SAVE.hard[m.id]).length;
+  $('dex-back').textContent = dexFrom === 'title' ? '◀ タイトル' : '◀ 地図';
+  $('dex-head').innerHTML = `<p class="eyebrow">モンスター図鑑</p>
+    <h2>${done}<small> / ${N}体</small></h2>
+    <div class="progress"><div class="bar"><i style="width:${done / N * 100}%"></i></div><span>${done === N ? '全部そろった！' : `あと${N - done}体`}</span></div>
+    <p class="dex-sum"><span>★ ${st} / ${N * 3}</span><span>${CROWN} ハード ${hd} / ${N}</span></p>`;
   $('dex-grid').innerHTML = AREAS.map((A, a) => {
-    const tl = techIds(idxOfArea(a));
-    return `<h3 class="dex-area">エリア${A.no}「${A.name}」<small>マスターしたリズム ${techCount(tl)} / ${tl.length}</small></h3>` + idxOfArea(a).map((i, n) => {
-      const m = MONSTERS[i], st = SAVE.defeated[m.id] || 0, no = `No.${A.no}-${m.boss ? 'BOSS' : n + 1}`;
-      if (!st) return `<div class="dex-card unknown"><span class="art-box sil">${ART[m.id]}</span><h3>${no}　？？？</h3><p>まだ倒していない</p></div>`;
-      return `<div class="dex-card"><span class="art-box">${ART[m.id]}</span><h3>${m.name}</h3><p>${starsHtml(st)}${SAVE.hard[m.id] ? CROWN : ''}</p><p>${m.flavor}</p><p>おぼえること：${m.teach}</p></div>`;
-    }).join('');
+    const ids = idxOfArea(a), d = ids.filter(i => SAVE.defeated[MONSTERS[i].id]).length, full = d === ids.length;
+    return `<section class="dex-page${full ? ' full' : ''}" style="--bg:url(${A.bg.replace('bg_', 'art/web/dexbg_')}.webp)"><header><h3><small>エリア${A.no}</small>${A.name}</h3><span class="dex-left">${full ? 'コンプリート！' : `${d} / ${ids.length}体`}</span></header>
+      <div class="dex-cards">${ids.map(i => {
+        const m = MONSTERS[i], s = SAVE.defeated[m.id] || 0;
+        return `<button class="dxc${m.boss ? ' boss' : ''}${s ? '' : ' unk'}${SAVE.hard[m.id] ? ' hard' : ''}" type="button" data-dexv="${i}"><span class="dxc-pic"><span class="art-box${s ? '' : ' sil'}">${ART[m.id].replace('<img ', '<img loading="lazy" ')}</span>${s ? '' : '<i class="q" aria-hidden="true">？</i>'}<span class="dxc-no">${m.boss ? 'BOSS' : noInArea(i)}</span></span>
+          <span class="dxc-cap"><b>${s ? DEX_NAME[m.id] || m.name : '？？？'}</b>${s ? `<span class="dxc-st">${starsHtml(s)}${SAVE.hard[m.id] ? CROWN : ''}</span>` : '<span class="dxc-yet">これから</span>'}</span></button>`;
+      }).join('')}</div><p class="dex-tech">マスターしたリズム ${techCount(techIds(ids))} / ${techIds(ids).length}</p></section>`;
   }).join('');
+}
+// 1体の大きな絵。前後にめくれる（矢印・横になぞる・←→キー）。結果の画面の「図鑑で見る」からも開く
+let dexI = 0;
+function dexOpen(i) {
+  const N = MONSTERS.length; dexI = i = (i + N) % N;
+  const m = MONSTERS[i], A = AREAS[m.area], s = SAVE.defeated[m.id] || 0, inResult = !$('scr-battle').hidden;
+  const fight = !inResult && SAVE.setupDone && canFight(i);
+  $('dexv-card').innerHTML = `<div class="dexv-pic" style="background-image:url(art/web/${A.bg}.webp)"><span class="dxc-no">${dexNo(i)}</span><span class="art-box${s ? '' : ' sil'}">${ART[m.id]}</span>${s ? '' : '<i class="q" aria-hidden="true">？</i>'}
+      <button class="dexv-ar l" type="button" data-dexstep="-1" aria-label="前のモンスター">◀</button><button class="dexv-ar r" type="button" data-dexstep="1" aria-label="つぎのモンスター">▶</button></div>
+    <div class="dexv-txt"><h3>${s ? m.name : '？？？'}</h3>
+      ${s ? `<p class="dexv-st">${starsHtml(s)}${SAVE.hard[m.id] ? `<span class="dexv-hard">${CROWN} ハードでも倒した</span>` : ''}</p>
+        <p>${m.flavor}</p><p class="dexv-say"><small>倒したときのひとこと</small>${`「${m.say.lose}」`.replace(/（[^）]{1,16}）」?/g, x => `<span class="nb">${x}</span>`)}</p><p class="dexv-teach"><small>おぼえること</small>${m.teach}</p>`
+      : `<p>エリア${A.no}「${A.name}」${m.boss ? 'のボス' : 'にいるモンスター'}。<br>倒すと、姿と名前が分かります。</p>`}</div>
+    <div class="dexv-act${fight ? '' : ' one'}">${fight ? `<button class="btn go" type="button" data-dexfight="${i}">${s ? 'もう一度勝負' : '勝負しに行く'}</button>` : ''}<button class="btn" type="button" data-dexclose>とじる</button></div>`;
+  $('dexv').hidden = false; $('dexv-card').scrollTop = 0;
+}
+const dexClose = () => { $('dexv').hidden = true; };
+$('dex-back').addEventListener('click', () => show(dexFrom));
+$('dexv').addEventListener('click', e => {
+  const st = e.target.closest('[data-dexstep]'); if (st) { dexOpen(dexI + (+st.dataset.dexstep)); return; }
+  const f = e.target.closest('[data-dexfight]'); if (f) { dexClose(); resumeAudio(); loadSounds(); renderEncounter(+f.dataset.dexfight); return; }
+  if (e.target === $('dexv') || e.target.closest('[data-dexclose]')) dexClose();
+});
+{ let x0 = null, y0 = 0; // 横になぞってめくる
+  $('dexv').addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+  $('dexv').addEventListener('touchend', e => { if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) dexOpen(dexI + (dx < 0 ? 1 : -1)); }, { passive: true });
+}
+document.addEventListener('keydown', e => { if ($('dexv').hidden) return; if (e.key === 'Escape') dexClose(); else if (e.key === 'ArrowLeft') dexOpen(dexI - 1); else if (e.key === 'ArrowRight') dexOpen(dexI + 1); });
+// トップと地図の「腕試しをする」「モンスター図鑑」
+function renderSubs(id, from) {
+  const done = dexDone(), N = MONSTERS.length, last = MONSTERS.filter(m => SAVE.defeated[m.id]).pop() || MONSTERS[0], locked = AREAS.some((A, a) => !areaOpen(a));
+  $(id).innerHTML = `<button class="sm-btn trial" type="button" data-trial="${from}"><span class="art-box">${ART.golem}</span><span class="sm-t"><b>腕試しをする</b><small>${!locked ? 'いまの実力をチェック' : SAVE.setupDone ? '先のエリアを開く' : '<span class="nb">できる人は</span><span class="nb">先のエリアから</span>'}</small></span></button>
+    <button class="sm-btn dex" type="button" data-dex="${from}"><span class="art-box">${ART[last.id]}</span><span class="sm-t"><b>モンスター図鑑</b><small>${done ? `${done} / ${N}体` : `全${N}体を集めよう`}</small></span></button>`;
 }
 
 /* ========== 設定：タイミング補正（リズムトレーナーと同じ考え方） ========== */
@@ -4824,7 +4948,16 @@ function showSetup(step) {
   show('setup');
   $('setup-1').hidden = step !== 1; $('setup-2').hidden = step !== 2;
   if (step === 1) resetSetupPad();
+  const again = !!SAVE.setupDone; // 版71：もう始めている人が「腕試し」から来たとき
+  $('setup2-eb').textContent = again ? '腕試し' : 'はじめる前の準備 2 / 2'; $('setup2-keep').hidden = !again; $('setup-back2').hidden = !again;
 }
+// 版71：トップと地図の「腕試しをする」。はじめての人は、先に音合わせから
+let trialFrom = 'title';
+function openTrial(from) {
+  resumeAudio(); loadSounds(); setupThen = null; trialFrom = from;
+  showSetup(SAVE.setupDone || SAVE.songCalibDone ? 2 : 1);
+}
+$('setup-back2').addEventListener('click', () => show(trialFrom));
 const SETUP_UI = {
   start() { $('setup-pad').innerHTML = CAL_WAIT_HTML; $('setup-msg').textContent = ''; $('setup-res').innerHTML = ''; $('setup-next1').hidden = true; $('setup-retry').hidden = true; },
   phase() { $('setup-pad').innerHTML = `<div>ドンに合わせて叩こう<b id="setup-count">0 / ${CALIB_TAPS}</b></div>`; },
@@ -4964,7 +5097,7 @@ $('who-del').addEventListener('click', () => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('who').hidden) $('who').hidden = true; });
 function renderTitle() {
-  drawTitle();
+  drawTitle(); renderSubs('title-subs', 'title');
   $('btn-who').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><b>${escH(profName())}</b><span>切りかえ ▾</span>`;
   const has = (SAVE.exp || 0) > 0 || SAVE.setupDone;
   const pc = $('title-player'); pc.hidden = !has; if (has) pc.innerHTML = playerCardHtml();
