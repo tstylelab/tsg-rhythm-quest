@@ -1,5 +1,5 @@
 <title>リズムトレクエスト</title>
-<meta name="rq-version" content="ポップ版72">
+<meta name="rq-version" content="ポップ版73">
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子まで、9つのエリアを旅する。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1246,6 +1246,24 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
 /* スマホ：「アプリにする」が出ているときは「TSG PRESENTS」と重ならないよう、全体を少し下げる */
 @media (max-width:600px){ #scr-title .title-wrap:has(#btn-install:not([hidden])){padding-top:46px} }
 
+#scr-battle,.pad,.calib-pad{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* ===== 版73：iPhone・LINEの中で開いた人への「アプリにする」の案内 ===== */
+.inst-card{display:grid;gap:12px;text-align:left}
+.inst-card h3{margin:0;font-size:19px;line-height:1.45}
+.inst-card p{margin:0;font-size:14.5px;line-height:1.7}
+.inst-steps{list-style:none;margin:0!important;padding:0!important;display:grid;gap:10px!important;color:var(--ink)!important}
+.inst-steps li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;padding:12px;border-radius:14px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);font-size:15.5px;font-weight:700;line-height:1.75}
+.inst-steps li>i{width:30px;height:30px;border-radius:50%;background:var(--gold,#ffd24d);color:#3a2500;font:900 16px/30px var(--f-body);text-align:center}
+.inst-steps small{display:block;font-size:12.5px;font-weight:500;color:var(--muted);line-height:1.6;margin-top:2px}
+.inst-ic{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:#f2f4f8;color:#0a7aff;vertical-align:middle;margin:0 3px}
+.inst-ic svg{width:21px;height:21px}
+.inst-steps small .inst-ic{width:25px;height:25px;border-radius:7px} .inst-steps small .inst-ic svg{width:17px;height:17px}
+/* 版73：タブレットの縦向き（幅640〜899）で、題名の両端の字が切れていたのを直す */
+@media (min-width:601px) and (max-width:899px) and (min-height:761px){ #scr-title .title-wrap .logo .pop-l.five{font-size:min(17.4vw,108px)} }
+.inst-rec{padding:11px 12px;border-radius:12px;background:rgba(255,210,77,.12);border:1.5px solid rgba(255,210,77,.4);display:grid;gap:8px}
+.inst-rec p{font-size:13.5px}
+.inst-card a.btn{text-decoration:none;text-align:center;display:block}
+
 /* ===== 版56：タイミングのくせカード（杉山さん 12-20） ===== */
 .tend-card{width:100%;box-sizing:border-box;margin:2px 0;padding:10px 14px 12px;border-radius:14px;background:rgba(8,18,34,.55);border:1.5px solid rgba(255,255,255,.14);text-align:center}
 .tend-card .tc-h{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap}
@@ -1379,7 +1397,7 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
     <div class="area-banner frame">
       <p class="eyebrow">曲で演奏</p>
       <h2>歌に合わせて叩こう</h2>
-      <details class="song-how"><summary>遊び方をくわしく</summary><ul class="song-note"><li>「ふつう」はエリア3のボス、「むずかしい」はエリア4のボスを倒すと開きます（レベルチェックで先のエリアから始めた人は、はじめから開いています）</li><li>叩いても音は鳴りません。曲だけが流れます</li><li>うまく叩くとノリゲージがたまって、相手が踊り出します。ミスしても減りません</li><li>サビはフィーバー！ 点数が2倍になります</li><li>イヤホンかスピーカーで、音を出して遊んでください</li></ul></details>
+      <details class="song-how"><summary>遊び方をくわしく</summary><ul class="song-note"><li>曲ごとに、ひとつやさしい難しさでランクB（70%）を取ると、つぎの難しさが開きます。エリア3のボスを倒すと全部の曲の「ふつう」、エリア4のボスで「むずかしい」が開きます</li><li>叩いても音は鳴りません。曲だけが流れます</li><li>うまく叩くとノリゲージがたまって、相手が踊り出します。ミスしても減りません</li><li>サビはフィーバー！ 点数が2倍になります</li><li>イヤホンかスピーカーで、音を出して遊んでください</li></ul></details>
       <p class="song-new" id="song-new" hidden></p>
     </div>
     <p class="song-loading" id="song-loading" aria-live="polite"></p>
@@ -1519,6 +1537,7 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
       <button class="btn" type="button" id="vid-close">とじる</button>
     </div>
   </div>
+  <div class="modal" id="inst" hidden><div class="card inst-card" role="dialog" aria-label="アプリにする方法" id="inst-card"></div></div>
   <div class="modal" id="how" hidden>
     <div class="card how-card" role="dialog" aria-label="遊び方">
       <button class="vid-btn" type="button" data-video><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z"/></svg><span>動画で見る（54秒）</span></button>
@@ -1562,6 +1581,7 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
         <div class="how-faq">
           <details><summary>むずかしくて勝てない</summary><p>「ゆっくり練習」（テンポ−10）で慣れてから挑みましょう。図鑑に載るのは、基準のテンポで倒したときだけです。簡単すぎる・難しすぎると感じたら、設定の「レベルチェックをもう一度」で、いまの腕前に合ったエリアを開き直せます。</p></details>
           <details><summary>◎が出にくい・イヤホンを替えた</summary><p>設定の「音合わせ」で、端末の音の遅れを測り直してください。Bluetoothイヤホンは音が遅れて聞こえるので、つけたまま測ります。譜面の上を進む光が音より先に動いて見えるときは、設定の「リズムに合わせて動く目印」で消せます。</p></details>
+          <details><summary>全画面で遊びたい・アプリにしたい</summary><p>トップの画面の上にある「全画面」か「アプリにする」を押してください。iPhone・iPadは「アプリにする」を押すと、手順が出ます。LINEなどの中で開いているときは、先にSafariやChromeで開き直します。</p></details>
           <details><summary>もっと強い相手と戦いたい</summary><p>地図のいちばん下のボスには、ほかのモンスターをとばして、いきなり挑めます。勝てばつぎのエリアが開きます。倒したモンスターには「ハード」（テンポ+20・16分のエリアは+10・お手本なし）も出ます。</p></details>
           <details><summary>「覚えたリズム」って？</summary><p>1小節をノーミスで叩けたリズムは「もう少し」、ちがう戦いでもう一度できたら「マスター」になります。結果の画面から、苦手なリズムだけをゆっくり練習することもできます。</p></details>
           <details><summary>16分音符・ハネるリズム・3拍子の読み方</summary><p>16分音符のエリア（6〜9）は、1拍を「タ・タ・タ・タ」の4つに分けて読みます（読みがなも1拍4文字）。エリア5で譜面の右上に「ハネる」とあるときは、8分音符の2つ目を拍の後ろ寄り（3連符の3つ目）に置きます。「3拍子」は1小節に3拍です。</p></details>
@@ -2507,6 +2527,7 @@ function buildOut(c) { // 声・クリック → 圧縮（小さい音を大き�
 let postOut = null;
 function audio() {
   if (!ctx) {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} // 版73：iPhoneの消音モードでも音が出るように（YouTubeなどと同じ扱い）
     const AC = window.AudioContext || window.webkitAudioContext;
     ctx = new AC();
     const o = buildOut(ctx), g = o.post;
@@ -4656,8 +4677,9 @@ function renderEncounter(i, note) {
   const up = m.hardUp || HARD_UP;
   const hardBtn = hardOk ? `<button class="btn btn-gold" type="button" id="btn-hard">ハードで挑戦${SAVE.hard[m.id] ? ' ' + CROWN : ''}<small>テンポ${m.bpm + up}・お手本なし</small></button>` : '';
   const mt = techCount(m.moves);
+  const fore = new Set(idxOfArea(m.area).filter(j => !MONSTERS[j].boss).flatMap(j => MONSTERS[j].moves)), nNew = m.moves.filter(x => !fore.has(x)).length;
   const moves = m.boss
-    ? `<p class="flavor">前の4体のリズムがランダムに出ます。お手本なし。</p>`
+    ? `<p class="flavor">${!nNew ? '前の4体のリズムがランダムに出ます。' : nNew < m.moves.length ? '前の4体のリズムに、はじめてのリズムも混ざります。' : `エリア${A.no}の仕上げに、はじめてのリズムが出ます。`}お手本なし。</p>`
     : `<div class="move-grid n${m.moves.length}">${m.moves.map(id => `<div class="move">${renderNotation(id, false)}</div>`).join('')}</div>`;
   $('scr-enc').innerHTML = `
     <header class="topbar"><button class="btn-ghost" type="button" data-go="map">◀ 地図</button></header>
@@ -4754,7 +4776,7 @@ document.addEventListener('keydown', e => { if ($('dexv').hidden) return; if (e.
 // トップと地図の「腕試しをする」「モンスター図鑑」
 function renderSubs(id, from) {
   const done = dexDone(), N = MONSTERS.length, last = MONSTERS.filter(m => SAVE.defeated[m.id]).pop() || MONSTERS[0], locked = AREAS.some((A, a) => !areaOpen(a));
-  $(id).innerHTML = `<button class="sm-btn trial" type="button" data-trial="${from}"><span class="art-box">${ART.golem}</span><span class="sm-t"><b>腕試しをする</b><small>${!locked ? 'いまの実力をチェック' : SAVE.setupDone ? '先のエリアを開く' : '<span class="nb">できる人は</span><span class="nb">先のエリアから</span>'}</small></span></button>
+  $(id).innerHTML = `<button class="sm-btn trial" type="button" data-trial="${from}"><span class="art-box">${ART.golem}</span><span class="sm-t"><b>腕試しをする</b><small>${!locked ? '実力をチェック' : SAVE.setupDone ? '先のエリアを開く' : '<span class="nb">できる人は</span><span class="nb">先のエリアから</span>'}</small></span></button>
     <button class="sm-btn dex" type="button" data-dex="${from}"><span class="art-box">${ART[last.id]}</span><span class="sm-t"><b>モンスター図鑑</b><small>${done ? `${done} / ${N}体` : `全${N}体を集めよう`}</small></span></button>`;
 }
 
@@ -5162,8 +5184,45 @@ window.__RQ = { PAT, MONSTERS, SAVE, parseAbc, renderNotation, selfCheck: () => 
   let ask = null;
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; if (!asApp()) inBtn.hidden = false; });
   addEventListener('appinstalled', () => { ask = null; inBtn.hidden = true; });
+  // 版73：iPhone・iPadと、LINEなどの中のブラウザには beforeinstallprompt が来ない → ボタンは出しておき、押したら手順を見せる
+  const ua = navigator.userAgent, isPad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), isIos = isPad || /iPhone|iPod/.test(ua), isCri = /CriOS\//.test(ua);
+  const inLine = /\bLine\//i.test(ua), inOther = !inLine && /FBAN|FBAV|Instagram|Twitter|musical_ly|Bytedance|GSA\/|YJApp/i.test(ua);
+  const guide = isIos || inLine || inOther, box = document.getElementById('inst'), card = document.getElementById('inst-card');
+  const IC = {
+    share: '<span class="inst-ic" role="img" aria-label="四角から上向きの矢印が出た、共有の印"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M8 6.5L12 2.8l4 3.7"/><path d="M8 10H5.5v11h13V10H16"/></svg></span>',
+    dots: '<span class="inst-ic" role="img" aria-label="点が3つの印"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>',
+    plus: '<span class="inst-ic" role="img" aria-label="四角の中にプラスの印"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>' };
+  const outUrl = () => { const u = new URL(location.href); u.hash = ''; u.searchParams.set('openExternalBrowser', '1'); return u.href; }; // LINEの公式の決まり：この印つきのURLは、外のブラウザで開く
+  function guideHtml() {
+    const close = '<button class="btn" type="button" data-inst="close">とじる</button>', dev = isPad ? 'iPad' : 'iPhone';
+    if (inLine) return `<h3>先に、いつものブラウザで開きます</h3><p>いまはLINEの中で開いているので、アプリにできません。</p>
+      <a class="btn btn-primary" href="${outUrl()}" target="_blank" rel="noopener">ブラウザで開く ▶</a>
+      <p>開いたら、もう一度「アプリにする」を押してください。</p>${close}`;
+    if (inOther) return `<h3>先に、${isIos ? 'Safari' : 'Chrome'}で開きます</h3><p>いまは別のアプリの中で開いているので、アプリにできません。</p>
+      <button class="btn btn-primary" type="button" data-inst="copy">このページのURLをコピー</button>
+      <p>${isIos ? 'Safari' : 'Chrome'}のURLの欄に貼り付けて開いたら、もう一度「アプリにする」を押してください。</p>${close}`;
+    const S = window.__RQ && window.__RQ.SAVE, has = !!S && ((S.exp || 0) > 0 || Object.keys(S.defeated || {}).length > 0);
+    return `<h3>${dev}でアプリにする方法</h3>
+      <ol class="inst-steps">
+        <li><i>1</i><div>${isCri ? `<span class="nb">URLの欄の右にある</span> ${IC.share} を押す<small>URLの欄は、画面の一番上か<span class="nb">一番下にあります</span></small>` : `ブラウザの ${IC.share} を押す<small>見えないときは、${IC.dots} を押してから<span class="nb">「共有」</span>を押します</small>`}</div></li>
+        <li><i>2</i><div>下に送って ${IC.plus}<span class="nb">「ホーム画面に追加」</span>を押す<small>見つからないときは、一覧の一番下の<span class="nb">「アクションを編集」</span>から足せます</small></div></li>
+        <li><i>3</i><div><span class="nb">「Webアプリとして開く」</span>を<span class="nb">オンにして、</span><span class="nb">「追加」を押す</span><small>この項目が出ないときは、そのまま<span class="nb">「追加」で大丈夫です</span></small></div></li>
+      </ol>
+      <p>次からは、ホーム画面のアイコンから開きます。<span class="nb">広い画面で遊べます。</span></p>
+      <div class="inst-rec"><p><b>記録は、ブラウザとアプリで別々です。</b>${has ? 'いまの記録を持っていくには、下のボタンの画面で先に「記録を書き出す」を押します。そのあとアプリの同じ画面で「記録を読み込む」を押して、そのファイルを選びます。' : 'アプリにしてから始めるのがおすすめです。'}ブラウザのままだと、しばらく遊ばないうちに記録が消えることがあります。</p>${has ? '<button class="btn small" type="button" data-inst="move">記録の書き出しへ</button>' : ''}</div>${close}`;
+  }
+  const guideClose = () => { box.hidden = true; };
+  box.addEventListener('click', async e => {
+    if (e.target === box) { guideClose(); return; }
+    const b = e.target.closest('[data-inst]'); if (!b) return;
+    if (b.dataset.inst === 'close') guideClose();
+    else if (b.dataset.inst === 'move') { guideClose(); window.__RQ.show('settings'); document.getElementById('btn-export').scrollIntoView({ block: 'center' }); }
+    else if (b.dataset.inst === 'copy') { const u = location.origin + location.pathname; try { await navigator.clipboard.writeText(u); b.textContent = 'コピーしました'; } catch (err) { b.textContent = u; } }
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) guideClose(); });
+  if (guide && !asApp()) inBtn.hidden = false;
   inBtn.addEventListener('click', async () => {
-    if (!ask) return;
+    if (!ask) { if (guide) { card.innerHTML = guideHtml(); box.hidden = false; card.scrollTop = 0; } return; }
     ask.prompt();
     try { await ask.userChoice; } catch (e) {}
     ask = null; inBtn.hidden = true;
