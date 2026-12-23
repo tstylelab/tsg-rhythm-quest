@@ -1,5 +1,5 @@
 <title>リズムトレクエスト</title>
-<meta name="rq-version" content="ポップ版71">
+<meta name="rq-version" content="ポップ版72">
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子まで、9つのエリアを旅する。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2228,6 +2228,7 @@ const GEAR = [
   { id: 'kingbaton', slot: 'weapon', name: '王様の指揮棒', img: 'gear_kingbaton', from: 'kanranshaking', desc: 'カンランシャキングの、観覧車のかざりがついた指揮棒。',
     place: { x: 29.7, y: 39.3, w: 50.1 } },
 ];
+{ const at = g => MONSTERS.findIndex(m => m.id === g.from); GEAR.sort((x, y) => at(x) - at(y)); } // 版72：もらえるエリアの順＝弱い順に並べる（あとから足した装備も、自動で正しい場所に入る）
 const GEAR_BY = Object.fromEntries(GEAR.map(g => [g.id, g]));
 /* 版53：装備の強さの数字（杉山さん 12-17・12-20）。決まり：リズム練習の中身は変えない（12-17「バトルでは見た目だけの数字、曲ではスコアだけが上がる」）
    こうげき：バトルのダメージの数字が大きくなる（倒すのに必要な打数は同じ。モンスターのHPは％で見せる）。曲で演奏では、スコアが少し増える（ランク・達成率は変わらない）
@@ -3867,16 +3868,16 @@ function showResult(win, info) {
     else if (info.isNew && !m.boss) h += dexCardHtml(b.i);
     else if (info.sc < 3) h += `<p class="tip">◎を増やすと星が増えます（◎の割合が8割で星3つ）。</p>`;
     h += calibTip;
-    if (info.easy) h += `<div class="advice"><b>楽勝！</b>ボスにいきなり挑めます</div>`;
-    else if (!b.practice && !b.hard && next) {
+    const jump = info.easy && next && !next.boss; // 版72：つぎがボスのときは「次へ進む」がボスなので、飛び級のボタンは出さない
+    if (jump) h += `<div class="advice"><b>楽勝！</b>ボスにいきなり挑めます</div>`;
+    if (!b.practice && !b.hard && next) {
       h += `<div class="next-foe"><span class="art-box sil">${ART[next.id]}</span><div><p>${next.boss ? `${A.boss}が目をさました…` : 'つぎの相手'}</p><b>？？？</b></div></div>`;
     }
     h += '<div class="result-actions">';
     let sub = `<button class="btn" type="button" data-act="retry">もう一度勝負</button>`;
     if (b.practice) h += `<button class="btn-fight" type="button" data-act="retry-real">テンポ${m.bpm}で挑戦</button>`;
     else if (info.areaClear && info.nextArea !== null) h += `<button class="btn-fight" type="button" data-act="nextarea">つぎのエリアへ ▶</button>`;
-    else if (info.easy) { h += `<button class="btn-fight" type="button" data-act="boss">ボスに挑む ▶</button>`; if (next) sub = `<button class="btn" type="button" data-act="next">つぎの相手へ</button>`; }
-    else if (next && !b.hard) h += `<button class="btn-fight" type="button" data-act="next">次へ進む ▶</button>`;
+    else if (next && !b.hard) { h += `<button class="btn-fight" type="button" data-act="next">次へ進む ▶</button>`; if (jump) sub = `<button class="btn" type="button" data-act="boss">ボスに挑む</button>`; }
     h += `<div class="sub-acts">${sub}<button class="btn" type="button" data-act="map">地図へもどる</button></div></div>`;
   } else {
     h += `<h2 class="lose">やられた…</h2>`;
