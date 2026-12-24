@@ -1,6 +1,6 @@
 <title>リズムトレクエスト</title>
-<meta name="rq-version" content="ポップ版74">
-<meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子まで、9つのエリアを旅する。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
+<meta name="rq-version" content="ポップ版75">
+<meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子・3連符まで、10のエリアを旅する。いちばん奥には裏ボスも。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="manifest" href="manifest.json">
@@ -221,6 +221,7 @@ button{font-family:inherit;color:inherit}
 .nota .kana{font-size:17px;font-weight:800;text-anchor:middle;fill:var(--paper-ink)}
 .nota .kana.k-sus{fill:var(--paper-dim)} .nota .kana.k-rest{fill:#6b5ec4}
 .nota .cur{fill:rgba(51,122,183,.22)}
+.nota .t3{font-size:13px;font-weight:800;font-style:italic;text-anchor:middle;fill:var(--paper-ink)} .nota .tbr{fill:none;stroke:var(--paper-ink);stroke-width:1.5}
 .nota .nh.v-p{fill:#27ae60} .nota .nh.hollow.v-p{fill:var(--paper);stroke:#27ae60}
 .nota .nh.v-g{fill:#e67e22} .nota .nh.hollow.v-g{fill:var(--paper);stroke:#e67e22}
 .nota .nh.v-m{fill:#c0392b} .nota .nh.hollow.v-m{fill:var(--paper);stroke:#c0392b}
@@ -816,6 +817,11 @@ body[data-area="a6"], body[data-area="a6"] .scene{background-image:url(art/web/b
 body[data-area="a7"], body[data-area="a7"] .scene{background-image:url(art/web/bg_park.webp)}
 body[data-area="a8"], body[data-area="a8"] .scene{background-image:url(art/web/bg_harbor.webp)}
 body[data-area="a9"], body[data-area="a9"] .scene{background-image:url(art/web/bg_oasis.webp)}
+body[data-area="a10"], body[data-area="a10"] .scene{background-image:url(art/web/bg_aurora.webp)}
+body[data-area="u1"], body[data-area="u1"] .scene{background-image:url(art/web/bg_ura.webp)}
+.unlock.ura-unlock{background:linear-gradient(135deg,rgba(74,45,134,.75),rgba(35,48,111,.75));border:1px solid #e0b64a}.unlock.ura-unlock .btn{grid-column:1/-1}.unlock .thumb{background-position:50% 14%}
+.atab{position:relative}.atab.ura{grid-column:span 2;background:linear-gradient(135deg,#4a2d86,#23306f);border-color:#e0b64a}.atab.ura b,.atab.ura small,.atab.ura span{color:#fff3cf}.atab.ura.on{box-shadow:0 0 0 3px #ffd84a}
+.atab .tnew{position:absolute;top:-6px;right:-3px;background:#e8552d;color:#fff;font:800 11px/1 var(--f-display);font-style:normal;padding:4px 6px;border-radius:9px}
 /* 16分の譜面：1拍に4文字なので、読みがなは少し小さく・字間をつめて */
 .nota.n16 .kana{font-size:14.5px;letter-spacing:-.04em}
 .nota.n16 .bn{font-size:10.5px}
@@ -1174,7 +1180,7 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
 .dex-page.full .dex-left{background:var(--gold);color:#3a2a05;border-radius:99px;padding:3px 12px}
 .dex-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .dxc{display:flex;flex-direction:column;min-width:0;padding:0;border:2px solid #fff3c4;border-radius:13px;overflow:hidden;background:#15243b;color:#fff;font-family:inherit;cursor:pointer;box-shadow:0 3px 0 rgba(8,16,30,.55)}
-.dxc.boss{grid-column:span 2}
+.dxc.boss{grid-column:span 2}.dex-page.ura .dex-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 .dxc.hard{border-color:var(--gold)}
 .dxc.unk{border-color:rgba(255,255,255,.28)}
 .dxc:active{transform:translateY(2px)}
@@ -1193,7 +1199,7 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
 .dxc-st{display:flex;align-items:center;justify-content:center}
 .dxc-st .stars svg{width:15px;height:15px}.dxc-st .crown{width:16px;height:16px;vertical-align:0}
 .dxc-yet{font-size:11px;color:#b9c6da;font-weight:700;word-break:keep-all}
-@media (min-width:900px){#app:has(> #scr-dex:not([hidden])){max-width:900px}.dex-cards{grid-template-columns:repeat(6,minmax(0,1fr))}.dxc-pic{height:128px}.dxc-pic .art-box{height:116px}.dxc.boss .dxc-pic .art-box{height:124px}.dxc-cap b{font-size:13.5px}.dxc.boss .dxc-cap b{font-size:17px}}
+@media (min-width:900px){#app:has(> #scr-dex:not([hidden])){max-width:900px}.dex-cards{grid-template-columns:repeat(6,minmax(0,1fr))}.dex-page.ura .dex-cards{grid-template-columns:repeat(4,minmax(0,1fr))}.dxc-pic{height:128px}.dxc-pic .art-box{height:116px}.dxc.boss .dxc-pic .art-box{height:124px}.dxc-cap b{font-size:13.5px}.dxc.boss .dxc-cap b{font-size:17px}}
 /* PCで背の低い画面：4つの入口まで最初の画面に入れる */
 @media (min-width:900px) and (max-height:900px){#scr-title .logo .pop-l.five{font-size:clamp(56px,11vh,120px)}#scr-title .title-stage .art-box{width:clamp(64px,10vh,130px);height:clamp(64px,10vh,130px)}#scr-title .title-stage .art-box.big{width:clamp(92px,15vh,190px);height:clamp(92px,15vh,190px)}#scr-title .title-stage{padding-bottom:16px}}
 #dexv{z-index:40;padding:12px}
@@ -1795,7 +1801,9 @@ const ART_FILE = { donguri: "donguri", ghost: "ghost", owl: "owl", bee: "bee", b
   tatamander: "tatamander", kaenuma: "kaenuma", hitoyasumigame: "hitoyasumigame", hinokodancer: "hinokodancer", magumaguma: "magumaguma",
   haneusagi: "haneusagi", bluesbulldog: "bluesbulldog", kaitenmokuba: "kaitenmokuba", waltzflamingo: "waltzflamingo", kanranshaking: "kanranshaking",
   ntakamome: "ntakamome", tantagani: "tantagani", nnazarashi: "nnazarashi", uranamiiruka: "uranamiiruka", ikarikraken: "ikarikraken",
-  takkarakuda: "takkarakuda", syncosasori: "syncosasori", tsunagihebi: "tsunagihebi", sansannifennec: "sansannifennec", futenx: "futenx" };
+  takkarakuda: "takkarakuda", syncosasori: "syncosasori", tsunagihebi: "tsunagihebi", sansannifennec: "sansannifennec", futenx: "futenx",
+  sanrendaruma: "sanrendaruma", mitsugoshirokuma: "mitsugoshirokuma", yasumiseiuchi: "yasumiseiuchi", nakanukitonakai: "nakanukitonakai", auroramammoth: "auroramammoth",
+  syncopeooga: "syncopeooga", futentaurus: "futentaurus", rhythmkaiser: "rhythmkaiser" };
 const ART = {};
 for (const k in ART_FILE) ART[k] = `<img src="art/web/${ART_FILE[k]}.webp" alt="" draggable="false" decoding="async">`;
 
@@ -1827,6 +1835,52 @@ Object.assign(PAT, {
   k11: { name: '付点16分ミックス', yomi: 'タアアタタタアタタタアアタアアア', abc: 'c3/2c/ c/cc/ c/c3/2 c2' },
   k12: { name: '付点とタイのミックスA', yomi: 'タタアタアタタアタアアタタアアア', abc: 'c/cc/- c/c/c c3/2c/ c2' },
   k13: { name: '付点とタイのミックスB', yomi: 'タアアタアタアアタアタタタアアア', abc: 'c3/2c/- c/c3/2 cc/c/ c2' },
+});
+// 版75：裏ボスのリズム（付点・タイ・シンコペーションの組み合わせ。y1〜8＝シンコペ／y9〜16＝付点とタイ／y17〜24＝全部入り）。読みは tools/patch75_ura_triplet.py が譜面から作った
+Object.assign(PAT, {
+  y1: { name: '裏・シンコペA', yomi: 'タタアタタタアタタアタタタアアア', abc: 'c/cc/ c/cc/ cc/c/ c2' },
+  y2: { name: '裏・シンコペB', yomi: 'タタアタアアタタタタアタタアアア', abc: 'c/cc/- cc/c/ c/cc/ c2' },
+  y3: { name: '裏・シンコペC（タイの連続）', yomi: 'タタアタアタアタアタアタタアアア', abc: 'c/cc/- c/cc/- c/cc/ c2' },
+  y4: { name: '裏・シンコペD', yomi: 'ンタアタタタアタンタアタタアアア', abc: 'z/cc/ c/cc/ z/cc/ c2' },
+  y5: { name: '裏・シンコペE', yomi: 'タアタアタタアタアタアタタアタア', abc: 'cc c/cc/- c/cc/ cc' },
+  y6: { name: '裏・シンコペF', yomi: 'ンタタタタタアタアアタタタアアア', abc: 'z/c/c/c/ c/cc/- cc/c/ c2' },
+  y7: { name: '裏・シンコペG', yomi: 'タタアタタアタアアタアタタアアア', abc: 'c/cc/ cc- c/cc/ c2' },
+  y8: { name: '裏・シンコペH', yomi: 'タタンタタタアタアタアタタアアア', abc: 'c/c/z/c/ c/cc/- c/cc/ c2' },
+  y9: { name: '裏・付点とタイA', yomi: 'タアアタアアアタタタアアタアアア', abc: 'c3/2c/- c3/2c/ c/c3/2 c2' },
+  y10: { name: '裏・付点とタイB', yomi: 'タタアアアアタタタアアタタアアア', abc: 'c/c3/2- cc/c/ c3/2c/ c2' },
+  y11: { name: '裏・付点とタイC', yomi: 'タアアタアタアアタアアタアアアア', abc: 'c3/2c/- c/c3/2 c3/2c/- c2' },
+  y12: { name: '裏・付点とタイD（3・3・2）', yomi: 'タアアタアアタアタタアアアアアア', abc: 'c3/2c3/2c c/c3/2- c2' },
+  y13: { name: '裏・付点とタイE', yomi: 'タタタタアアタタアアアタタアアア', abc: 'c/c/c/c/- cc/c/- c3/2c/ c2' },
+  y14: { name: '裏・付点とタイF', yomi: 'タタアアアタアアアタタタタアアア', abc: 'c/c3/2- c/c3/2- c/c/c/c/ c2' },
+  y15: { name: '裏・付点とタイG', yomi: 'タアタタアアアタアタアアタアアア', abc: 'cc/c/- c3/2c/- c/c3/2 c2' },
+  y16: { name: '裏・付点とタイH', yomi: 'タアアタアアタタアタタタアアアア', abc: 'c3/2c/- cc/c/- c/c/c/c/- c2' },
+  y17: { name: '皇帝のリズムA', yomi: 'ンタアタアタアタタアアタアアタタ', abc: 'z/cc/- c/cc/ c3/2c/- cc/c/' },
+  y18: { name: '皇帝のリズムB', yomi: 'タタアアアタアタアアタタタタアア', abc: 'c/c3/2- c/cc/- cc/c/ c/c3/2' },
+  y19: { name: '皇帝のリズムC（3・3・2）', yomi: 'タアアタアアタアンタタタアアタア', abc: 'c3/2c3/2c z/c/c/c/- cc' },
+  y20: { name: '皇帝のリズムD', yomi: 'ンタンタアタアタタタンタアアタア', abc: 'z/c/z/c/- c/cc/ c/c/z/c/- cc' },
+  y21: { name: '皇帝のリズムE', yomi: 'タタアタアアアタンタアタアアタタ', abc: 'c/cc/- c3/2c/ z/cc/- cc/c/' },
+  y22: { name: '皇帝のリズムF', yomi: 'タタタタアタンタタタアアアアタア', abc: 'c/c/c/c/- c/c/z/c/ c/c3/2- cc' },
+  y23: { name: '皇帝のリズムG', yomi: 'ンンタタアアタタアタアタタアアタ', abc: 'zc/c/- cc/c/- c/cc/ c3/2c/' },
+  y24: { name: '皇帝のリズムH', yomi: 'タンタタアタアタアタアアタタタタ', abc: 'c/z/c/c/- c/cc/- c/c3/2 c/c/c/c/' },
+});
+// 版75：エリア10の3連符。まとまりの頭の「3:」＝1拍に3つ（tri: true は1拍を3つに刻む小節）
+Object.assign(PAT, {
+  tr1: { name: '3連符＋4分', yomi: 'タタタタアアタタタタアア', abc: '3:ccc c2 3:ccc c2', tri: true },
+  tr2: { name: '4分＋3連符', yomi: 'タアアタタタタアアタタタ', abc: 'c2 3:ccc c2 3:ccc', tri: true },
+  tr3: { name: '3連符×2＋4分×2', yomi: 'タタタタタタタアアタアア', abc: '3:ccc 3:ccc c2 c2', tri: true },
+  tr4: { name: '3連符×3＋4分', yomi: 'タタタタタタタタタタアア', abc: '3:ccc 3:ccc 3:ccc c2', tri: true },
+  tr5: { name: '3連符のくり返し', yomi: 'タタタタタタタタタタタタ', abc: '3:ccc 3:ccc 3:ccc 3:ccc', tri: true },
+  tr6: { name: '4分＋3連符×2＋4分', yomi: 'タアアタタタタタタタアア', abc: 'c2 3:ccc 3:ccc c2', tri: true },
+  tr7: { name: '頭が休みの3連符（ンタタ）', yomi: 'ンタタタアアンタタタアア', abc: '3:zcc c2 3:zcc c2', tri: true },
+  tr8: { name: '終わりが休みの3連符（タタン）', yomi: 'タタンタアアタタンタアア', abc: '3:ccz c2 3:ccz c2', tri: true },
+  tr9: { name: '3連符の休みミックス', yomi: 'ンタタタタタンタタタアア', abc: '3:zcc 3:ccc 3:zcc c2', tri: true },
+  tr10: { name: '中抜き3連符（タンタ）', yomi: 'タンタタンタタンタタアア', abc: '3:czc 3:czc 3:czc c2', tri: true },
+  tr11: { name: '4分＋8分の3連符（タアタ）', yomi: 'タアタタアアタアタタアア', abc: '3:c2c c2 3:c2c c2', tri: true },
+  tr12: { name: '3連符と中抜きのミックス', yomi: 'タタタタンタタタタタアア', abc: '3:ccc 3:czc 3:ccc c2', tri: true },
+  tr13: { name: 'タアタとタタタのミックス', yomi: 'タアタタタタタアタタアア', abc: '3:c2c 3:ccc 3:c2c c2', tri: true },
+  tr14: { name: '3連符の総合A', yomi: 'ンタタタンタタタタタアア', abc: '3:zcc 3:czc 3:ccc c2', tri: true },
+  tr15: { name: '3連符のタイ', yomi: 'タタタアアアタタタアアア', abc: '3:ccc- c2 3:ccc- c2', tri: true },
+  tr16: { name: '3連符＋4分休み', yomi: 'タタタンンンタタタタアア', abc: '3:ccc z2 3:ccc c2', tri: true },
 });
 /* ========== エリア（リズムトレーナーのステージの順。1エリア＝4体＋主） ========== */
 // 曲で演奏（ポップ版18）で使う：全音符・2分音符×2・全休符（1小節まるごとお休み）
@@ -1873,7 +1927,15 @@ const AREAS = [
     desc: '「タアアタ」「タタアタ」とはねる16分と、拍をまたぐタイ。ボス「フテンクス」が、オアシスの神殿を守っている。' },
   { id: 'a6', no: 9, name: '16分応用', bg: 'bg_volcano', boss: 'ボス', stage: 'ステージ6・11',
     desc: 'ソロ・ランやシンコペーション。本物の曲に出てくる16分のフレーズ。ボス「マグマグマ」がほえている。' },
+  { id: 'a10', no: 10, name: '3連符', bg: 'bg_aurora', boss: 'ボス', stage: 'ステージ8',
+    desc: '「タタタ」……1拍を3つに分ける3連符。ボス「オーロラマンモス」が、光る雪原で待っている。' },
+  // 版75：裏ボス。need のエリアをクリアすると開く（ひとつ前のエリアではない）。ura＝番号の代わりに「裏ボス」と出し、3体ともボスの見せ方をする。エリアを足すときは、この行の前に入れる
+  { id: 'u1', ura: true, need: 'a6', no: '裏', name: 'ひみつの神殿', bg: 'bg_ura', boss: '裏ボス', stage: '裏ボス',
+    desc: '火山のいちばん奥で、3体の裏ボスが待っている。付点・タイ・シンコペーションの難しい組み合わせが、毎回かならず出る。' },
 ];
+const areaLabel = A => A.ura ? '裏ボス' : `エリア${A.no}`;
+const areaIx = id => AREAS.findIndex(A => A.id === id);
+const prevArea = a => AREAS[a].need ? areaIx(AREAS[a].need) : a - 1;
 if (SAVE.areaV !== 2) {
   const OLD = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7'];
   OLD.forEach((id, i) => { if (i > 0 && (SAVE.open[id] || SAVE.cleared[OLD[i - 1]])) SAVE.open[id] = true; });
@@ -1881,7 +1943,7 @@ if (SAVE.areaV !== 2) {
   const cur = OLD[SAVE.curArea | 0]; SAVE.curArea = Math.max(0, AREAS.findIndex(A => A.id === cur));
   SAVE.areaV = 2; persist();
 }
-const NEXT_TEASER = { no: 10, name: '3連符（準備中）', desc: '3連符・6/8と12/8拍子・16分のシャッフル・総まとめのエリアを準備中です。' };
+const NEXT_TEASER = { no: 11, name: '6/8拍子（準備中）', desc: '6/8と12/8拍子・16分のシャッフル・総まとめのエリアを準備中です。' };
 
 /* ========== モンスター ========== */
 const MONSTERS = [
@@ -2034,7 +2096,7 @@ const MONSTERS = [
     teach: '3拍子の裏拍とシンコペ',
     say: { appear: 'ようこそ、舞踏会へ。わたくしのワルツ、ついてこられるかしら？', lose: 'すてきなステップでしたわ。また踊ってくださる？（くるりと回って去っていった）', win: 'あら、足を踏まれてしまいましたわ' } },
   { id: 'kanranshaking', area: 4, name: 'カンランシャキング', bpm: 86, mode: 'rush', kill: 10, boss: true,
-    moves: ['w6', 'w9', 'w10', 'w11', 'w12', 'v13', 'v14', 'v16', 'v17', 'v20', 'v21'],
+    moves: ['w2', 'w4', 'w5', 'w7', 'w6', 'w9', 'w10', 'w11', 'w12', 'v13', 'v14', 'v16', 'v17', 'v20', 'v21'],
     skill: 'お手本なし', skillText: 'お手本なし。1小節ごとにリズムが変わり、4拍子と3拍子が入れかわる（どちらもハネる）。「つぎ ▶」の段で、拍の数も先読みしよう！',
     flavor: 'エリア5のボス。観覧車の体をゆらして、園じゅうの乗り物をハネるリズムで回している。',
     teach: 'エリア5の総まとめ（初見）',
@@ -2163,7 +2225,58 @@ const MONSTERS = [
     flavor: 'エリア9のボス。マグマの体に、大きな石の太鼓をさげている。この太鼓が鳴ると、火山が16分で噴き上がる。',
     teach: 'エリア9の総まとめ（初見）',
     say: { appear: 'グオオオ……！ わが16分の太鼓、受けてみよ！', lose: '見事……おまえのリズム、火山の底まで響いたぞ', win: 'グオオ……リズムが冷えておるぞ。燃やし直してこい' } },
+  // ---- エリア10「3連符」（版75）。1拍を3つに分ける。ボスは8分音符と3連符が入れかわる ----
+  { id: 'sanrendaruma', area: 9, name: 'サンレンダルマ', bpm: 72, mode: 'call', kill: 4, hardUp: 14,
+    moves: ['tr2', 'tr1', 'tr3'],
+    skill: '', skillText: '特別なルールはなし。3連符は、1拍を同じ間かくで3つに分ける。「タタタ」と口で言いながら、そのまままねしよう。',
+    flavor: '雪玉を3つ重ねた雪だるま。体が3段なので、なんでも3つに分けたがる。',
+    teach: '3連符（タタタ）と4分音符',
+    say: { appear: 'タタタ！ ぼくの体は3つの玉。1拍も、3つに分けちゃおう！', lose: 'タタ…タ……（とけて、にっこり笑った）', win: 'タタタ！ 3つの大きさ、そろってるかな？' } },
+  { id: 'mitsugoshirokuma', area: 9, name: 'ミツゴシロクマ', bpm: 74, mode: 'call', kill: 4, kana: true, hardUp: 14,
+    moves: ['tr6', 'tr4', 'tr5'],
+    skill: '読みがな（タ・ー・ン）なし', skillText: 'あなたの番は、カタカナが消える。連桁の上の「3」を見つけたら3連符。続けて出ても、あわてずに同じ間かくで。',
+    flavor: 'いつもいっしょの三つ子。1ぴきずつ順番に手をたたくと、それだけで3連符になる。',
+    teach: '続けて出る3連符',
+    say: { appear: 'タッ！ タッ！ タッ！ 3びきの手びょうし、ついてこられる？', lose: 'まいった！ まいった！ まいった！（3びきそろっておじぎした）', win: 'あれれ？ 2ひきぶんしか聞こえないよ？' } },
+  { id: 'yasumiseiuchi', area: 9, name: 'ヤスミセイウチ', bpm: 72, mode: 'call', kill: 4, rest: true, hardUp: 14,
+    moves: ['tr7', 'tr8', 'tr9'],
+    skill: '休符で叩くと反撃2倍', skillText: '休符のところで叩くと、反撃が2倍！ 「ンタタ」「タタン」の「ン」も、3つのうちの1つ。心の中で数えよう。',
+    flavor: '氷のソファーでココアを飲むセイウチ。3つのうち1つは、かならず休むと決めている。',
+    teach: '休みの入った3連符',
+    say: { appear: 'ずず……（ココアを飲む）……3つのうち、1つは休みにしようや', lose: 'ふぁ〜あ。いい休みっぷりだった（ごろんと寝てしまった）', win: '休みに働いちゃいかんよ、きみ' } },
+  { id: 'nakanukitonakai', area: 9, name: 'ナカヌキトナカイ', bpm: 72, mode: 'once', kill: 4, accel: true, hardUp: 14,
+    moves: ['tr11', 'tr10', 'tr12', 'tr13'],
+    skill: 'だんだん速くなる', skillText: 'お手本は各リズムの最初の1回だけ。しかもリズムが変わるたびにテンポが2ずつ上がる（最大+12）。「タアタ」は3つのうちの真ん中をのばす形。シャッフルと同じハネ方だよ。',
+    flavor: '雪原をスキップで走りぬけるトナカイ。角の鈴は、3つのうち真ん中だけ鳴らない。',
+    teach: '真ん中を抜いた3連符（タアタ・タンタ）',
+    say: { appear: 'シャン・シャシャン！ 真ん中を抜けば、ほら、スキップになる！', lose: 'シャン……みごとな足どり！（雪けむりを残して走っていった）', win: 'シャシャン？ スキップが、かけ足になっているよ' } },
+  { id: 'auroramammoth', area: 9, name: 'オーロラマンモス', bpm: 76, mode: 'rush', kill: 10, boss: true, hardUp: 14,
+    moves: ['tr1', 'tr2', 'tr3', 'tr4', 'tr5', 'tr6', 'tr7', 'tr8', 'tr9', 'tr10', 'tr11', 'tr12', 'tr13', 'tr14', 'tr15', 'tr16', 'e1', 'e5'],
+    skill: 'お手本なし', skillText: 'お手本なし。1小節ごとにリズムが変わり、8分音符の「タタ」と3連符の「タタタ」が入れかわる。「つぎ ▶」の段で「3」の数字を先に見つけよう！',
+    flavor: 'エリア10のボス。長い毛の中に、オーロラが流れている。歩くと、左右の大太鼓が3連符で鳴りひびく。',
+    teach: 'エリア10の総まとめ（初見）',
+    say: { appear: 'ドドド……ドドド……。3つの波、乗りこなせるか', lose: '見事……おまえの3連符に、空のオーロラも踊っておる', win: 'ドドド……。3つの波に、のまれたな' } },
+  // ---- 裏ボスの神殿（版75）。どのリズムにも、付点・タイ・シンコペーションのどれかが入っている ----
+  { id: 'syncopeooga', area: 10, ura: true, name: 'シンコペオーガ', bpm: 62, mode: 'rush', kill: 10, hardUp: 10,
+    moves: ['y1', 'y2', 'y3', 'y4', 'y5', 'y6', 'y7', 'y8'],
+    skill: 'お手本なし', skillText: 'お手本なし。どの小節にも、拍の頭をずらした「タタアタ」が出る。足で拍をふんだまま、手だけをずらそう。',
+    flavor: '裏ボスの1番手。拍の頭をわざとずらして叩く、太鼓の鬼。ずれているのに、足ぶみだけは絶対にくずれない。',
+    teach: 'シンコペーションの難しい組み合わせ（初見）',
+    say: { appear: 'ガハハ！ 火山のボスを倒したか。だが、おれの「ずらし」は読めるかな！', lose: 'ガハ…ハ……いい裏拍だ。先へ行け、もっとすごいのがいるぞ', win: 'ガハハ！ 足が止まっているぞ！ 拍を見失ったな！' } },
+  { id: 'futentaurus', area: 10, ura: true, name: 'フテンタウロス', bpm: 62, mode: 'rush', kill: 10, hardUp: 10,
+    moves: ['y9', 'y10', 'y11', 'y12', 'y13', 'y14', 'y15', 'y16'],
+    skill: 'お手本なし', skillText: 'お手本なし。どの小節にも、付点かタイが出る。のばす音の「ア」を心の中で言って、つぎの音まで待とう。',
+    flavor: '裏ボスの2番手。音符の横の小さな点を、よろいいっぱいに集めている。のばす長さを、1ミリもまちがえない。',
+    teach: '付点とタイの難しい組み合わせ（初見）',
+    say: { appear: 'フンッ！ 点の重み、のばしの重み……その身で受けてみよ', lose: '見事だ。おぬしの付点、わしのよろいに刻んでおこう', win: 'フンッ！ のばしが短い。待つことを知らぬな' } },
+  { id: 'rhythmkaiser', area: 10, ura: true, name: 'リズムカイザー', bpm: 62, mode: 'rush', kill: 14, boss: true, accel: true, hardUp: 10,
+    moves: ['y17', 'y18', 'y19', 'y20', 'y21', 'y22', 'y23', 'y24', 'y3', 'y11'],
+    skill: 'だんだん速くなる', skillText: 'お手本なし。休符・付点・タイ・シンコペーションが全部まざり、1小節ごとにテンポが2ずつ上がる（最大+12）。息つぎの4分音符もほとんどない。最後まで拍をはなすな！',
+    flavor: 'すべての裏ボスを束ねる、リズムの皇帝。黄金の指揮棒をひとふりすると、星までが16分で動きだす。',
+    teach: '16分の付点・タイ・シンコペーション・休符の全部（初見）',
+    say: { appear: 'よくぞここまで来た。わがリズムのすべてを、そなたに授けよう……受けきれるならばな', lose: '……すばらしい。今日からは、そなたがリズムの皇帝だ', win: 'まだ早い。だが、その目……また来るがよい' } },
 ];
+const isBig = m => !!(m.boss || m.ura); // 版75：ボスの見せ方（大きな絵・WARNING・ごほうび）をする相手
 // 腕試しの案内役（敵ではない）と、出す譜面（だんだんむずかしく）
 // 2026-12-02 杉山さん「次の小節が何かわからないし、1拍目も間に合うはずがない」→ どの譜面も、叩く前に1小節まるごと「読む時間」をとる。
 // 読む小節（read）→ 叩く小節（pat）を交互に。つぎのレベルの最初の「読む小節」に入ったところで、前のレベルを判定（judge）する
@@ -2259,6 +2372,31 @@ const GEAR = [
     place: { x: 50, y: 11.0, w: 26.0 }, cut: [49, 17.0, 51], flat: true },
   { id: 'rainbowsword', slot: 'weapon', name: '伝説のにじの剣', img: 'gear_rainbowsword', lv: 50, st: { atk: 68 }, desc: 'レベル50のあかし。七色の光が流れる、伝説の剣。',
     place: { x: 29.7, y: 40.1, w: 50.1 } },
+  // 版75：エリア7・8・10と裏ボスの装備
+  { id: 'captainhat', slot: 'head', name: '船長のぼうし', img: 'gear_captainhat', from: 'ntakamome', st: { def: 13, hp: 35 }, desc: 'ンタカモメがひろってきた、金のいかりつきの帽子。',
+    place: { x: 50, y: 10.9, w: 27.0 }, cut: [49, 17.0, 51], flat: true },
+  { id: 'dolphin', slot: 'pet', name: 'おともイルカ', img: 'gear_dolphin', from: 'uranamiiruka', desc: '波しぶきといっしょにはねる、元気なイルカ。',
+    place: { x: 77.2, y: 29.3, w: 36.0 } },
+  { id: 'anchorhammer', slot: 'weapon', name: '黄金のいかり', img: 'gear_anchorhammer', from: 'ikarikraken', desc: 'イカリクラーケンがかまえていた、大きな金のいかり。',
+    place: { x: 29.7, y: 40.1, w: 50.1 } },
+  { id: 'oasiscape', slot: 'back', name: 'オアシスのマント', img: 'gear_oasiscape', from: 'takkarakuda', st: { def: 8, hp: 66 }, desc: '砂漠の旅人の、水色と金のマント。すそのコインがきらきら光る。',
+    place: { x: 50.1, y: 51.3, w: 60.0 } },
+  { id: 'fennec', slot: 'pet', name: 'おともフェネック', img: 'gear_fennec', from: 'sansannifennec', desc: '空とぶじゅうたんに乗ってついてくる、耳の大きなキツネ。',
+    place: { x: 77.2, y: 29.3, w: 36.0 } },
+  { id: 'sphinxstaff', slot: 'weapon', name: '神殿の守り神のつえ', img: 'gear_sphinxstaff', from: 'futenx', desc: 'フテンクスの神殿にねむっていた、青い宝石のつえ。',
+    place: { x: 29.7, y: 40.1, w: 50.1 } },
+  { id: 'knithat', slot: 'head', name: '雪のニットぼう', img: 'gear_knithat', from: 'sanrendaruma', st: { def: 14, hp: 50 }, desc: 'サンレンダルマとおそろいの、ぼんぼりつきのぼうし。',
+    place: { x: 50, y: 10.2, w: 25.5 }, cut: [49, 17.0, 51], flat: true },
+  { id: 'polarbear', slot: 'pet', name: 'おともシロクマ', img: 'gear_polarbear', from: 'mitsugoshirokuma', desc: '雪の雲に乗って手をたたく、小さなシロクマ。',
+    place: { x: 77.2, y: 29.3, w: 36.0 } },
+  { id: 'aurorahammer', slot: 'weapon', name: 'オーロラの氷ハンマー', img: 'gear_aurorahammer', from: 'auroramammoth', desc: '氷の中にオーロラをとじこめた、ふしぎなハンマー。',
+    place: { x: 29.7, y: 40.1, w: 50.1 } },
+  { id: 'ogrehelm', slot: 'head', name: '鬼の角かぶと', img: 'gear_ogrehelm', from: 'syncopeooga', st: { def: 16, hp: 80 }, desc: 'シンコペオーガに認められた者だけがかぶれる、金の角のかぶと。',
+    place: { x: 50, y: 9.9, w: 28.5 }, cut: [49, 17.0, 51], flat: true },
+  { id: 'darkwings', slot: 'back', name: '夜の帝王のつばさ', img: 'gear_darkwings', from: 'futentaurus', st: { def: 11, hp: 100 }, desc: '金の付点がかがやく、夜空色の大きなつばさ。',
+    place: { x: 50.1, y: 41.0, w: 70.0 } },
+  { id: 'kaisersword', slot: 'weapon', name: '皇帝の大剣', img: 'gear_kaisersword', from: 'rhythmkaiser', st: { atk: 64 }, desc: 'リズムカイザーから受けついだ、金の五線がきざまれた大剣。',
+    place: { x: 29.7, y: 40.1, w: 50.1 } },
 ];
 { const at = g => g.lv ? 1000 + g.lv : MONSTERS.findIndex(m => m.id === g.from); GEAR.sort((x, y) => at(x) - at(y)); } // 版72：もらえるエリアの順＝弱い順に並べる（あとから足した装備も、自動で正しい場所に入る）
 const GEAR_BY = Object.fromEntries(GEAR.map(g => [g.id, g]));
@@ -2312,7 +2450,7 @@ function grantGearLv() {
 grantGearLv();
 const gearImg = g => `art/web/${g.img}.webp`;
 // 主人公＋装備を重ねた絵。版68：後ろから せなか → 主人公 → せなかの前の部品（肩） → 帽子 → 武器 → にぎった手 → おとも
-const GEAR_FRONT = { owlcape: 'front_owlcape', flamecape: 'front_flamecape', starcape: 'front_starcape', batwings: 'front_strap_bat', birdwings: 'front_strap_bird', windupkey: 'front_strap_key' };
+const GEAR_FRONT = { owlcape: 'front_owlcape', flamecape: 'front_flamecape', starcape: 'front_starcape', batwings: 'front_strap_bat', birdwings: 'front_strap_bird', oasiscape: 'front_oasiscape', darkwings: 'front_strap_bat', windupkey: 'front_strap_key' };
 function heroFig(cls) {
   const G = gearSave(), H = HEROES.find(h => h.id === G.hero) || HEROES[0], E = G.equip;
   const layer = slot => { const g = GEAR_BY[E[slot]]; if (!g) return ''; const P = (H.id === 'b' && g.placeB) || g.place;
@@ -2334,7 +2472,7 @@ function playerCardHtml(withBtn) {
 }
 function renderGear() {
   const G = gearSave(), mon = id => MONSTERS.find(m => m.id === id);
-  const how = g => { if (g.lv) return `レベル${g.lv}になると手に入る`; const m = mon(g.from); return m ? `エリア${AREAS[m.area].no}の${m.name}を倒すと手に入る` : ''; };
+  const how = g => { if (g.lv) return `レベル${g.lv}になると手に入る`; const m = mon(g.from); return m ? `${areaLabel(AREAS[m.area])}の${m.name}を倒すと手に入る` : ''; };
   const slots = SLOTS.map(S => {
     const list = GEAR.filter(g => g.slot === S.id);
     const items = list.map(g => {
@@ -2374,12 +2512,12 @@ function gearGetHtml(list) {
 function parseAbc(abc) {
   const toks = []; let u = 0;
   abc.trim().split(/\s+/).forEach((g, gi) => {
-    const re = /([cz])(\d*)(\/(\d*))?(-?)/g; let m;
+    const re = /([cz])(\d*)(\/(\d*))?(-?)/g, tri = g.startsWith('3:'); let m; if (tri) g = g.slice(2); // 版75：「3:」＝3連符（音の長さは2/3）
     while ((m = re.exec(g))) {
       const num = m[2] ? parseInt(m[2], 10) : 1, den = m[3] ? (m[4] ? parseInt(m[4], 10) : 2) : 1;
-      const len = num * 2 / den;
-      toks.push({ kind: m[1] === 'c' ? 'n' : 'r', len, u, tie: !!m[5], group: gi });
-      u += len;
+      const len = num * 2 / den, dur = tri ? len * 2 / 3 : len; // len＝書く音符の長さ／dur＝本当の長さ
+      toks.push({ kind: m[1] === 'c' ? 'n' : 'r', len, dur, u, tie: !!m[5], group: gi, tri });
+      u += dur; if (Math.abs(u - Math.round(u)) < 1e-6) u = Math.round(u);
     }
   });
   return toks;
@@ -2397,12 +2535,12 @@ function selfCheck() {
   let ok = true;
   Object.entries(PAT).forEach(([id, p]) => {
     const nb = p.beats || 4, toks = parseAbc(p.abc), L = p.yomi.length, step = nb * 4 / L;
-    const total = toks.reduce((a, t) => a + t.len, 0);
+    const total = toks.reduce((a, t) => a + t.dur, 0), sl = u => Math.round(u / step);
     const heads = new Set();
-    toks.forEach((t, i) => { const pv = toks[i - 1]; if (t.kind === 'n' && !(pv && pv.kind === 'n' && pv.tie)) heads.add(t.u); });
-    const yh = [...p.yomi].map((c, i) => c === 'タ' ? i * step : -1).filter(i => i >= 0);
-    const badLen = toks.some(t => !Number.isInteger(t.len) || t.u % 1);
-    if ((L !== nb * 2 && L !== nb * 4) || total !== nb * 4 || (p.swing && L !== nb * 2) || badLen || yh.length !== heads.size || yh.some(i => !heads.has(i))) {
+    toks.forEach((t, i) => { const pv = toks[i - 1]; if (t.kind === 'n' && !(pv && pv.kind === 'n' && pv.tie)) heads.add(sl(t.u)); });
+    const yh = [...p.yomi].map((c, i) => c === 'タ' ? i : -1).filter(i => i >= 0);
+    const badLen = toks.some(t => !Number.isInteger(t.len) || (t.kind === 'n' && Math.abs(t.u / step - sl(t.u)) > 1e-6));
+    if ((p.tri ? L !== nb * 3 : L !== nb * 2 && L !== nb * 4) || Math.abs(total - nb * 4) > 1e-6 || (p.swing && L !== nb * 2) || badLen || yh.length !== heads.size || yh.some(i => !heads.has(i))) {
       ok = false; console.error('RQ: 譜面と読みが合いません', id, p);
     }
   });
@@ -2466,7 +2604,7 @@ function renderNotation(patId, withCursor) {
     const x = nxu(t.u);
     if (t.kind === 'n') {
       const hollow = t.len >= 8;
-      s += `<ellipse class="nh${hollow ? ' hollow' : ''}" data-slot="${t.u / step}" cx="${x}" cy="${LY}" rx="8.6" ry="6.2" transform="rotate(-20 ${x} ${LY})"/>`;
+      s += `<ellipse class="nh${hollow ? ' hollow' : ''}" data-slot="${Math.round(t.u / step)}" cx="${x}" cy="${LY}" rx="8.6" ry="6.2" transform="rotate(-20 ${x} ${LY})"/>`;
       if (t.len < 16) s += `<line class="stem" x1="${x + 7.6}" y1="${LY - 2}" x2="${x + 7.6}" y2="${STEM_TOP}"/>`;
       if (!beamed.has(i)) {
         if (t.len === 2 || t.len === 3) s += FLAG(x, STEM_TOP);
@@ -2485,6 +2623,13 @@ function renderNotation(patId, withCursor) {
       else s += `<rect class="rest-b" x="${x - 9}" y="${LY}" width="18" height="7"/>`;
       if (r === 3 || r === 6 || r === 12) s += `<circle class="dot" cx="${x + 13}" cy="${LY - 3}" r="2.5"/>`;
     }
+  });
+  // 版75：3連符の「3」。3つとも8分音符なら連桁の上に数字だけ、休みや4分がまざるときは「かぎかっこ」も付ける
+  Object.values(byGroup).forEach(ix => {
+    const a = toks[ix[0]]; if (!a.tri) return;
+    const full = ix.length === 3 && ix.every(i => toks[i].kind === 'n'), mid = nxu(a.u + 4 / 3) + (full ? 7.6 : 3), x1 = nxu(a.u) - 7, x2 = nxu(a.u + 8 / 3) + 13;
+    if (!full) s += `<path class="tbr" d="M${x1} 27.5V22.5H${mid - 7} M${mid + 7} 22.5H${x2}V27.5"/>`;
+    s += `<text class="t3" x="${mid}" y="${full ? 28 : 27}">3</text>`;
   });
   [...p.yomi].forEach((ch, i) => {
     const k = ch === 'タ' ? 'タ' : ch === 'ア' ? 'ー' : 'ン';
@@ -2912,7 +3057,7 @@ function bplay(X, buf, t, vol, o) { // X＝{ c, out }。o：pan（左右）／le
 }
 // エリアごとのコード進行（1小節に1つ）。3拍子の小節はワルツの進行
 const BAND_PROG = { a1: ['G', 'Em', 'C', 'D'], a2: ['C', 'Am', 'F', 'G'], a3: ['Am', 'F', 'G', 'Em'], a4: ['D', 'Bm', 'G', 'A'],
-  a5: ['E', 'C#m', 'A', 'B'], a6: ['Em', 'C', 'D', 'B7'], a7: ['A7', 'D7', 'A7', 'E7'], a8: ['D', 'A', 'Bm', 'G'], a9: ['Am', 'F', 'G', 'E7'], waltz: ['G', 'D7', 'D7', 'G', 'C', 'G', 'D7', 'G'] };
+  a5: ['E', 'C#m', 'A', 'B'], a6: ['Em', 'C', 'D', 'B7'], a7: ['A7', 'D7', 'A7', 'E7'], a8: ['D', 'A', 'Bm', 'G'], a9: ['Am', 'F', 'G', 'E7'], a10: ['A', 'C#m', 'D', 'E7'], u1: ['Em', 'G', 'D', 'B7'], waltz: ['G', 'D7', 'D7', 'G', 'C', 'G', 'D7', 'G'] };
 function bandProg(area, beats) { return beats === 3 ? BAND_PROG.waltz : BAND_PROG[(AREAS[area] || AREAS[0]).id] || BAND_PROG.a1; }
 function bandChord(M) { // 4拍子と3拍子が入れかわるボスでも、それぞれの進行が順に進むように（拍子ごとに数える）
   const pr = bandProg(B.mon.area, M.beats), key = M.beats === 3 ? 'w' : 'n'; B.bar[key] = (B.bar[key] || 0) + 1; return pr[(B.bar[key] - 1) % pr.length]; }
@@ -2935,7 +3080,7 @@ function bandSting(X, kind, t, chord) {
   bplay(X, bassNote(c, bassMidi(chord)), T, BV.sBass, { len: 1.6 });
 }
 // 版40：エリアごとの伴奏の曲調（森＝フォーク／草原＝ポップ／洞窟＝裏拍のレゲエ風／空島＝ふんわり／からくり街＝オルゴール／火山＝ロック／遊園地＝スウィング）
-const BAND_STYLE = { a1: 'folk', a2: 'pop', a3: 'reggae', a4: 'dreamy', a5: 'clock', a6: 'rock', a7: 'swing', a8: 'reggae', a9: 'clock' };
+const BAND_STYLE = { a1: 'folk', a2: 'pop', a3: 'reggae', a4: 'dreamy', a5: 'clock', a6: 'rock', a7: 'swing', a8: 'reggae', a9: 'clock', a10: 'aurora', u1: 'rock' }; // 版75：aurora＝3連のバラード（ピアノの3連打）
 function bandStyle(area) { return BAND_STYLE[(AREAS[area] || AREAS[0]).id] || 'folk'; }
 function bandPeek(M) { const pr = bandProg(B.mon.area, M.beats), key = M.beats === 3 ? 'w' : 'n'; return pr[(B.bar[key] || 0) % pr.length]; } // つぎの小節の和音（ベースのつなぎの音に使う）
 // 伴奏：刻みごとに呼ぶ。0小節目のカウントは「カッ・カッ・カッ・カッ」とシェイカー。3拍子はワルツ「ブン・チャッ・チャッ」
@@ -2948,7 +3093,7 @@ function bandSlot(X, M, s, t, nori) {
   }
   const st = X.style || 'folk', ch = M.chord;
   if (three) return bandWaltz(X, M, s, t, nori, st);
-  const e = d === 2 ? b * 2 + r : (d === 4 && r % 2 === 0) ? b * 2 + r / 2 : -1; // 8分の位置（0〜7）。16分のすき間は -1
+  const e = d === 2 ? b * 2 + r : d === 3 ? (r === 1 ? -1 : b * 2 + (r ? 1 : 0)) : (d === 4 && r % 2 === 0) ? b * 2 + r / 2 : -1; // 版75：3連符は1つ目＝表・3つ目＝裏とみなす。 // 8分の位置（0〜7）。16分のすき間は -1
   const q = d === 4 ? b * 4 + r : b * 4 + r * (4 / d); // 16分の位置（0〜15）
   const kit = st !== 'folk', last = M.beats - 1, phrase = M.k % 4, back = e === 2 || e === 6;
   // ---- 太鼓 ----
@@ -2959,17 +3104,18 @@ function bandSlot(X, M, s, t, nori) {
       if (b % 2) bplay(X, bandBuf(c, 'slap'), t, BV.slap); }
   } else {
     const hat16 = (st === 'clock' || st === 'rock') && d === 4;
-    if (e >= 0 || hat16) {
+    if (st === 'aurora') bplay(X, bandBuf(c, 'hat'), t, BV.hat * (r ? 0.55 : 1));
+    else if (e >= 0 || hat16) {
       if (st === 'dreamy') { if (e >= 0) bplay(X, bandBuf(c, 'shaker'), t, BV.shaker * (e % 2 ? 1 : 0.6)); if (e % 2 === 0) bplay(X, bandBuf(c, 'hat'), t, BV.hat * 0.7); }
       else if (st === 'swing') bplay(X, bandBuf(c, e % 2 ? 'hat' : 'hatO'), t, BV.hat * (e % 2 ? 0.8 : 0.55));
       else bplay(X, bandBuf(c, 'hat'), t, BV.hat * (e >= 0 ? (e % 2 ? 0.7 : 1) : 0.45) * (st === 'clock' ? 0.8 : 1));
     }
-    const KICK = { pop: [0, 4, 5], reggae: [0, 4], dreamy: [0, 3], clock: [0, 4], rock: [0, 3, 4], swing: [0, 4] }[st] || [0, 4];
+    const KICK = { pop: [0, 4, 5], reggae: [0, 4], dreamy: [0, 3], clock: [0, 4], rock: [0, 3, 4], swing: [0, 4], aurora: [0, 3, 4] }[st] || [0, 4];
     if (e >= 0 && KICK.includes(e)) bplay(X, bandBuf(c, 'kkick'), t, BV.kkick * (e === 0 ? 1 : 0.85));
     if (back) { if (st === 'reggae' || st === 'dreamy') bplay(X, bandBuf(c, 'stick'), t, BV.rim * (st === 'dreamy' ? 0.8 : 1.1)); else bplay(X, bandBuf(c, 'snare'), t, BV.bsnare * (st === 'swing' ? 0.7 : 1)); }
     if (st === 'clock' && !r) bplay(X, bandBuf(c, 'stick'), t, BV.rim * (b % 2 ? 0.7 : 1)); // 時計の「チク・タク」
     if (s === 0 && phrase === 1 && M.k > 1) bplay(X, bandBuf(c, 'crash'), t, BV.crashS, { pan: 0.3 }); // 4小節のまとまりの頭にシンバル
-    if (phrase === 0 && M.role !== 'play' && b === last && e >= 0 && e % 2 === 0) { bplay(X, bandBuf(c, 'tomHi'), t, BV.fill); bplay(X, bandBuf(c, 'tomLo'), t + M.beat / 2, BV.fill); } // お手本の小節の終わりに小さなフィル（叩く小節には入れない）
+    if (phrase === 0 && M.role !== 'play' && b === last && e >= 0 && e % 2 === 0) { bplay(X, bandBuf(c, 'tomHi'), t, BV.fill); bplay(X, bandBuf(c, 'tomLo'), t + M.beat * (d === 3 ? 2 / 3 : 1 / 2), BV.fill); } // お手本の小節の終わりに小さなフィル（叩く小節には入れない）
   }
   if (nori && back) bplay(X, bandBuf(c, 'tamb'), t, BV.tamb); // ノリノリ：タンバリンが入る
   if (!ch) return;
@@ -2978,7 +3124,8 @@ function bandSlot(X, M, s, t, nori) {
   const bass = (m, len, v) => bplay(X, bassNote(c, m), t, BV.bass * (v || 1), { len });
   if (M.swing) { if (!r) bass(root + [0, /m/.test(ch) ? 3 : 4, 7, 9][b], M.beat * 0.9); } // シャッフル：ブギのベース（ルート・3度・5度・6度）
   else if (e >= 0) {
-    if (st === 'pop' || st === 'rock') { if (e === 7) bass(appr, M.beat * 0.45, 0.9); else bass(root, M.beat * 0.45, e % 2 ? 0.75 : 1); }
+    if (st === 'aurora') { if (e === 0) bass(root, M.beat * 1.7); else if (e === 4) bass(root + 7, M.beat * 1.5, 0.9); else if (e === 7) bass(appr, M.beat * 0.3, 0.85); }
+    else if (st === 'pop' || st === 'rock') { if (e === 7) bass(appr, M.beat * 0.45, 0.9); else bass(root, M.beat * 0.45, e % 2 ? 0.75 : 1); }
     else if (st === 'reggae') { if (e === 0) bass(root, M.beat * 0.9); else if (e === 3) bass(root + 7, M.beat * 0.4, 0.9); else if (e === 4) bass(root, M.beat * 0.9); else if (e === 7) bass(appr, M.beat * 0.4, 0.85); }
     else if (st === 'dreamy') { if (e === 0) bass(root, M.beat * 1.4); else if (e === 3) bass(root + 7, M.beat * 1.4, 0.9); else if (e === 6) bass(root + 12, M.beat * 0.9, 0.8); }
     else if (st === 'clock') { if (e % 2 === 0) bass(e === 4 ? root + 7 : root, M.beat * 0.4, e === 0 ? 1 : 0.8); }
@@ -2988,7 +3135,8 @@ function bandSlot(X, M, s, t, nori) {
   if (st === 'folk') { // アコギ「ジャン・ジャン・ジャジャ・ジャジャ」（D・D U・U D U）
     if (e === 0 || e === 2 || e === 6) bplay(X, guitarStrum(c, ch, 'dn'), t, BV.dn * (e === 0 ? 1.1 : 0.9), { len: M.beat * (e === 2 ? 0.48 : 0.5) });
     else if (e === 3 || e === 5 || e === 7) bplay(X, guitarUp(c, ch), t, BV.up, { len: M.beat * (e === 3 ? 0.98 : 0.48) });
-  } else if (st === 'pop') { if (e === 0) bplay(X, epChord(c, ch), t, BV.ep, { len: M.beat * 1.45 }); else if (e === 3) bplay(X, epChord(c, ch), t, BV.ep * 0.8, { len: M.beat * 2.4 }); }
+  } else if (st === 'aurora') { bplay(X, epChord(c, ch), t, BV.ep * (r ? 0.5 : 0.85), { len: M.beat / d * 0.8 }); if (s === 0) bplay(X, glockNote(c, voicing(ch, 72)[0] + 12), t, BV.glock * 0.8); }
+  else if (st === 'pop') { if (e === 0) bplay(X, epChord(c, ch), t, BV.ep, { len: M.beat * 1.45 }); else if (e === 3) bplay(X, epChord(c, ch), t, BV.ep * 0.8, { len: M.beat * 2.4 }); }
   else if (st === 'reggae') { if (e >= 0 && e % 2) bplay(X, guitarStrum(c, ch, 'chop'), t, BV.chop * 1.5); if (e === 0) bplay(X, epChord(c, ch), t, BV.ep * 0.6, { len: M.len - 0.05 }); }
   else if (st === 'dreamy') { const v = voicing(ch, 60), arp = [0, 1, 2, 3, 2, 1, 2, 1].map(i => v[i % v.length] + (i === 3 && v.length < 4 ? 12 : 0)); if (e >= 0) bplay(X, epNote(c, arp[e]), t, BV.epn * (e === 0 ? 1.1 : 0.85), { len: M.beat * 1.2 }); if (e === 0) bplay(X, epChord(c, ch), t, BV.ep * 0.45, { len: M.len - 0.05 }); }
   else if (st === 'clock') { const v = voicing(ch, 72), pat = [0, 1, 2, 1], step = d === 4 ? 1 : 2; if (q % step === 0) bplay(X, glockNote(c, v[pat[(q / step) % 4] % v.length] + ((q / step) % 8 === 2 ? 12 : 0)), t, BV.glock * (q % 4 === 0 ? 1 : 0.75)); if (e === 0) bplay(X, epChord(c, ch), t, BV.ep * 0.45, { len: M.len - 0.05 }); }
@@ -3019,7 +3167,7 @@ function bandWarm(m) {
     if (st === 'rock') jobs.push(() => muteGtr(c, ch));
     if (st !== 'folk' && st !== 'rock') jobs.push(() => epChord(c, ch));
     if (st === 'dreamy') voicing(ch, 60).forEach(mm => { jobs.push(() => epNote(c, mm)); jobs.push(() => epNote(c, mm + 12)); });
-    if (st === 'clock' || st === 'swing') voicing(ch, 72).forEach(mm => { jobs.push(() => glockNote(c, mm)); jobs.push(() => glockNote(c, mm + 12)); });
+    if (st === 'clock' || st === 'swing' || st === 'aurora') voicing(ch, 72).forEach(mm => { jobs.push(() => glockNote(c, mm)); jobs.push(() => glockNote(c, mm + 12)); });
     const r0 = bassMidi(ch); [0, 3, 4, 7, 9, 12, -1, 1].forEach(iv => jobs.push(() => bassNote(c, r0 + iv)));
   });
   add(bandProg(m.area, 4), 'ring'); if (hasW) add(BAND_PROG.waltz, 'chop');
@@ -3064,7 +3212,7 @@ let curIndex = 0;
 // isRevealed＝地図で姿が見える／canFight＝挑める（ボスは飛び級でいつでも挑める）／canHard＝ハードが出ている
 // エリア：主を倒すと「クリア」→ つぎのエリアが開く。腕試し・自分で選ぶ でも開く（開いたエリアは閉じない）
 function areaCleared(a) { return !!SAVE.cleared[AREAS[a].id] || !!SAVE.defeated[MONSTERS[bossIdx(a)].id]; }
-function areaOpen(a) { return a === 0 || SAVE.unlockAll || !!SAVE.open[AREAS[a].id] || areaCleared(a - 1); }
+function areaOpen(a) { if (AREAS[a].need) return SAVE.unlockAll || !!SAVE.open[AREAS[a].id] || areaCleared(areaIx(AREAS[a].need)); return a === 0 || SAVE.unlockAll || !!SAVE.open[AREAS[a].id] || areaCleared(a - 1); }
 function isRevealed(i) {
   const m = MONSTERS[i], a = m.area;
   if (!areaOpen(a)) return false;
@@ -3073,7 +3221,7 @@ function isRevealed(i) {
   if (a === 0 && i <= (SAVE.revealUpTo || 0)) return true; // 前の版の「レベルの質問」の記録
   return !!SAVE.defeated[MONSTERS[i - 1].id];
 }
-function canFight(i) { return isRevealed(i) || (!!MONSTERS[i].boss && areaOpen(MONSTERS[i].area)); }
+function canFight(i) { return isRevealed(i) || (!!MONSTERS[i].boss && !MONSTERS[i].ura && areaOpen(MONSTERS[i].area)); } // 版75：裏ボスは順番に
 function canHard(m) { return SAVE.unlockAll || areaCleared(m.area) || !!SAVE.defeated[m.id]; }
 function setArea(a) { document.body.dataset.area = AREAS[a] ? AREAS[a].id : 'a1'; }
 // 腕試しの結果（P＝クリアしたレベルの数 0〜4）に合わせて、エリアを開く。開いたエリアは閉じない
@@ -3115,7 +3263,7 @@ function startBattle(i, opts) {
     moves: focus ? [focus] : m.moves, kill: focus ? 3 : m.kill, // 苦手な技の練習は3回で倒せる
     curBpm: bpm, accelN: 0, bus, // 小節ごとの刻み・テンポは planMeasure で決める（8分刻み／16分刻み・テンポアップの特技）
     measures: [], curM: 0, curS: 0, nextT: 0, targets: [], vis: [], extraTimes: [],
-    hpMax: m.boss ? MON_HP * 3 : MON_HP, hp: m.boss ? MON_HP * 3 : MON_HP, me: ME_HP, ms: myStats(), // ボスはHPの数字を大きく見せる（倒すのに必要な打数は kill で決まる）
+    hpMax: isBig(m) ? MON_HP * 3 : MON_HP, hp: isBig(m) ? MON_HP * 3 : MON_HP, me: ME_HP, ms: myStats(), // ボスはHPの数字を大きく見せる（倒すのに必要な打数は kill で決まる）
     st: { p: 0, g: 0, m: 0, x: 0, combo: 0, maxCombo: 0 },
     over: false, cycle: 0, demoed: new Set(), lastPat: null, timer: 0, visK: -1,
     test: isTest ? { seq: TEST_SEQ, pass: {}, score: {} } : null,
@@ -3123,7 +3271,7 @@ function startBattle(i, opts) {
   // 伴奏（バンド）の入口。0小節目のカウントは、最初に叩く譜面の拍の数（3拍子／4拍子）とハネ具合に合わせる
   B.band = makeBand(c, postOut); B.X = { c, out: B.band, style: bandStyle(m.area) }; B.bar = {}; B.nori = false;
   const firstPat = isTest ? null : B.mode === 'rush' ? (B.preset = B.moves[Math.floor(Math.random() * B.moves.length)]) : B.moves[0];
-  B.countBeats = firstPat ? beatsOf(firstPat) : 4; B.countSwing = !!(firstPat && PAT[firstPat].swing);
+  B.countBeats = firstPat ? beatsOf(firstPat) : 4; B.countSwing = !!(firstPat && PAT[firstPat].swing); B.countTri = !!(firstPat && PAT[firstPat].tri); // 版75：3連符の相手は、カウントのシェイカーも3つ刻み
   // 画面
   show('battle');
   setArea(m.area);
@@ -3135,13 +3283,13 @@ function startBattle(i, opts) {
   const A = AREAS[m.area];
   $('b-where').textContent = isTest ? `レベルチェック · テンポ${bpm}`
     : (B.focus || B.practice || B.hard) // 2026-12-11：練習・ハードは長くなって2行に折れるので、エリア名を省く
-      ? `エリア${A.no} · ${m.boss ? 'ボス' : noInArea(i) + '体目'} · ${B.focus ? '苦手なリズムの練習' : B.practice ? 'ゆっくり練習' : 'ハード'} · テンポ${bpm}`
-      : `エリア${A.no} ${A.short || A.name} · ${m.boss ? 'ボス' : noInArea(i) + '体目'}　テンポ${bpm}`; // 長いエリア名は、バトル中だけ短く（2行に折れないように）
+      ? `${areaLabel(A)} · ${m.boss && !A.ura ? 'ボス' : noInArea(i) + '体目'} · ${B.focus ? '苦手なリズムの練習' : B.practice ? 'ゆっくり練習' : 'ハード'} · テンポ${bpm}`
+      : A.ura ? `裏ボス ${noInArea(i)}体目　テンポ${bpm}` : `エリア${A.no} ${A.short || A.name} · ${m.boss ? 'ボス' : noInArea(i) + '体目'}　テンポ${bpm}`; // 長いエリア名は、バトル中だけ短く（2行に折れないように）
   $('b-hp').parentElement.classList.toggle('test', isTest);
   $('b-name').textContent = m.name;
   $('b-skill').textContent = m.skill ? 'ルール：' + m.skill : '';
   $('b-skill').hidden = !m.skill;
-  const wrap = $('mon-wrap'); wrap.className = 'mon-wrap' + (m.boss ? ' boss' : '');
+  const wrap = $('mon-wrap'); wrap.className = 'mon-wrap' + (isBig(m) ? ' boss' : '');
   const art = $('mon-art'); art.className = 'mon-art art-box'; art.innerHTML = ART[m.id];
   art.style.setProperty('--beat', (60 / bpm) + 's');
   $('b-bubble').hidden = true;
@@ -3152,7 +3300,7 @@ function startBattle(i, opts) {
   $('b-st1').hidden = !B.two; $('b-scroll').classList.toggle('two', B.two);
   setHp(); setMe();
   // 段取り：登場の演出＋開始の効果音 → 0小節目＝スティックのカウント → 1小節目〜（ボスはWARNINGのぶん長め）
-  const lead = m.boss ? 2.7 : 1.9;
+  const lead = isBig(m) ? 2.7 : 1.9;
   B.t0 = c.currentTime + lead;
   bandWarm(m);
   planMeasure(0); planMeasure(1);
@@ -3166,11 +3314,11 @@ function startBattle(i, opts) {
     wrap.classList.remove('pre'); retrigger(wrap, 'appear');
     // 開始の効果音は、敵が出てくる瞬間に（ボスはWARNINGのあと、ぽよんと着地するところ）。2026-12-15 合成の「ジャーン」からSunoの音に差し替え
     // まだ読めていないときだけ、前の合成の音（bandSting）で代わりに鳴らす
-    if (!fx(m.boss ? 'bossstart' : 'start')) bandSting(B.X, m.boss ? 'boss' : 'normal', c.currentTime + 0.02, bandProg(m.area, B.countBeats)[0]);
+    if (!fx(isBig(m) ? 'bossstart' : 'start')) bandSting(B.X, isBig(m) ? 'boss' : 'normal', c.currentTime + 0.02, bandProg(m.area, B.countBeats)[0]);
     wrap.addEventListener('animationend', () => wrap.classList.remove('appear'), { once: true });
     const bub = $('b-bubble'); bub.textContent = m.say.appear; bub.hidden = false;
   };
-  if (m.boss) { wrap.classList.add('pre'); fxAdd('warning', `WARNING<small>${A.boss}があらわれた</small>`); setTimeout(appear, 1250); }
+  if (isBig(m)) { wrap.classList.add('pre'); fxAdd('warning', `WARNING<small>${A.boss}があらわれた</small>`); setTimeout(appear, 1250); }
   else appear();
   // メトロノームの振り子をテンポに合わせて動かし直す
   if (m.boss) {
@@ -3203,6 +3351,10 @@ function planMeasure(k) {
     } else {
       role = 'play';
       let c = B.preset; B.preset = null; // 1小節目はカウントの拍の数を合わせるため、先に決めてある
+      if (!c && isBig(m)) { // 版75：ボスは、全部のリズムがひと回りするまで同じものを出さない（かたよって「付点が出てこない」ことを減らす）
+        if (!B.bag || !B.bag.length) { B.bag = B.moves.filter(x => x !== B.lastPat); for (let i = B.bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [B.bag[i], B.bag[j]] = [B.bag[j], B.bag[i]]; } }
+        c = B.bag.pop();
+      }
       if (!c) do { c = B.moves[Math.floor(Math.random() * B.moves.length)]; } while (c === B.lastPat && B.moves.length > 1);
       pat = c; B.lastPat = c;
     }
@@ -3212,7 +3364,7 @@ function planMeasure(k) {
   }
   // カウント・読む小節は8分刻み（クリックは拍ごとなので同じ）。0小節目のカウントは、最初に叩く譜面と同じ拍の数・ハネ具合
   const beats = pat ? beatsOf(pat) : k === 0 ? (B.countBeats || 4) : 4;
-  const div = pat ? divOf(pat) : 2, n = div * beats, beat = 60 / bpm, sd = beat / div;
+  const div = pat ? divOf(pat) : k === 0 && B.countTri ? 3 : 2, n = div * beats, beat = 60 / bpm, sd = beat / div;
   const swing = (pat ? PAT[pat].swing : k === 0 && B.countSwing) ? SWING : 0;
   const types = pat ? [...PAT[pat].yomi].map(ch => YOMI_TYPE[ch]) : new Array(n).fill('none');
   const M = { k, role, pat, start, div, beats, n, sd, beat, len: beats * beat, swing, bpm, types, nHits: types.filter(t => t === 'hit').length, good: 0, extra: 0, miss: 0 };
@@ -3530,7 +3682,7 @@ function songFever(vnow) {
 // ミス1回で減るHP：16分のように音符の多い小節は、1回ぶんを小さくする（1小節ぜんぶ外したときの痛さを、8分の小節とそろえる）
 function missDmg(M) { return M && M.nHits > 8 ? Math.max(4, Math.round(MISS_DMG * 8 / M.nHits)) : MISS_DMG; }
 // その音が拍のどこか：on＝表拍（拍の頭）／off＝裏拍（8分の裏）／six＝16分のすき間
-function posOf(s, div) { return s % div === 0 ? 'on' : (div === 2 || s % 2 === 0) ? 'off' : 'six'; }
+function posOf(s, div) { if (div === 3) return s % 3 ? 'tri' : 'on'; return s % div === 0 ? 'on' : (div === 2 || s % 2 === 0) ? 'off' : 'six'; }
 function measureAt(t) {
   for (let k = B.measures.length - 1; k >= 0; k--) {
     const M = B.measures[k];
@@ -3676,7 +3828,7 @@ function starsHtml(n, seq) {
 
 // タイミングのくせ：判定できたタップのずれの中央値（端末の遅れは音合わせで引いてある）
 // 2026-12-11：表拍・裏拍・16分のすき間に分けても見る（「裏だけ遅れる」「16分のすき間で走る」が分かるように）
-const POS_NAME = { on: '表拍', off: '裏拍', six: '16分のすき間' };
+const POS_NAME = { on: '表拍', off: '裏拍', six: '16分のすき間', tri: '3連符の2・3つ目' };
 function tendText(ms, med) { return ms <= 20 ? `ほぼぴったり` : med < 0 ? `${ms}ms 早め` : `${ms}ms 遅め`; }
 function tendency(errs) {
   if (errs.length < 4) return null;
@@ -3684,7 +3836,7 @@ function tendency(errs) {
   const med = mid(errs.map(e => e.d)), ms = Math.round(Math.abs(med));
   const text = ms <= 20 ? `ほぼぴったり（ずれ ${ms}ms）` : med < 0 ? `${ms}ms 早め（走りぎみ）` : `${ms}ms 遅め（もたりぎみ）`;
   // 場所ごと（3回以上あった場所だけ）。いちばんずれている場所を強調
-  const parts = ['on', 'off', 'six'].map(k => { const a = errs.filter(e => e.pos === k).map(e => e.d); if (a.length < 3) return null; const v = mid(a); return { k, med: v, ms: Math.round(Math.abs(v)), n: a.length }; }).filter(Boolean);
+  const parts = ['on', 'off', 'six', 'tri'].map(k => { const a = errs.filter(e => e.pos === k).map(e => e.d); if (a.length < 3) return null; const v = mid(a); return { k, med: v, ms: Math.round(Math.abs(v)), n: a.length }; }).filter(Boolean);
   const worst = parts.length >= 2 ? parts.slice().sort((a, b) => b.ms - a.ms)[0] : null;
   return { med, ms, text, big: ms >= 70 && errs.length >= 8, parts: parts.length >= 2 ? parts : null, worst: worst && worst.ms >= 30 ? worst : null };
 }
@@ -3790,12 +3942,13 @@ function endBattle(win) {
       if (!wasCleared) {
         info.areaClear = true;
         info.skipped = MONSTERS.some(x => x.area === m.area && !x.boss && !SAVE.defeated[x.id]);
-        if (AREAS[m.area + 1]) info.nextArea = m.area + 1;
+        const nA = AREAS[m.area + 1]; if (nA && !(nA.ura && areaCleared(m.area + 1))) info.nextArea = m.area + 1;
+        info.ura = AREAS.findIndex((x, k) => x.need === AREAS[m.area].id && !areaCleared(k)); // 版75：裏ボスが現れた
       }
     }
     info.songOpened = songOpenList().filter(d => !songBefore.includes(d));
     // ちょうどいい難しさ：ノーミス★3なら「楽勝」→ 主への飛び級をすすめる
-    info.easy = !b.hard && !m.boss && info.sc === 3 && st.m + st.x === 0 && !areaCleared(m.area);
+    info.easy = !b.hard && !isBig(m) && info.sc === 3 && st.m + st.x === 0 && !areaCleared(m.area);
   }
   // 続けて負けた回数（ゆっくり練習・ハードは数えない）→ 2回でゆっくり練習を先にすすめる
   if (!b.practice && !b.hard) SAVE.lose[m.id] = win ? 0 : (SAVE.lose[m.id] || 0) + 1;
@@ -3805,7 +3958,7 @@ function endBattle(win) {
   info.nomiss = win && !b.practice && st.m + st.x === 0 && !info.perfect;
   info.bonus = info.perfect ? 60 : info.nomiss ? 30 : 0;
   // 経験値（負けても、当てた分はもらえる。先のエリアほど勝利ボーナスが大きい）
-  let gain = st.p * 10 + st.g * 5 + (win ? Math.round((m.boss ? 200 : 80) * (1 + 0.25 * m.area)) : 0);
+  let gain = st.p * 10 + st.g * 5 + (win ? Math.round((isBig(m) ? 200 : 80) * (1 + 0.25 * m.area)) : 0);
   if (b.hard) gain = Math.round(gain * 1.5);
   if (b.practice) gain = Math.round(gain * 0.5);
   gain += info.bonus;
@@ -3821,7 +3974,7 @@ function endBattle(win) {
     wrap.classList.remove('appear', 'hit', 'sing', 'pre');
     $('stage').classList.add('finish'); retrigger(wrap, 'hitstop'); fxAdd('shock', '', monCenter(0)); sfx('ko');
     setTimeout(() => { if (B !== b) return; fxAdd('flash'); retrigger($('stage'), 'shake'); fxShatter(true); retrigger(wrap, 'dead'); }, 170);
-    setTimeout(() => { if (B === b) { fxKO(m.boss ? 'ボスをたおした！' : 'たおした！'); const jn = pickJingle(m.boss); if (fx(jn) && BUF[jn]) b.jingleEnd = ctx.currentTime + BUF[jn].buffer.duration; } }, 420);
+    setTimeout(() => { if (B === b) { fxKO(m.ura ? '裏ボスをたおした！' : m.boss ? 'ボスをたおした！' : 'たおした！'); const jn = pickJingle(isBig(m)); if (fx(jn) && BUF[jn]) b.jingleEnd = ctx.currentTime + BUF[jn].buffer.duration; } }, 420);
     setTimeout(() => { if (B === b) { $('stage').classList.remove('finish'); showResult(true, info); } }, 1700);
   } else {
     const bub = $('b-bubble'); bub.textContent = m.say.win; bub.hidden = false;
@@ -3884,7 +4037,7 @@ function showResult(win, info) {
   const statline = `<div class="statline"><span>◎ <b>${st.p}</b></span><span>○ <b>${st.g}</b></span><span>× <b>${st.m + st.x}</b></span><span>最大コンボ <b>${st.maxCombo}</b></span></div>`
     + tendCard(tq, b.errs)
     + (tq && tq.parts ? `<p class="tend-parts">${tq.parts.map(x => `<span class="${tq.worst && tq.worst.k === x.k ? 'worst' : ''}">${POS_NAME[x.k]} <b>${tendText(x.ms, x.med)}</b></span>`).join('')}</p>`
-      + (tq.worst ? `<p class="tip tend-tip">${tq.worst.k === 'on' ? '拍の頭' : tq.worst.k === 'off' ? '「ンタ」の裏' : '16分の「タタ」の2つ目・4つ目'}で${tq.worst.med < 0 ? '早く（つっこみ）' : '遅く（もたり）'}なりがちです。${tq.worst.k === 'on' ? '足で拍をふんで、その足と同時に叩こう。' : tq.worst.k === 'off' ? '足を上げたときに叩く感じで、裏を「ン・タ」と口で言おう。' : '16分は「タ・タ・タ・タ」を同じ間かくで口で言いながら。休みのところも、手は止めずに動かし続けるのがコツ。'}</p>` : '') : '');
+      + (tq.worst ? `<p class="tip tend-tip">${tq.worst.k === 'on' ? '拍の頭' : tq.worst.k === 'off' ? '「ンタ」の裏' : tq.worst.k === 'tri' ? '3連符の2つ目・3つ目' : '16分の「タタ」の2つ目・4つ目'}で${tq.worst.med < 0 ? '早く（つっこみ）' : '遅く（もたり）'}なりがちです。${tq.worst.k === 'on' ? '足で拍をふんで、その足と同時に叩こう。' : tq.worst.k === 'off' ? '足を上げたときに叩く感じで、裏を「ン・タ」と口で言おう。' : tq.worst.k === 'tri' ? '3連符は、1拍を同じ間かくで3つに分けよう。「タ・タ・タ」と口で言いながら、つぎの拍まで急がずに。' : '16分は「タ・タ・タ・タ」を同じ間かくで口で言いながら。休みのところも、手は止めずに動かし続けるのがコツ。'}</p>` : '') : '');
   const calibTip = (tq && tq.big)
     ? `<p class="tip">いつも同じくらい${tq.med > 0 ? '遅れて' : '早く'}います。イヤホンを替えたときや別の端末で遊ぶときは、「音合わせ」をやり直すと◎が出やすくなります。 <button class="btn-ghost small" type="button" data-act="calib">音合わせをやり直す</button></p>` : '';
   const ex = info.exp, lvB = levelOf(ex.before);
@@ -3896,7 +4049,7 @@ function showResult(win, info) {
   let h = '<div class="result-card">';
   if (win) {
     const nx = MONSTERS[b.i + 1], next = nx && nx.area === m.area ? nx : null;
-    const title = (b.hard ? 'HARD ' : '') + (m.boss ? 'CLEAR' : 'VICTORY');
+    const title = (b.hard ? 'HARD ' : '') + (isBig(m) ? 'CLEAR' : 'VICTORY');
     h += `<div class="rays" aria-hidden="true"></div><h2 class="vic">${title}</h2>`;
     h += `<p class="sub">${m.name} をたおした！${b.hard ? ' ' + CROWN : ''}</p>`;
     if (info.perfect) h += `<p class="stamp perfect">PERFECT!<small>ボーナス +${info.bonus} EXP</small></p>`;
@@ -3915,14 +4068,18 @@ function showResult(win, info) {
     const jump = info.easy && next && !next.boss; // 版72：つぎがボスのときは「次へ進む」がボスなので、飛び級のボタンは出さない
     if (jump) h += `<div class="advice"><b>楽勝！</b>ボスにいきなり挑めます</div>`;
     if (!b.practice && !b.hard && next) {
-      h += `<div class="next-foe"><span class="art-box sil">${ART[next.id]}</span><div><p>${next.boss ? `${A.boss}が目をさました…` : 'つぎの相手'}</p><b>？？？</b></div></div>`;
+      const met = SAVE.defeated[next.id]; // 版75：もう倒したことのある相手は、影にしない
+      h += `<div class="next-foe"><span class="art-box${met ? '' : ' sil'}">${ART[next.id]}</span><div><p>${met ? 'つぎの相手' : A.ura ? 'さらに強い裏ボスが目をさました…' : next.boss ? `${A.boss}が目をさました…` : 'つぎの相手'}</p><b>${met ? next.name : '？？？'}</b></div></div>`;
     }
     h += '<div class="result-actions">';
     let sub = `<button class="btn" type="button" data-act="retry">もう一度勝負</button>`;
     if (b.practice) h += `<button class="btn-fight" type="button" data-act="retry-real">テンポ${m.bpm}で挑戦</button>`;
     else if (info.areaClear && info.nextArea !== null) h += `<button class="btn-fight" type="button" data-act="nextarea">つぎのエリアへ ▶</button>`;
-    else if (next && !b.hard) { h += `<button class="btn-fight" type="button" data-act="next">次へ進む ▶</button>`; if (jump) sub = `<button class="btn" type="button" data-act="boss">ボスに挑む</button>`; }
-    h += `<div class="sub-acts">${sub}<button class="btn" type="button" data-act="map">地図へもどる</button></div></div>`;
+    else if (next && canFight(b.i + 1)) { h += `<button class="btn-fight" type="button" data-act="next">次へ進む ▶</button>`; // 版75：ハードで勝ったあとも出す
+      if (jump) sub = `<button class="btn" type="button" data-act="boss">ボスに挑む</button>`; }
+    else if (m.boss && AREAS[m.area + 1] && areaOpen(m.area + 1)) h += `<button class="btn-fight" type="button" data-act="nextarea">つぎのエリアへ ▶</button>`; // 版75：ボスに2回目以降で勝ったあと
+    else { h += `<button class="btn-fight" type="button" data-act="map">地図へもどる ▶</button><div class="sub-acts one">${sub}</div></div>`; sub = ''; }
+    if (sub) h += `<div class="sub-acts">${sub}<button class="btn" type="button" data-act="map">地図へもどる</button></div></div>`;
   } else {
     h += `<h2 class="lose">やられた…</h2>`;
     h += `<div class="art-box">${ART[m.id]}</div><p class="say small">「${m.say.win}」</p>`;
@@ -3936,7 +4093,7 @@ function showResult(win, info) {
     // ちょうどいい難しさ：2回続けて負けたら、ゆっくり練習を先にすすめる。エリアの1体目でつまずいたら、ひとつ前のエリアもすすめる
     const struggling = info.loseStreak >= 2 && !b.practice && !b.hard;
     const firstOfArea = idxOfArea(m.area)[0] === b.i && m.area > 0 && !idxOfArea(m.area).some(j => SAVE.defeated[MONSTERS[j].id]);
-    if (struggling) h += `<div class="advice"><b>${info.loseStreak}回つづけて負けています</b>いまのあなたには、テンポ${m.bpm}が少し速いのかも。テンポを10下げた「ゆっくり練習」で勝てたら、ふつうのテンポもぐっと楽になります。${firstOfArea ? `ひとつ前のエリア「${AREAS[m.area - 1].name}」で慣れてからでもOKです。` : ''}</div>`;
+    if (struggling) h += `<div class="advice"><b>${info.loseStreak}回つづけて負けています</b>いまのあなたには、テンポ${m.bpm}が少し速いのかも。テンポを10下げた「ゆっくり練習」で勝てたら、ふつうのテンポもぐっと楽になります。${firstOfArea ? `ひとつ前のエリア「${AREAS[prevArea(m.area)].name}」で慣れてからでもOKです。` : ''}</div>`;
     else h += `<p class="tip">${hint}${b.hard ? '' : 'むずかしいときは、テンポを10下げた「ゆっくり練習」で慣れてから挑戦しよう。'}</p>`;
     h += calibTip;
     h += '<div class="result-actions">';
@@ -4427,14 +4584,15 @@ function areaClearHtml(a, info) {
   const parade = idxOfArea(a).map((j, n) => `<span class="art-box" style="--d:${(n * 0.12).toFixed(2)}s">${ART[MONSTERS[j].id]}</span>`).join('');
   const so = info.songOpened || [];
   const songUnlock = so.length ? `<div class="unlock song-unlock"><span class="su-icon" aria-hidden="true">♪</span><div><small>曲の難しさが開いた！</small><b>「${so.map(songDiffName).join('」「')}」</b></div><button class="btn" type="button" data-act="song-open">曲えらびへ</button></div>` : '';
-  return `<div class="area-clear"><p class="ac-title">AREA CLEAR!</p><p class="ac-sub">エリア${A.no}「${A.name}」制覇</p><div class="parade">${parade}</div><button class="btn small dc-go" type="button" data-dexv="${bossIdx(a)}">ボスを図鑑で見る</button>${songUnlock}
-    ${NA ? `<div class="unlock"><span class="thumb" style="background-image:url(art/web/${NA.bg}.webp)"></span><div><small>新しいエリアが開いた！</small><b>エリア${NA.no}「${NA.name}」</b></div></div>`
-      : `<p class="tip">エリア${NEXT_TEASER.no}（3連符）からは準備中です。ここまで遊んでくれてありがとう！ 各エリアのボスやハード、リズムのマスターにも挑戦してみてください。</p>`}</div>`;
+  return `<div class="area-clear"><p class="ac-title">AREA CLEAR!</p><p class="ac-sub">${A.ura ? "" : `エリア${A.no}`}「${A.name}」制覇</p><div class="parade">${parade}</div><button class="btn small dc-go" type="button" data-dexv="${bossIdx(a)}">ボスを図鑑で見る</button>${songUnlock}
+    ${NA ? `<div class="unlock"><span class="thumb" style="background-image:url(art/web/${NA.bg}.webp)"></span><div><small>${NA.ura ? "まだ強い相手が残っている……" : "新しいエリアが開いた！"}</small><b>${NA.ura ? "" : `エリア${NA.no}`}「${NA.name}」</b></div></div>`
+      : `<p class="tip">${A.ura ? 'リズムカイザーまで倒しました。これはすごいことです！ ' : ''}エリア${NEXT_TEASER.no}からは準備中です。ここまで遊んでくれてありがとう！ ハードやリズムのマスターにも挑戦してみてください。</p>`}
+    ${info.ura > 0 ? `<div class="unlock ura-unlock"><span class="thumb" style="background-image:url(art/web/${AREAS[info.ura].bg}.webp)"></span><div><small>火山の奥から、強い気配が……</small><b>裏ボスがあらわれた！</b></div><button class="btn" type="button" data-act="go-ura">裏ボスを見に行く</button></div>` : ''}</div>`;
 }
 // 図鑑に登録したときのカード（くるっと回って出てくる）
 function dexCardHtml(i) {
   const m = MONSTERS[i], A = AREAS[m.area];
-  return `<div class="dexcard"><span class="dc-new">NEW</span><span class="art-box">${ART[m.id]}</span><div><small>図鑑に登録！ No.${A.no}-${noInArea(i)}</small><b>${m.name}</b><span>ハードが出た！</span></div><button class="btn small dc-go" type="button" data-dexv="${i}">図鑑で見る</button></div>`;
+  return `<div class="dexcard"><span class="dc-new">NEW</span><span class="art-box">${ART[m.id]}</span><div><small>図鑑に登録！ ${dexNo(i)}</small><b>${m.name}</b><span>ハードが出た！</span></div><button class="btn small dc-go" type="button" data-dexv="${i}">図鑑で見る</button></div>`;
 }
 
 $('result').addEventListener('click', e => {
@@ -4457,8 +4615,9 @@ $('result').addEventListener('click', e => {
   if (act === 'go-area') { const P = B.testP || 0; renderEncounter(P >= AREAS.length ? bossIdx(AREAS.length - 1) : idxOfArea(SAVE.curArea)[0]); return; }
   if (act === 'retest') { startTest(); return; }
   // エリアの移動・主への飛び級
+  if (act === 'go-ura') { SAVE.curArea = B.info.ura; persist(); show('map'); return; }
   if (act === 'nextarea') { SAVE.curArea = B.mon.area + 1; persist(); show('map'); return; }
-  if (act === 'prevarea') { SAVE.curArea = Math.max(0, B.mon.area - 1); persist(); show('map'); return; }
+  if (act === 'prevarea') { SAVE.curArea = Math.max(0, prevArea(B.mon.area)); persist(); show('map'); return; }
   if (act === 'boss') { renderEncounter(bossIdx(B.mon.area)); return; }
   if (act === 'next') renderEncounter(i + 1);
   else if (act === 'retry') startBattle(i, { practice: B.practice, hard: B.hard, focus: B.focus });
@@ -4646,17 +4805,18 @@ const LOCK = '<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentC
 let trailIdx = [];
 function renderMap() {
   let a = Number.isInteger(SAVE.curArea) ? Math.max(0, Math.min(SAVE.curArea, AREAS.length - 1)) : 0; while (a > 0 && !areaOpen(a)) a--;
-  SAVE.curArea = a; setArea(a);
+  SAVE.curArea = a; setArea(a); if (!(SAVE.sawArea || (SAVE.sawArea = {}))[AREAS[a].id]) { SAVE.sawArea[AREAS[a].id] = true; persist(); }
   $('map-player').innerHTML = playerCardHtml(true);
   $('area-tabs').innerHTML = AREAS.map((A, k) => {
     const open = areaOpen(k), ids = idxOfArea(k);
     const stars = ids.reduce((s, j) => s + (SAVE.defeated[MONSTERS[j].id] || 0), 0);
-    return `<button class="atab${k === a ? ' on' : ''}${open ? '' : ' locked'}${areaCleared(k) ? ' clear' : ''}" type="button" data-tab="${k}" ${open ? '' : 'disabled'}>
-      <small>エリア${A.no}</small><b>${A.name}</b><span>${open ? '★' + stars + ' / ' + ids.length * 3 : LOCK}</span></button>`;
+    const fresh = open && k !== a && (A.no > 9 || A.ura) && !(SAVE.sawArea || {})[A.id] && !ids.some(j => SAVE.defeated[MONSTERS[j].id]); // 版75：あとから増えたエリアの「NEW」（一度開けば消える）
+    return `<button class="atab${k === a ? ' on' : ''}${A.ura ? ' ura' : ''}${open ? '' : ' locked'}${areaCleared(k) ? ' clear' : ''}" type="button" data-tab="${k}" ${open ? '' : 'disabled'}>${fresh ? '<i class="tnew">NEW</i>' : ''}
+      <small>${areaLabel(A)}</small><b>${A.name}</b><span>${open ? '★' + stars + ' / ' + ids.length * 3 : LOCK}</span></button>`;
   }).join('');
   const A = AREAS[a], ids = idxOfArea(a);
   trailIdx = ids;
-  $('area-no').textContent = `エリア${A.no}`;
+  $('area-no').textContent = areaLabel(A);
   $('area-name').textContent = A.name; $('area-desc').textContent = A.desc;
   const done = ids.filter(i => SAVE.defeated[MONSTERS[i].id]).length;
   $('map-bar').style.width = (done / ids.length * 100) + '%';
@@ -4671,15 +4831,15 @@ function renderMap() {
     const meta = rv ? 'テンポ' + m.bpm + '・' + m.teach : skip ? '' : '';
     const badge = st ? `<span class="tbadge">${starsHtml(st)}${SAVE.hard[m.id] ? CROWN : ''}</span>`
       : skip ? '<span class="tbadge skip">いきなり挑戦OK</span>' : !rv ? `<span class="tbadge">${LOCK}</span>` : '';
-    const cls = ['tnode', m.boss ? 'c boss' : (n % 2 ? 'r' : ''), st ? 'cleared' : '', !can ? 'locked' : '', i === nextI ? 'is-next' : ''].filter(Boolean).join(' ');
+    const cls = ['tnode', isBig(m) ? (m.boss ? 'c boss' : (n % 2 ? 'r ' : '') + 'boss') : (n % 2 ? 'r' : ''), st ? 'cleared' : '', !can ? 'locked' : '', i === nextI ? 'is-next' : ''].filter(Boolean).join(' ');
     return `<button class="${cls}" type="button" data-enc="${i}" ${can ? '' : 'disabled'}>
       <span class="portrait">${i === nextI ? '<span class="flag-next">つぎ！</span>' : ''}<span class="art-box${rv ? '' : ' sil'}">${ART[m.id]}</span>${badge}</span>
-      <span class="tlabel"><span class="no">${m.boss ? 'BOSS' : 'No.' + (n + 1)}</span><span class="nm">${name}</span><span class="mt">${meta}</span></span></button>`;
+      <span class="tlabel"><span class="no">${m.ura ? '裏ボス ' + (n + 1) : m.boss ? 'BOSS' : 'No.' + (n + 1)}</span><span class="nm">${name}</span><span class="mt">${meta}</span></span></button>`;
   }).join('');
   // いちばん下：つぎのエリアの案内
   const NA = AREAS[a + 1];
   $('map-teaser').innerHTML = NA
-    ? `<span class="eyebrow">エリア${NA.no}</span><b>${NA.name}</b><span>${areaOpen(a + 1) ? '上のタブから行けます' : `${A.boss}を倒すと行けます`}</span>`
+    ? `<span class="eyebrow">${areaLabel(NA)}</span><b>${NA.name}</b><span>${areaOpen(a + 1) ? '上のタブから行けます' : NA.need ? `エリア${AREAS[areaIx(NA.need)].no}のボスを倒すと行けます` : `${A.boss}を倒すと行けます`}</span>`
     : `<span class="eyebrow">エリア${NEXT_TEASER.no}</span><b>${NEXT_TEASER.name}</b><span>${NEXT_TEASER.desc}</span>`;
   requestAnimationFrame(drawTrail);
 }
@@ -4710,16 +4870,16 @@ function renderEncounter(i, note) {
   const hardBtn = hardOk ? `<button class="btn btn-gold" type="button" id="btn-hard">ハードで挑戦${SAVE.hard[m.id] ? ' ' + CROWN : ''}<small>テンポ${m.bpm + up}・お手本なし</small></button>` : '';
   const mt = techCount(m.moves);
   const fore = new Set(idxOfArea(m.area).filter(j => !MONSTERS[j].boss).flatMap(j => MONSTERS[j].moves)), nNew = m.moves.filter(x => !fore.has(x)).length;
-  const moves = m.boss
-    ? `<p class="flavor">${!nNew ? '前の4体のリズムがランダムに出ます。' : nNew < m.moves.length ? '前の4体のリズムに、はじめてのリズムも混ざります。' : `エリア${A.no}の仕上げに、はじめてのリズムが出ます。`}お手本なし。</p>`
+  const moves = isBig(m)
+    ? `<p class="flavor">${m.ura ? '付点・タイ・シンコペーションの組み合わせが、毎小節かならず出ます。' : !nNew ? '前の4体のリズムがランダムに出ます。' : nNew < m.moves.length ? '前の4体のリズムに、はじめてのリズムも混ざります。' : `エリア${A.no}の仕上げに、はじめてのリズムが出ます。`}お手本なし。</p>`
     : `<div class="move-grid n${m.moves.length}">${m.moves.map(id => `<div class="move">${renderNotation(id, false)}</div>`).join('')}</div>`;
   $('scr-enc').innerHTML = `
     <header class="topbar"><button class="btn-ghost" type="button" data-go="map">◀ 地図</button></header>
     <div class="enc">
       ${note ? `<p class="tip">${note}</p>` : ''}
       ${skip ? `<p class="tip">いきなりボスに挑戦！ 勝てばつぎのエリアが開きます（負けても失うものなし）</p>` : ''}
-      <p class="eyebrow">${m.boss ? `エリア${A.no}のボスがあらわれた！` : `エリア${A.no} · No.${noInArea(i)}　があらわれた！`}</p>
-      <div class="enc-hero${m.boss ? ' boss' : ''}"><div class="art-box${m.boss ? ' boss' : ''}">${ART[m.id]}</div><div class="pedestal"></div></div>
+      <p class="eyebrow">${m.ura ? `裏ボス ${noInArea(i)}体目があらわれた！` : m.boss ? `エリア${A.no}のボスがあらわれた！` : `エリア${A.no} · No.${noInArea(i)}　があらわれた！`}</p>
+      <div class="enc-hero${isBig(m) ? ' boss' : ''}"><div class="art-box${isBig(m) ? ' boss' : ''}">${ART[m.id]}</div><div class="pedestal"></div></div>
       <h2 class="enc-name">${m.name}</h2>
       ${best ? starsHtml(best) + (SAVE.hard[m.id] ? CROWN : '') : ''}
       <p class="say">「${m.say.appear}」</p>
@@ -4758,8 +4918,8 @@ let settingsFrom = null;
 
 // 版71：図鑑はアルバム。1エリア＝1ページで、その場所の景色に5体が並ぶ。押すと大きな絵（#dexv）が開く
 let dexFrom = 'map';
-const DEX_NAME = { bluesbulldog: 'ブルース<wbr>ブルドッグ', sansannifennec: 'サンサン<wbr>ニフェネック', kanranshaking: 'カンラン<wbr>シャキング' }; // 長い名前の折り返し場所
-const dexNo = i => MONSTERS[i].boss ? 'BOSS' : `No.${AREAS[MONSTERS[i].area].no}-${noInArea(i)}`;
+const DEX_NAME = { bluesbulldog: 'ブルース<wbr>ブルドッグ', sansannifennec: 'サンサン<wbr>ニフェネック', kanranshaking: 'カンラン<wbr>シャキング', mitsugoshirokuma: 'ミツゴ<wbr>シロクマ', nakanukitonakai: 'ナカヌキ<wbr>トナカイ', sanrendaruma: 'サンレン<wbr>ダルマ', yasumiseiuchi: 'ヤスミ<wbr>セイウチ', auroramammoth: 'オーロラ<wbr>マンモス', syncopeooga: 'シンコペ<wbr>オーガ', futentaurus: 'フテン<wbr>タウロス', rhythmkaiser: 'リズム<wbr>カイザー' }; // 長い名前の折り返し場所
+const dexNo = i => MONSTERS[i].ura ? `裏ボス${noInArea(i)}` : MONSTERS[i].boss ? 'BOSS' : `No.${AREAS[MONSTERS[i].area].no}-${noInArea(i)}`;
 const dexDone = () => MONSTERS.filter(m => SAVE.defeated[m.id]).length;
 function renderDex() {
   const N = MONSTERS.length, done = dexDone(), st = MONSTERS.reduce((a, m) => a + (SAVE.defeated[m.id] || 0), 0), hd = MONSTERS.filter(m => SAVE.hard[m.id]).length;
@@ -4770,10 +4930,10 @@ function renderDex() {
     <p class="dex-sum"><span>★ ${st} / ${N * 3}</span><span>${CROWN} ハード ${hd} / ${N}</span></p>`;
   $('dex-grid').innerHTML = AREAS.map((A, a) => {
     const ids = idxOfArea(a), d = ids.filter(i => SAVE.defeated[MONSTERS[i].id]).length, full = d === ids.length;
-    return `<section class="dex-page${full ? ' full' : ''}" style="--bg:url(${A.bg.replace('bg_', 'art/web/dexbg_')}.webp)"><header><h3><small>エリア${A.no}</small>${A.name}</h3><span class="dex-left">${full ? 'コンプリート！' : `${d} / ${ids.length}体`}</span></header>
+    return `<section class="dex-page${full ? ' full' : ''}${A.ura ? ' ura' : ''}" style="--bg:url(${A.bg.replace('bg_', 'art/web/dexbg_')}.webp)"><header><h3><small>${areaLabel(A)}</small>${A.name}</h3><span class="dex-left">${full ? 'コンプリート！' : `${d} / ${ids.length}体`}</span></header>
       <div class="dex-cards">${ids.map(i => {
         const m = MONSTERS[i], s = SAVE.defeated[m.id] || 0;
-        return `<button class="dxc${m.boss ? ' boss' : ''}${s ? '' : ' unk'}${SAVE.hard[m.id] ? ' hard' : ''}" type="button" data-dexv="${i}"><span class="dxc-pic"><span class="art-box${s ? '' : ' sil'}">${ART[m.id].replace('<img ', '<img loading="lazy" ')}</span>${s ? '' : '<i class="q" aria-hidden="true">？</i>'}<span class="dxc-no">${m.boss ? 'BOSS' : noInArea(i)}</span></span>
+        return `<button class="dxc${m.boss ? ' boss' : ''}${s ? '' : ' unk'}${SAVE.hard[m.id] ? ' hard' : ''}" type="button" data-dexv="${i}"><span class="dxc-pic"><span class="art-box${s ? '' : ' sil'}">${ART[m.id].replace('<img ', '<img loading="lazy" ')}</span>${s ? '' : '<i class="q" aria-hidden="true">？</i>'}<span class="dxc-no">${m.boss && !m.ura ? 'BOSS' : noInArea(i)}</span></span>
           <span class="dxc-cap"><b>${s ? DEX_NAME[m.id] || m.name : '？？？'}</b>${s ? `<span class="dxc-st">${starsHtml(s)}${SAVE.hard[m.id] ? CROWN : ''}</span>` : '<span class="dxc-yet">これから</span>'}</span></button>`;
       }).join('')}</div><p class="dex-tech">マスターしたリズム ${techCount(techIds(ids))} / ${techIds(ids).length}</p></section>`;
   }).join('');
@@ -4789,7 +4949,7 @@ function dexOpen(i) {
     <div class="dexv-txt"><h3>${s ? m.name : '？？？'}</h3>
       ${s ? `<p class="dexv-st">${starsHtml(s)}${SAVE.hard[m.id] ? `<span class="dexv-hard">${CROWN} ハードでも倒した</span>` : ''}</p>
         <p>${m.flavor}</p><p class="dexv-say"><small>倒したときのひとこと</small>${`「${m.say.lose}」`.replace(/（[^）]{1,16}）」?/g, x => `<span class="nb">${x}</span>`)}</p><p class="dexv-teach"><small>おぼえること</small>${m.teach}</p>`
-      : `<p>エリア${A.no}「${A.name}」${m.boss ? 'のボス' : 'にいるモンスター'}。<br>倒すと、姿と名前が分かります。</p>`}</div>
+      : `<p>${A.ura ? '' : `エリア${A.no}`}「${A.name}」${isBig(m) ? 'のボス' : 'にいるモンスター'}。<br>倒すと、姿と名前が分かります。</p>`}</div>
     <div class="dexv-act${fight ? '' : ' one'}">${fight ? `<button class="btn go" type="button" data-dexfight="${i}">${s ? 'もう一度勝負' : '勝負しに行く'}</button>` : ''}<button class="btn" type="button" data-dexclose>とじる</button></div>`;
   $('dexv').hidden = false; $('dexv-card').scrollTop = 0;
 }
@@ -5098,7 +5258,7 @@ function titleBossArea() {
 function drawTitle() {
   const a = titleBossArea(), i = bossIdx(a < 0 ? AREAS.length - 1 : a), m = MONSTERS[i], sil = a >= 0 && !isRevealed(i); // 影かどうかは地図と同じ決まり
   $('title-lineup').innerHTML = ['donguri', 'futeneko', 'zenmainezumi', 'haneusagi'].map(id => `<span class="art-box">${ART[id]}</span>`).join('')
-    + `<span class="tboss"><span class="art-box big${sil ? ' sil' : ''}">${ART[m.id]}</span>${sil ? '<i class="q" aria-hidden="true">？</i>' : ''}<span class="tboss-tag">${a < 0 ? '<b>全エリアクリア！</b>' : `エリア${AREAS[a].no}のボス<b>${sil ? '？？？' : m.name}</b>`}</span></span>`;
+    + `<span class="tboss"><span class="art-box big${sil ? ' sil' : ''}">${ART[m.id]}</span>${sil ? '<i class="q" aria-hidden="true">？</i>' : ''}<span class="tboss-tag">${a < 0 ? '<b>全エリアクリア！</b>' : `${AREAS[a].ura ? '裏ボス' : `エリア${AREAS[a].no}のボス`}<b>${sil ? '？？？' : m.name}</b>`}</span></span>`;
 }
 // プレイヤーの切りかえ・追加・名前の変更・消す（消すのは2回押したときだけ）
 let whoEditId = null, whoDelArmed = false;
