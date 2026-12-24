@@ -1,5 +1,5 @@
 <title>リズムトレクエスト</title>
-<meta name="rq-version" content="ポップ版73">
+<meta name="rq-version" content="ポップ版74">
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子まで、9つのエリアを旅する。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -530,6 +530,7 @@ button{font-family:inherit;color:inherit}
 .exp-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:var(--muted)}
 .exp-row b{font-family:var(--f-display);font-weight:400;font-size:19px;color:var(--sky-glow);font-variant-numeric:tabular-nums;font-weight:800}
 .levelup{font-family:var(--f-display);color:var(--gold);font-size:22px;letter-spacing:.12em;text-align:center;animation:lvup .6s cubic-bezier(.2,1.5,.4,1) both;text-shadow:0 0 14px rgba(242,193,78,.6);font-weight:800}
+.lv-stats{display:flex;justify-content:center;gap:8px;margin:6px 0 2px}
 .levelup small{display:block;font-family:var(--f-fantasy);font-weight:800;font-size:14px;letter-spacing:.06em;color:var(--ink);font-weight:800}
 @keyframes lvup{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
 .say.small{font-size:13px;padding:6px 12px}
@@ -1446,7 +1447,7 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
   <!-- 装備（主人公の着せかえ） -->
   <section id="scr-gear" class="screen" hidden>
     <header class="topbar"><button class="btn-ghost" type="button" data-go="map">◀ 地図</button></header>
-    <div class="area-banner"><p class="eyebrow">装備</p><h2>主人公の着せかえ</h2><p>モンスターを倒して手に入れた装備を、主人公に着けられます。装備すると、こうげき・まもり・HPが上がります。</p></div>
+    <div class="area-banner"><p class="eyebrow">装備</p><h2>主人公の着せかえ</h2><p>モンスターを倒したり、レベルを上げたりして手に入れた装備を、主人公に着けられます。こうげきとHPは、レベルが上がるたびにも増えます。</p></div>
     <div class="gear-wrap" id="gear-wrap"></div>
   </section>
 
@@ -2190,8 +2191,10 @@ const ME_HP = 100;
 const MISS_DMG = 8;
 
 /* ========== レベル・称号（やる気が続くように）。経験値＝◎10・○5＋勝利ボーナス（ハード1.5倍・ゆっくり練習は半分） ========== */
-const TITLES = [[1, 'リズムの見習い'], [3, '拍かぞえの旅人'], [5, 'リズム使い'], [8, '休符の番人'], [12, '森のリズム剣士'], [16, 'リズムの勇者'], [20, '伝説のリズム使い']];
-const expAt = lv => 60 * (lv - 1) * lv; // そのレベルに必要な合計経験値（Lv2=120・Lv3=360・Lv4=720…）
+const TITLES = [[1, 'リズムの見習い'], [3, '拍かぞえの旅人'], [5, 'リズム使い'], [8, '休符の番人'], [12, '森のリズム剣士'], [16, 'リズムの勇者'], [20, '伝説のリズム使い'],
+  [25, '星空のリズム騎士'], [30, 'グルーブの達人'], [35, 'ビートの魔法使い'], [40, 'リズムの王'], [45, '時をあやつる賢者'], [50, 'リズムの神さま']]; // 版74：25から先を足した
+const LV_KNEE = 20, LV_STEP = 1500; // 版74：Lv.20から先は、1つ上がるのに1,500で一定（前は2,400から増え続けて、止まって見えた。前の版よりレベルが下がる人はいない）
+const expAt = lv => lv <= LV_KNEE ? 60 * (lv - 1) * lv : 60 * (LV_KNEE - 1) * LV_KNEE + LV_STEP * (lv - LV_KNEE); // そのレベルに必要な合計経験値（Lv2=120・Lv3=360・Lv4=720…）
 function levelOf(x) { let lv = 1; while (x >= expAt(lv + 1)) lv++; return lv; }
 function titleOf(lv) { let t = TITLES[0][1]; for (const [l, n] of TITLES) if (lv >= l) t = n; return t; }
 function expPct(x) { const lv = levelOf(x), a = expAt(lv), b = expAt(lv + 1); return Math.round((x - a) / (b - a) * 100); }
@@ -2247,8 +2250,17 @@ const GEAR = [
     place: { x: 77.1, y: 29.3, w: 38.0 } },
   { id: 'kingbaton', slot: 'weapon', name: '王様の指揮棒', img: 'gear_kingbaton', from: 'kanranshaking', desc: 'カンランシャキングの、観覧車のかざりがついた指揮棒。',
     place: { x: 29.7, y: 39.3, w: 50.1 } },
+  // 版74：レベルでもらえる特別な装備。lv＝もらえるレベル／st＝強さ（まもりは、合計で受けるダメージが約2割減るところまで）
+  { id: 'dragon', slot: 'pet', name: 'おとも子ドラゴン', img: 'gear_dragon', lv: 25, st: { atk: 24, hp: 36 }, desc: 'レベル25の仲間。小さくても、りっぱなドラゴン。',
+    place: { x: 77.2, y: 29.3, w: 38.0 } },
+  { id: 'starcape', slot: 'back', name: '星空のマント', img: 'gear_starcape', lv: 30, st: { def: 11, hp: 96 }, desc: 'レベル30のあかし。天の川が流れる、夜空のマント。',
+    place: { x: 50.1, y: 51.3, w: 60.0 } },
+  { id: 'crown', slot: 'head', name: 'リズム王のかんむり', img: 'gear_crown', lv: 40, st: { def: 16, hp: 70 }, desc: 'レベル40のあかし。宝石がかがやく、王のかんむり。',
+    place: { x: 50, y: 11.0, w: 26.0 }, cut: [49, 17.0, 51], flat: true },
+  { id: 'rainbowsword', slot: 'weapon', name: '伝説のにじの剣', img: 'gear_rainbowsword', lv: 50, st: { atk: 68 }, desc: 'レベル50のあかし。七色の光が流れる、伝説の剣。',
+    place: { x: 29.7, y: 40.1, w: 50.1 } },
 ];
-{ const at = g => MONSTERS.findIndex(m => m.id === g.from); GEAR.sort((x, y) => at(x) - at(y)); } // 版72：もらえるエリアの順＝弱い順に並べる（あとから足した装備も、自動で正しい場所に入る）
+{ const at = g => g.lv ? 1000 + g.lv : MONSTERS.findIndex(m => m.id === g.from); GEAR.sort((x, y) => at(x) - at(y)); } // 版72：もらえるエリアの順＝弱い順に並べる（あとから足した装備も、自動で正しい場所に入る）
 const GEAR_BY = Object.fromEntries(GEAR.map(g => [g.id, g]));
 /* 版53：装備の強さの数字（杉山さん 12-17・12-20）。決まり：リズム練習の中身は変えない（12-17「バトルでは見た目だけの数字、曲ではスコアだけが上がる」）
    こうげき：バトルのダメージの数字が大きくなる（倒すのに必要な打数は同じ。モンスターのHPは％で見せる）。曲で演奏では、スコアが少し増える（ランク・達成率は変わらない）
@@ -2256,8 +2268,10 @@ const GEAR_BY = Object.fromEntries(GEAR.map(g => [g.id, g]));
    まもり：ミスで受けるダメージが本当に少し減る（ここだけは本当に効く。見た目だけだとHPの数字の減り方と合わなくなるため。いちばん強い装備でも2割ほど。判定や譜面＝リズム練習の中身は変わらない）
    強さは、その装備をくれるモンスターのエリアが先ほど大きい。ボスの武器は少し強い */
 const BASE_STATS = { atk: 10, def: 0, hp: 100 };
+const LV_UP = { atk: 1, hp: 5 }; // 版74：レベルが1上がるごとに増える数字（見た目だけ。倒すのに必要な打数・やられるまでのミスの数・曲のスコアは変わらない）
 const STAT_NAMES = { atk: 'こうげき', def: 'まもり', hp: 'HP' };
 function gearStats(g) {
+  if (g.st) return g.st; // 版74：レベルでもらえる装備
   if (g._st) return g._st;
   const m = MONSTERS.find(x => x.id === g.from), t = m ? m.area : 0, b = m && m.boss ? 1 : 0;
   const st = g.slot === 'weapon' ? { atk: 5 + 5 * t + 3 * b } : g.slot === 'head' ? { def: 2 + 2 * t, hp: 5 + 5 * t }
@@ -2265,12 +2279,13 @@ function gearStats(g) {
   return (g._st = st);
 }
 function myStats() {
-  const G = gearSave(), st = { ...BASE_STATS };
+  const G = gearSave(), st = { ...BASE_STATS }, up = levelOf(SAVE.exp || 0) - 1;
+  st.atk += up * LV_UP.atk; st.hp += up * LV_UP.hp; st.lvAtk = up * LV_UP.atk; // 版74：レベルのぶん
   for (const k in G.equip) { const g = GEAR_BY[G.equip[k]]; if (!g) continue; const t = gearStats(g); for (const x in t) st[x] += t[x]; }
   return st;
 }
 const statChips = (st, plus) => ['atk', 'def', 'hp'].filter(k => st[k]).map(k => `<span class="stc ${k}">${STAT_NAMES[k]} ${plus ? '+' : ''}${st[k]}</span>`).join('');
-const songBonusOf = st => Math.max(0, Math.round((st.atk - BASE_STATS.atk) / 2)); // 曲で演奏のスコアの上乗せ（％）
+const songBonusOf = st => Math.max(0, Math.round((st.atk - BASE_STATS.atk - (st.lvAtk || 0)) / 2)); // 曲で演奏のスコアの上乗せ（％）。装備のぶんだけ（レベルのぶんは入れない）
 let gearDiff = null; // 着けかえた直後だけ、数字の増減を見せる
 function gearSave() {
   const G = SAVE.gear && typeof SAVE.gear === 'object' ? SAVE.gear : {};
@@ -2288,9 +2303,16 @@ function grantGearFor(monId) {
   return got;
 }
 for (const id in SAVE.defeated) if (SAVE.defeated[id]) grantGearFor(id);
+// 版74：そのレベルまでの特別な装備を渡す。もうそのレベルをこえている人にも、読み込んだときに渡しておく
+function grantGearLv() {
+  const G = gearSave(), lv = levelOf(SAVE.exp || 0), got = [];
+  for (const g of GEAR) if (g.lv && g.lv <= lv && !G.owned[g.id]) { G.owned[g.id] = true; got.push(g); }
+  return got;
+}
+grantGearLv();
 const gearImg = g => `art/web/${g.img}.webp`;
 // 主人公＋装備を重ねた絵。版68：後ろから せなか → 主人公 → せなかの前の部品（肩） → 帽子 → 武器 → にぎった手 → おとも
-const GEAR_FRONT = { owlcape: 'front_owlcape', flamecape: 'front_flamecape', batwings: 'front_strap_bat', birdwings: 'front_strap_bird', windupkey: 'front_strap_key' };
+const GEAR_FRONT = { owlcape: 'front_owlcape', flamecape: 'front_flamecape', starcape: 'front_starcape', batwings: 'front_strap_bat', birdwings: 'front_strap_bird', windupkey: 'front_strap_key' };
 function heroFig(cls) {
   const G = gearSave(), H = HEROES.find(h => h.id === G.hero) || HEROES[0], E = G.equip;
   const layer = slot => { const g = GEAR_BY[E[slot]]; if (!g) return ''; const P = (H.id === 'b' && g.placeB) || g.place;
@@ -2312,7 +2334,7 @@ function playerCardHtml(withBtn) {
 }
 function renderGear() {
   const G = gearSave(), mon = id => MONSTERS.find(m => m.id === id);
-  const how = g => { const m = mon(g.from); return m ? `エリア${AREAS[m.area].no}の${m.name}を倒すと手に入る` : ''; };
+  const how = g => { if (g.lv) return `レベル${g.lv}になると手に入る`; const m = mon(g.from); return m ? `エリア${AREAS[m.area].no}の${m.name}を倒すと手に入る` : ''; };
   const slots = SLOTS.map(S => {
     const list = GEAR.filter(g => g.slot === S.id);
     const items = list.map(g => {
@@ -2342,7 +2364,7 @@ $('gear-wrap').addEventListener('click', e => {
 });
 // 結果の画面：装備を手に入れたときのカード（その場で装備できる）
 function gearGetHtml(list) {
-  return list.map(g => `<div class="gear-get"><img class="gimg" src="${gearImg(g)}" alt=""><div><small>装備を手に入れた！（${SLOTS.find(S => S.id === g.slot).name}）</small><b>${g.name}</b><span class="stats">${statChips(gearStats(g), true)}</span>
+  return list.map(g => `<div class="gear-get"><img class="gimg" src="${gearImg(g)}" alt=""><div><small>装備を手に入れた！<span class="nb">（${SLOTS.find(S => S.id === g.slot).name}）</span></small><b>${g.name}</b><span class="stats">${statChips(gearStats(g), true)}</span>
     <button class="btn small" type="button" data-act="wear" data-gear="${g.id}">いますぐ装備する</button></div></div>`).join('');
 }
 
@@ -3790,7 +3812,7 @@ function endBattle(win) {
   info.exp = { gain, before: SAVE.exp || 0 };
   info.tech = techUpdate(b); // 技の記録（ノーミスで叩けた技 → もう少し → マスター）
   dayUpdate(st.p + st.g);
-  SAVE.exp = info.exp.before + gain; info.exp.after = SAVE.exp;
+  SAVE.exp = info.exp.before + gain; info.exp.after = SAVE.exp; info.lvGear = grantGearLv(); // 版74
   persist();
   const wrap = $('mon-wrap');
   if (win) {
@@ -3846,8 +3868,9 @@ function animateResult(win, info) {
         if (!$('exp-lv') || B !== b) return;
         bar.classList.remove('anim'); bar.style.width = '0%'; void bar.offsetWidth; bar.classList.add('anim'); bar.style.width = expPct(ex.after) + '%';
         $('exp-lv').textContent = `Lv.${lvA} ${titleOf(lvA)}`;
-        const newTitle = titleOf(lvA) !== titleOf(lvB) ? `　称号「${titleOf(lvA)}」` : '';
-        $('lvup').innerHTML = `<p class="levelup">LEVEL UP!<small>Lv.${lvB} → Lv.${lvA}${newTitle}</small></p>`;
+        const newTitle = titleOf(lvA) !== titleOf(lvB) ? ` <span class="nb">称号「${titleOf(lvA)}」</span>` : '';
+        const up = lvA - lvB, lg = info.lvGear || [];
+        $('lvup').innerHTML = `<p class="levelup">LEVEL UP!<small>Lv.${lvB} → Lv.${lvA}${newTitle}</small></p><p class="lv-stats">${statChips({ atk: up * LV_UP.atk, hp: up * LV_UP.hp }, true)}</p>${lg.length ? gearGetHtml(lg) : ''}`;
         if (!jingleOn(b)) sfx('levelup');
       }, 760);
     } else bar.style.width = expPct(ex.after) + '%';
@@ -3940,9 +3963,10 @@ function showResult(win, info) {
    Sunoの曲はテンポがわずかに揺れる（はじめ約76.7 → 終わり約75.5）ので、テンポの数字ではなく「小節の頭の時刻の表（秒）」で合わせる。
    譜面の文字：cnt＝カウントの小節（叩かない）／それ以外は PAT の名前（r1＝1小節お休み・w1＝全音符・h2＝2分音符×2） */
 const SONG_GAIN = 0.3; // 曲の大きさ（効果音と同じ通り道。声・クリック用の圧縮はかけない）
+// 版74（12-24）：難しさを組み直し。やさしい＝新しい譜面（2分音符・全音符が中心）／ふつう＝版73までの「やさしい」と同じ譜面／むずかしい＝そのまま。keep: true の曲は、もともとやさしいので3つともそのまま
 const SONG_DIFFS = [
-  { id: 'easy', name: 'やさしい', note: '4分と8分音符' },
-  { id: 'normal', name: 'ふつう', note: '8分いろいろ・裏拍' },
+  { id: 'easy', name: 'やさしい', note: '2分音符が中心' },
+  { id: 'normal', name: 'ふつう', note: '4分と8分音符' },
   { id: 'hard', name: 'むずかしい', note: '16分音符も出る' },
 ];
 const SONGS = [
@@ -3951,11 +3975,11 @@ const SONGS = [
   // 136で：前奏0〜3／Aメロ4〜19（19はお休み）／Bメロ20〜27／サビ28〜39（40小節目の頭で「チョコか」が終わる）。速い曲なので、むずかしいは16分なし（8分の裏拍・シンコペーション・付点・タイ）
   { id: 'rqs05', no: 5, title: 'パスワードを忘れた', jt: 'パスワードを<br>忘れた', file: 'sounds/songs/rqs05.mp3', bpm: 136, area: 4,
     col: ['#dff3ff', '#9fd0ff', '#5d8fe6'], icon: 'lock', char: 'char2_password_v2', ill: 'zt4_password', sabi: [28, 39],
-    notes: { easy: '4分と8分音符', normal: '8分いろいろ・裏拍', hard: '休符・タイ・付点・裏拍' },
+    notes: { easy: '2分音符が中心', normal: '4分と8分音符', hard: '休符・タイ・付点・裏拍' },
     bars: [0.396, 2.157, 3.921, 5.685, 7.447, 9.212, 10.977, 12.74, 14.505, 16.27, 18.037, 19.796, 21.559, 23.327, 25.09, 26.854, 28.617, 30.382, 32.152, 33.917, 35.68, 37.446, 39.21, 40.975, 42.739, 44.503, 46.268, 48.032, 49.794, 51.562, 53.328, 55.092, 56.858, 58.623, 60.391, 62.155, 63.92, 65.683, 67.448, 69.213, 70.977, 72.741, 74.507, 76.272],
     charts: { // 版24：歌の出だし・キメに合わせて組み直し（むずかしいは休符・タイ・付点が中心）
-      easy: 'cnt q4 p5 q4 p10 p9 p1 p5 p4 p2 p10 p5 p6 p8 p4 p12 p6 p5 p8 p9 p3 hn p10 p5 p4 p2 p9 p10 p11 p5 p4 p8 p12 p9 p10 p8 q4 p9 p6 p2 p7',
-      normal: 'cnt u9 e3 e1 u2 e6 d11 u6 u9 u8 e8 e9 t9 e1 u7 e4 u3 u6 e0 e5 t4 d3 u12 e9 t7 u4 e2 d8 u13 e8 u12 e1 u7 e3 d12 t6 e1 d1 d3 u10 p7',
+      easy: 'cnt hn hn hn wn hn wn hn wn hn hn hn wn hn wn hn wn hn hn hn wn hn wn hn wn hn hn hn wn hn hn g3 wn hn hn g5 wn hn hn g3 wn',
+      normal: 'cnt q4 p5 q4 p10 p9 p1 p5 p4 p2 p10 p5 p6 p8 p4 p12 p6 p5 p8 p9 p3 hn p10 p5 p4 p2 p9 p10 p11 p5 p4 p8 p12 p9 p10 p8 q4 p9 p6 p2 p7',
       hard: 'cnt d8 t3 t2 u2 d7 d11 t7 u9 u8 d10 t5 t9 t2 t6 t3 t8 u11 t1 d6 t4 d3 u12 t5 t7 t8 d6 t9 u13 d7 u3 t2 u7 d2 d12 t6 t1 d1 d3 u10 p7',
     } },
   // 版44：テンポを倍（226.7）の数え方に変えた（杉山さん 12-19「半分のテンポの解釈で、足を倍で踏むことになり違和感が強い」）。もとの1小節＝いまの2小節、8分音符＝4分音符。
@@ -3964,7 +3988,7 @@ const SONGS = [
   // 版40：版33では拍の表と裏を取り違えていた（杉山さん「全然タイミングが合っていない」）。毎小節いちばん強いキック＝「4拍目の裏の食い」と見ていた所が本当の1拍目。
   //   小節の頭を8分音符ひとつぶん早めた（0.117秒〜）。サビのキックは1・3拍目、曲の鳴り始め（0.1秒）とも合う。前奏0〜3／Aメロ4〜11／Aメロ2 12〜19／Bメロ20〜27／Bメロ2 28〜35／サビ36〜53。
   // サビの途中の47小節目で音がほぼ止まるので、0〜46小節（約1分40秒）を使う。歌の出だしは楽器に埋もれて拾えず、歌詞の行（ほぼ1行1小節）に合わせて組んだ
-  { id: 'rqs09', no: 9, title: '粗大ごみは1月19日', jt: '粗大ごみは<br>1月19日', file: 'sounds/songs/rqs09.mp3', bpm: 226.7, area: 1,
+  { id: 'rqs09', keep: true, no: 9, title: '粗大ごみは1月19日', jt: '粗大ごみは<br>1月19日', file: 'sounds/songs/rqs09.mp3', bpm: 226.7, area: 1,
     col: ['#fff4d6', '#f2cf7a', '#c98f2a'], icon: 'sodai', char: 'char2_sodai', ill: 'zt5_sodai', sabi: [72, 92],
     notes: { easy: '2分と4分音符', normal: '4分音符いろいろ', hard: '休符・付点・裏から入る' },
     bars: [0.117, 1.179, 2.241, 3.301, 4.36, 5.418, 6.477, 7.535, 8.594, 9.654, 10.714, 11.774, 12.835, 13.897, 14.959, 16.019, 17.079, 18.138, 19.197, 20.256, 21.315, 22.375, 23.434, 24.493, 25.552, 26.611, 27.67, 28.729, 29.788, 30.848, 31.907, 32.965, 34.022, 35.081, 36.14, 37.199, 38.258, 39.318, 40.378, 41.436, 42.495, 43.553, 44.612, 45.669, 46.726, 47.785, 48.845, 49.902, 50.959, 52.02, 53.08, 54.139, 55.197, 56.255, 57.314, 58.373, 59.431, 60.489, 61.548, 62.608, 63.668, 64.727, 65.786, 66.845, 67.904, 68.961, 70.018, 71.075, 72.131, 73.187, 74.243, 75.303, 76.363, 77.422, 78.481, 79.542, 80.603, 81.661, 82.719, 83.776, 84.834, 85.892, 86.951, 88.01, 89.069, 90.129, 91.189, 92.249, 93.309, 94.37, 95.432, 96.491, 97.55, 98.609, 99.668, 100.725, 101.781, 102.838, 103.895, 104.954, 106.013],
@@ -3979,25 +4003,25 @@ const SONGS = [
   // 小節の頭＝ならした拍の0番目から4つおき（0.01秒〜）。前奏0〜7／Aメロ8〜15／16はすき間／Aメロ2 17〜24／Bメロ25〜34／35は止まるブレイク／サビ36〜44／45・46はブレイクの中で最後の行。47小節目から先は使わない
   { id: 'rqs01', no: 1, title: 'ダイエットは明日から', jt: 'ダイエットは<br>明日から', file: 'sounds/songs/rqs01.mp3', bpm: 148, area: 0,
     col: ['#ffe9df', '#ffb79a', '#e8774f'], char: 'char2_diet', ill: 'zt5_diet', sabi: [36, 46],
-    notes: { easy: '4分と8分音符', normal: '8分いろいろ・裏拍・タイ', hard: '休符・タイ・付点・裏拍' },
+    notes: { easy: '2分音符が中心', normal: '4分と8分音符', hard: '休符・タイ・付点・裏拍' },
     bars: [0.415, 2.037, 3.664, 5.294, 6.924, 8.553, 10.182, 11.808, 13.431, 15.049, 16.663, 18.277, 19.89, 21.507, 23.119, 24.738, 26.358, 27.981, 29.602, 31.223, 32.842, 34.465, 36.085, 37.708, 39.333, 40.958, 42.584, 44.204, 45.83, 47.457, 49.087, 50.71, 52.333, 53.955, 55.574, 57.199, 58.826, 60.456, 62.081, 63.704, 65.326, 66.949, 68.574, 70.197, 71.817, 73.436, 75.058, 76.681, 78.309, 79.934, 81.559],
     charts: {
-      easy: 'cnt q4 p8 p1 p6 p1 p7 p5 p9 p8 p7 p8 p3 p8 p7 p8 hn q1 p1 q4 p8 p6 p1 p8 p8 p7 p2 p4 p2 p4 p9 p6 p12 p3 p6 p10 q1 p8 p5 p1 p6 p1 p6 p11 p7 p8 p10 wn',
-      normal: 'cnt q4 e4 e9 u5 e1 p3 u11 e3 u9 e9 u9 u5 u9 e9 u9 hn q1 e9 q4 e3 u6 e9 e2 e9 e4 u2 u3 u2 u3 e5 e9 e7 p10 e9 u9 q1 e3 p5 e1 e9 e1 e9 e2 u11 e3 p10 wn',
+      easy: 'cnt hn hn hn wn hn wn hn wn hn hn hn wn hn wn hn wn q1 hn hn wn hn wn hn wn hn hn hn wn hn wn hn wn hn hn hn q1 hn hn g3 wn hn hn g5 wn hn hn wn',
+      normal: 'cnt q4 p8 p1 p6 p1 p7 p5 p9 p8 p7 p8 p3 p8 p7 p8 hn q1 p1 q4 p8 p6 p1 p8 p8 p7 p2 p4 p2 p4 p9 p6 p12 p3 p6 p10 q1 p8 p5 p1 p6 p1 p6 p11 p7 p8 p10 wn',
       hard: 'cnt e3 e0 d7 u5 t4 d3 u11 t2 u12 d1 u12 t5 u12 d1 u12 hn q1 d7 t3 d2 u6 d7 t2 u4 d6 u10 u8 u10 u8 d9 d5 u13 t9 d5 d8 q1 t1 d3 u5 d7 u5 d7 t3 u4 t1 u9 wn',
     } },
   // 2026-12-17 ポップ版19：1曲目をダイエット（倍テン・16分のハネ＝シャッフルで作られていた）から、からあげ（真っすぐな8ビートのバラード・75.0）に差し替え。
   // 曲は1番だけ（前奏〜1回目のサビ・31小節・約1分40秒）。譜面の最後の小節が終わったら、曲を2秒ほどでフェードアウト
   { id: 'rqs08', no: 8, title: 'さよなら からあげ', jt: 'さよなら<br>からあげ', file: 'sounds/songs/rqs08.mp3', bpm: 75, area: 0,
     col: ['#fff1b8', '#ffd36b', '#f0a63e'], icon: 'karaage', char: 'char2_karaage', ill: 'zt5_karaage', sabi: [20, 32],
-    notes: { easy: '4分と8分音符', normal: '8分いろいろ・裏拍・タイ', hard: '16分・付点・タイ・休符' },
+    notes: { easy: '2分と4分音符', normal: '4分と8分音符', hard: '16分・付点・タイ・休符' },
     // 版20：冒頭の2拍は入りのフィル。1拍目は1.98秒の拍（版19は2拍ずれて3拍目から数えていた）。盛り上がりの切り替わりがすべてこの小節の頭に重なる
     bars: [1.98, 5.179, 8.385, 11.599, 14.8, 17.997, 21.185, 24.38, 27.577, 30.78, 33.984, 37.189, 40.391, 43.59, 46.788, 49.986, 53.189, 56.39, 59.593, 62.79, 65.982, 69.175, 72.373, 75.581, 78.794, 81.999, 85.193, 88.393, 91.592, 94.795, 97.976, 101.172, 104.375, 107.587, 110.796, 113.995, 117.19],
     // 版21：譜面の0番目はカウント（bars[0]＝曲の1拍目の、ひとつ前の小節）。冒頭2拍のフィルがカウントの3・4拍目に重なる。1番目＝前奏の1小節目から叩く
     // 版22：前奏0〜3／Aメロ4〜10（11はお休み）／Bメロ12〜19／サビ20〜30／サビの最後の行と伸ばし31・32（33小節目から2番）。やさしい＝4分と8分、ふつう＝8分いろいろ・裏拍、むずかしい＝16分入り
     charts: { // 版24：歌の出だし・キメに合わせて組み直し（むずかしいは休符・タイ・付点が中心）
-      easy: 'cnt q4 p5 p9 e3 p3 p8 p5 p12 p8 p4 p10 p9 q4 p2 p4 p5 p12 q4 p2 p10 p8 p12 p9 p5 p7 hn p2 p4 p10 p8 p9 p11 wn',
-      normal: 'cnt e9 p7 t1 e3 t4 e4 e9 e2 e1 u9 u7 e5 q4 u3 u6 t1 e2 e3 t6 e8 e4 e0 e7 e9 u4 d3 u8 u9 u12 t2 e5 u2 wn',
+      easy: 'cnt hn g3 g5 wn g3 hn g3 wn hn g3 g5 wn g3 hn g3 wn hn g3 g5 wn g3 g5 g3 hn q4 g5 q4 wn g3 g5 g3 hn wn',
+      normal: 'cnt q4 p5 p9 e3 p3 p8 p5 p12 p8 p4 p10 p9 q4 p2 p4 p5 p12 q4 p2 p10 p8 p12 p9 p5 p7 hn p2 p4 p10 p8 p9 p11 wn',
       hard: 'cnt d1 d7 s9 h17 d13 s5 t7 s1 t2 d8 u7 s12 q4 t6 u6 h20 s2 d2 s10 h12 t3 s6 h24 d7 u4 d1 s9 t7 s15 h13 d6 u2 wn',
     } },
   // 版47：バラード「充電のこり1パーセント 夜 改」（Suno・夜っぽいインディーロック）。75で一定・まっすぐ。曲は2拍の前ぶれから始まる（1拍目＝2.14秒）。
@@ -4005,11 +4029,11 @@ const SONGS = [
   //   前奏0〜3／Aメロ4〜7／Aメロ2 8〜11／Bメロ12〜15／サビ16〜27（1行＝2小節）／28小節目から間奏。歌の行の出だし（vstart.py）と和音・キックの起点（ana4.py）で決めた
   { id: 'rqs10', no: 0, title: '充電のこり1パーセント', jt: '充電のこり<br>1パーセント', file: 'sounds/songs/rqs10.mp3', ill: 'zt6_juden', bpm: 75, area: 4,
     col: ["#dfe8ff", "#9fb4f0", "#4a5fb8"], sabi: [16, 27],
-    notes: { easy: '4分と8分音符', normal: '8分いろいろ・裏拍・タイ', hard: '16分・付点・タイ・休符' },
+    notes: { easy: '2分と4分音符', normal: '4分と8分音符', hard: '16分・付点・タイ・休符' },
     bars: [2.137, 5.369, 8.607, 11.839, 15.06, 18.266, 21.46, 24.652, 27.849, 31.048, 34.256, 37.46, 40.657, 43.84, 47.01, 50.179, 53.355, 56.533, 59.718, 62.901, 66.085, 69.271, 72.46, 75.662, 78.871, 82.077, 85.272, 88.457, 91.635, 94.814, 97.994],
     charts: {
-      easy: 'cnt q4 p5 p8 g4 p9 p6 p9 p7 p8 p6 p9 p3 p1 p11 p1 p12 p8 p5 p9 p6 p8 p11 p12 p6 p8 p5 p9 wn',
-      normal: 'cnt e1 u5 e3 g10 e5 d5 e9 t5 e1 d1 e4 u9 u5 e5 u6 e0 t1 d1 u4 e9 t3 u11 e7 d5 t1 d1 u4 wn',
+      easy: 'cnt g3 hn g3 wn hn g3 g5 wn g3 hn g3 wn hn g3 g5 wn g3 g5 g3 hn q4 g5 q4 wn g3 g5 g3 wn',
+      normal: 'cnt q4 p5 p8 g4 p9 p6 p9 p7 p8 p6 p9 p3 p1 p11 p1 p12 p8 p5 p9 p6 p8 p11 p12 p6 p8 p5 p9 wn',
       hard: 'cnt d2 s9 d6 g10 h8 h9 d6 h13 h3 d5 h24 h23 s6 h24 s11 s14 h20 h21 h10 h11 h16 h17 h8 h9 h20 h21 h2 wn',
     } },
   // 版47：バラード「片方だけの靴下」（Suno・ピアノとバンド。いいねは夜版にもあったが、夜版は3連のハネ（12/8）だったので、まっすぐなこちらを使う）。71.8で一定・まっすぐ。1拍目＝1.23秒（0.40秒の音は前ぶれ）。
@@ -4017,78 +4041,78 @@ const SONGS = [
   //  前奏0〜5／Aメロ6〜9／Aメロ2 10〜13／Bメロ14〜19（19は静かなすき間）／サビ20〜31（1行＝2小節）
   { id: 'rqs11', no: 0, title: '片方だけの靴下', jt: '片方だけの<br>靴下', file: 'sounds/songs/rqs11.mp3', ill: 'zt6_kutsushita', bpm: 71.8, area: 3,
     col: ["#ece8ff", "#bfb3ee", "#7a68c9"], sabi: [20, 31],
-    notes: { easy: '4分と8分音符', normal: '8分いろいろ・裏拍・タイ', hard: '16分・付点・タイ・休符' },
+    notes: { easy: '2分と4分音符', normal: '4分と8分音符', hard: '16分・付点・タイ・休符' },
     bars: [1.228, 4.541, 7.863, 11.19, 14.531, 17.875, 21.223, 24.562, 27.9, 31.235, 34.571, 37.91, 41.254, 44.604, 47.948, 51.288, 54.629, 57.97, 61.315, 64.657, 68.005, 71.351, 74.699, 78.04, 81.386, 84.733, 88.084, 91.432, 94.78, 98.127, 101.473, 104.817, 108.163, 111.507, 114.849],
     charts: {
-      easy: 'cnt wn hn q4 p5 p8 p6 p9 p5 p9 p6 p8 p5 p8 p7 p1 p11 p1 p12 p1 g13 p9 p5 p8 p6 p9 p11 p12 p7 p9 p5 p8 wn',
-      normal: 'cnt wn hn e3 e1 e2 e9 e5 d1 e5 u9 e1 d5 e4 t5 u5 u3 u6 u7 p1 g13 d2 d1 t1 e9 d6 u11 e7 d3 d2 d1 t2 wn',
+      easy: 'cnt wn g3 g5 wn g3 hn g3 wn hn g3 g5 wn g3 hn g3 wn hn g3 g5 wn g3 g5 g3 hn q4 g5 q4 wn g3 g5 g3 wn',
+      normal: 'cnt wn hn q4 p5 p8 p6 p9 p5 p9 p6 p8 p5 p8 p7 p1 p11 p1 p12 p1 g13 p9 p5 p8 p6 p9 p11 p12 p7 p9 p5 p8 wn',
       hard: 'cnt wn d3 s9 s1 s7 s15 h8 h9 h20 h21 h3 d5 h24 h13 s10 s3 s6 s12 p1 g13 h16 h17 h10 h11 h18 h19 h14 h15 h16 h17 h6 wn',
     } },
   // 版47：バラード「名前を書いたプリン 夜」（Suno・指弾きアコギ）。75で一定・まっすぐ（スネアは3拍目）。
   //   前奏0〜3（3小節目は4拍目だけ鳴る）／Aメロ4〜7／Aメロ2 8〜11／Bメロ12〜15／サビ16〜21／22のばし／23は止まるすき間（歌だけ）。24小節目から間奏
   { id: 'rqs12', no: 0, title: '名前を書いたプリン', jt: '名前を書いた<br>プリン', file: 'sounds/songs/rqs12.mp3', ill: 'zt6_purin', bpm: 75, area: 5,
     col: ["#fff3dc", "#f3cf8e", "#b9853a"], sabi: [16, 22],
-    notes: { easy: '4分と8分音符', normal: '8分いろいろ・裏拍・タイ', hard: '16分・付点・タイ・休符' },
+    notes: { easy: '2分と4分音符', normal: '4分と8分音符', hard: '16分・付点・タイ・休符' },
     bars: [0.527, 3.691, 6.864, 10.044, 13.23, 16.418, 19.602, 22.782, 25.955, 29.122, 32.279, 35.434, 38.59, 41.745, 44.911, 48.087, 51.283, 54.478, 57.674, 60.862, 64.053, 67.244, 70.436, 73.626, 76.816, 80.007, 83.202],
     charts: {
-      easy: 'cnt q4 p5 p6 p3 p9 p6 p9 p7 p8 p5 p8 p7 p1 p11 p2 p12 p8 p9 p8 p5 p12 p11 hn q1',
-      normal: 'cnt e3 d1 e1 p3 e5 d5 e9 t5 e1 d1 e4 u9 u5 u7 u6 e0 t1 e9 t3 d1 e7 u11 d3 q1',
+      easy: 'cnt g3 hn g3 wn hn g3 g5 wn g3 hn g3 wn hn g3 g5 wn g3 g5 g3 hn q4 g5 q4 q1',
+      normal: 'cnt q4 p5 p6 p3 p9 p6 p9 p7 p8 p5 p8 p7 p1 p11 p2 p12 p8 p9 p8 p5 p12 p11 hn q1',
       hard: 'cnt d2 s9 s1 p3 h8 h9 d6 h13 h3 d5 h24 h23 s10 s6 s3 s14 h20 h21 h10 h11 h2 h7 d3 q1',
     } },
   // 版47：バラード「好きと言えずに豆知識 夜」（Suno・ピアノと打ち込み）。75で一定・まっすぐ（ハイハットは16分）。
   //   前奏0〜3／Aメロ4〜7／Aメロ2 8〜11／Bメロ12〜15／サビ16〜21／22のばし／23は止まるすき間（歌だけ）。24小節目から間奏
   { id: 'rqs13', no: 0, title: '好きと言えずに豆知識', jt: '好きと<br>言えずに<br>豆知識', file: 'sounds/songs/rqs13.mp3', ill: 'zt6_mamechishiki', bpm: 75, area: 6,
     col: ["#ddf7f3", "#8fdcd0", "#2f9e93"], sabi: [16, 22],
-    notes: { easy: '4分と8分音符', normal: '8分いろいろ・裏拍・タイ', hard: '16分・付点・タイ・休符' },
+    notes: { easy: '2分と4分音符', normal: '4分と8分音符', hard: '16分・付点・タイ・休符' },
     bars: [0.082, 3.271, 6.464, 9.662, 12.863, 16.062, 19.256, 22.455, 25.658, 28.86, 32.06, 35.26, 38.463, 41.664, 44.866, 48.066, 51.265, 54.458, 57.657, 60.854, 64.06, 67.26, 70.459, 73.658, 76.86, 80.062, 83.278],
     charts: {
-      easy: 'cnt hn q4 p8 p12 p4 p10 p4 p6 p2 p10 p4 p7 p11 p8 p11 p12 p9 p8 p9 p5 p12 p8 hn q1',
-      normal: 'cnt hn e3 e1 e0 u3 u9 u12 t7 u7 d8 u10 e9 e6 e8 e7 u2 d2 e5 d6 d1 t2 u13 d3 q1',
+      easy: 'cnt g3 hn g3 wn hn g3 g5 wn g3 hn g3 wn hn g3 g5 wn g3 g5 g3 hn q4 g5 q4 q1',
+      normal: 'cnt hn q4 p8 p12 p4 p10 p4 p6 p2 p10 p4 p7 p11 p8 p11 p12 p9 p8 p9 p5 p12 p8 hn q1',
       hard: 'cnt hn s9 s8 s0 h26 h12 h22 h23 s13 h18 h19 h13 s11 s7 s2 s12 h6 h7 h25 h21 h14 h15 d3 q1',
     } },
   { id: 'rqs04', no: 4, title: 'いま見てる太陽は8分前の太陽', jt: 'いま見てる<br>太陽は<br>8分前の太陽', file: 'sounds/songs/rqs04.mp3', bpm: 106.5, area: 3,
     col: ['#efe9ff', '#c4b5fd', '#7c6ae6'], icon: 'sun', char: 'char2_taiyou', ill: 'zt5_taiyou', sabi: [26, 37],
-    notes: { easy: '4分と8分音符', normal: '8分いろいろ・裏拍・タイ', hard: '付点・タイ・休符・16分も少し' },
+    notes: { easy: '2分音符が中心', normal: '4分と8分音符', hard: '付点・タイ・休符・16分も少し' },
     bars: [0.954, 3.208, 5.466, 7.727, 9.988, 12.247, 14.511, 16.776, 19.044, 21.309, 23.575, 25.838, 28.1, 30.361, 32.621, 34.879, 37.134, 39.386, 41.645, 43.907, 46.17, 48.425, 50.684, 52.943, 55.205, 57.464, 59.72, 61.976, 64.229, 66.484, 68.738, 70.993, 73.248, 75.502, 77.749, 79.999, 82.249, 84.504, 86.758, 89.011, 91.266],
     charts: { // 版25：歌の出だし・キメに合わせて組んだ。25小節目は曲が止まるブレイク（q1）
-      easy: 'cnt p5 p4 p8 p10 p12 q4 p5 p2 p8 p12 p11 p3 q4 p12 p8 p2 p10 p4 p2 p5 p8 p9 p12 p8 p10 q1 p5 p4 p8 p1 hn p3 p11 p6 p5 p4 hn p8',
-      normal: 'cnt d13 u9 e7 p10 e0 q4 e3 p2 e2 e4 e5 e7 t7 t3 e3 u8 u7 u9 u12 e9 e0 p9 e1 e4 u7 q1 e6 e8 t6 u2 d11 t8 p11 d6 e6 e8 d3 u7',
+      easy: 'cnt hn wn hn hn hn wn hn g3 hn wn hn hn hn wn hn g3 hn wn hn hn hn wn hn g3 hn q1 hn g3 hn g3 g5 g3 g5 wn hn g3 hn wn',
+      normal: 'cnt p5 p4 p8 p10 p12 q4 p5 p2 p8 p12 p11 p3 q4 p12 p8 p2 p10 p4 p2 p5 p8 p9 p12 p8 p10 q1 p5 p4 p8 p1 hn p3 p11 p6 p5 p4 hn p8',
       hard: 'cnt h16 t7 h21 t9 s11 u6 d2 p2 s6 t2 u4 d12 t7 t3 d2 t8 t6 u9 u12 s4 s2 p9 s5 t6 t9 q1 d9 d7 u7 u2 d11 t8 u13 d6 d9 d7 d3 u7',
     } },
   { id: 'rqs07', no: 7, title: 'タコには心臓が3つある', jt: 'タコには<br>心臓が<br>3つある', file: 'sounds/songs/rqs07.mp3', bpm: 112.5, area: 6,
     col: ['#f5ebdf', '#dcb995', '#9a6a3c'], icon: 'octopus', char: 'char2_tako', ill: 'zt5_tako', sabi: [29, 40],
-    notes: { easy: '4分と8分音符', normal: '8分いろいろ・裏拍・タイ', hard: '休符・タイ・付点・16分も少し' },
+    notes: { easy: '2分音符が中心', normal: '4分と8分音符', hard: '休符・タイ・付点・16分も少し' },
     bars: [0.234, 2.375, 4.513, 6.648, 8.779, 10.908, 13.038, 15.171, 17.305, 19.439, 21.571, 23.704, 25.839, 27.974, 30.111, 32.24, 34.376, 36.508, 38.643, 40.776, 42.909, 45.039, 47.173, 49.306, 51.445, 53.579, 55.713, 57.843, 59.974, 62.106, 64.236, 66.368, 68.499, 70.633, 72.769, 74.905, 77.037, 79.171, 81.302, 83.436, 85.568, 87.703, 89.839, 91.973],
     charts: { // 版29：テンポ112.5（揺れなし）。むずかしいは16分を少しだけ。サビの最後2行は止めてキメ
-      easy: 'cnt p4 p1 p4 p1 q4 p2 p5 p8 p6 p12 p3 q4 p7 p2 p5 p9 p6 p12 p3 p11 hn p8 p6 p12 p5 p9 p3 q4 p4 p2 p5 p8 p6 p12 p9 p8 p7 p2 p2 q4 p1',
-      normal: 'cnt u2 u4 u8 u4 u7 u9 t1 e2 d7 e7 u3 e5 d3 u9 t2 e1 d10 u7 e9 u12 d1 e3 u5 t3 e8 u6 t4 q4 p4 u9 t1 e2 d7 u4 t2 e7 d3 u9 p2 q4 p1',
+      easy: 'cnt wn hn g3 hn wn hn hn hn wn hn g3 hn wn hn hn hn wn hn g3 hn wn hn hn hn wn hn g3 hn wn hn g3 hn g3 g5 g3 g5 wn hn g3 hn wn',
+      normal: 'cnt p4 p1 p4 p1 q4 p2 p5 p8 p6 p12 p3 q4 p7 p2 p5 p9 p6 p12 p3 p11 hn p8 p6 p12 p5 p9 p3 q4 p4 p2 p5 p8 p6 p12 p9 p8 p7 p2 p2 q4 p1',
       hard: 'cnt s10 u4 s10 u11 u7 h26 t3 d12 t7 u13 d8 d6 d3 h26 t6 d2 t5 u12 d10 h22 d1 t2 d13 u3 t4 d12 t9 q4 p4 h26 t3 d2 t7 h20 t8 u12 d3 h26 p2 q4 p1',
     } },
   { id: 'rqs06', no: 6, title: '練習してないままレッスンの日', jt: '練習して<br>ないまま<br>レッスンの日', file: 'sounds/songs/rqs06.mp3', bpm: 146.6, area: 5,
     col: ['#e6f6ea', '#a6dcb4', '#3f9e63'], icon: 'guitar', char: 'char2_renshuu', ill: 'zt5_renshuu', sabi: [28, 39],
-    notes: { easy: '4分と8分音符', normal: '8分いろいろ・裏拍・タイ', hard: '休符・タイ・付点・裏拍' },
+    notes: { easy: '2分音符が中心', normal: '4分と8分音符', hard: '休符・タイ・付点・裏拍' },
     bars: [1.346, 2.976, 4.605, 6.237, 7.875, 9.515, 11.156, 12.796, 14.436, 16.078, 17.721, 19.364, 21.008, 22.651, 24.291, 25.933, 27.574, 29.216, 30.853, 32.491, 34.13, 35.769, 37.405, 39.043, 40.679, 42.317, 43.957, 45.596, 47.233, 48.87, 50.507, 52.144, 53.782, 55.417, 57.051, 58.684, 60.32, 61.953, 63.586, 65.216, 66.847, 68.478, 70.112, 71.745],
     charts: { // 版26：テンポ146.6（倍テン）。むずかしいも16分なし
-      easy: 'cnt p10 p9 p3 p8 p8 p6 p8 p10 p8 p5 p12 p3 p8 p6 p8 p12 p8 p5 p12 p9 p1 p10 p5 q4 p8 p3 p12 p10 p8 p6 p12 p7 p9 p3 p11 p6 p8 p6 p12 p10 wn',
-      normal: 'cnt u7 e5 t9 e0 e3 d1 e3 t9 e3 d2 u9 t1 e3 d11 e3 u2 e1 d2 u9 t4 t7 u10 u6 e2 e0 d7 u3 e1 d7 e4 t1 u12 d13 u7 u9 u13 d7 e4 t8 e5 wn',
+      easy: 'cnt hn hn hn wn hn wn hn wn hn hn hn wn hn wn hn wn hn hn hn wn hn wn hn wn hn hn hn wn hn hn g3 wn hn hn g5 wn hn hn g3 wn wn',
+      normal: 'cnt p10 p9 p3 p8 p8 p6 p8 p10 p8 p5 p12 p3 p8 p6 p8 p12 p8 p5 p12 p9 p1 p10 p5 q4 p8 p3 p12 p10 p8 p6 p12 p7 p9 p3 p11 p6 p8 p6 p12 p10 wn',
       hard: 'cnt t6 d6 t9 u7 u5 t5 u5 t9 d10 d13 d8 t1 u5 d11 d10 u2 u11 t5 d8 t4 t7 u10 u6 t3 t2 d7 u3 d6 d7 u4 t1 u12 d13 t6 d8 u13 d7 u4 t8 d6 wn',
     } },
   { id: 'rqs02', no: 2, title: 'ポイントカードはお持ちですか', jt: 'ポイント<br>カードは<br>お持ちですか', file: 'sounds/songs/rqs02.mp3', bpm: 152, area: 1,
     col: ['#e3f7f7', '#9be0de', '#2fa3a0'], icon: 'card', char: 'char2_point_v2', ill: 'zt5_point', sabi: [28, 39],
-    notes: { easy: '4分と8分音符', normal: '8分いろいろ・裏拍・タイ', hard: '休符・タイ・付点・裏拍' },
+    notes: { easy: '2分音符が中心', normal: '4分と8分音符', hard: '休符・タイ・付点・裏拍' },
     bars: [0.593, 2.184, 3.781, 5.376, 6.967, 8.553, 10.14, 11.726, 13.312, 14.894, 16.474, 18.057, 19.641, 21.23, 22.814, 24.396, 25.98, 27.564, 29.147, 30.726, 32.303, 33.879, 35.456, 37.033, 38.612, 40.188, 41.77, 43.352, 44.932, 46.511, 48.091, 49.675, 51.254, 52.832, 54.408, 55.985, 57.561, 59.139, 60.713, 62.291, 63.868, 65.45, 67.033],
     charts: { // 版27：テンポ152（倍テン）。むずかしいも16分なし。決めぜりふの所は毎回同じ型
-      easy: 'cnt p4 p1 p3 p8 p12 p5 p12 p10 p8 p7 p11 p4 p12 p5 p8 p6 p8 p7 q4 p5 p12 p10 q4 p8 p12 p3 p6 p10 p8 p7 p11 p12 p9 p8 p12 p2 p8 p7 q4 p7',
-      normal: 'cnt d8 d11 d5 u7 e1 d1 u6 p10 e3 t5 d10 u8 e2 u3 e4 d3 e3 t5 u6 e9 e5 t9 u1 u7 e2 d3 d7 e8 e3 t5 u3 u7 u12 e5 e1 t7 e3 t5 u9 p7',
+      easy: 'cnt hn hn hn wn hn wn hn wn hn hn hn wn hn wn hn wn hn hn hn wn hn wn hn wn hn hn hn wn hn hn g3 wn hn hn g5 wn hn hn g3 wn',
+      normal: 'cnt p4 p1 p3 p8 p12 p5 p12 p10 p8 p7 p11 p4 p12 p5 p8 p6 p8 p7 q4 p5 p12 p10 q4 p8 p12 p3 p6 p10 p8 p7 p11 p12 p9 p8 p12 p2 p8 p7 q4 p7',
       hard: 'cnt d8 d11 u5 u7 t2 d13 u6 t9 t3 d5 d10 u8 t1 u3 d6 d3 t3 d5 u6 t4 d12 t9 u1 u7 d6 d3 d7 u4 t3 d5 u3 t6 u12 d2 t2 t7 t3 d5 u9 p7',
     } },
   { id: 'rqs03', no: 3, title: 'Fコードが鳴ったら世界征服', jt: 'Fコードが<br>鳴ったら<br>世界征服', file: 'sounds/songs/rqs03.mp3', bpm: 155, area: 2,
     col: ['#e6e8f4', '#aab2d8', '#46508f'], icon: 'fchord', char: 'char2_fcode', ill: 'zt5_fcode', sabi: [33, 47],
-    notes: { easy: '4分と8分音符', normal: '8分いろいろ・裏拍・タイ', hard: '休符・タイ・付点・裏拍' },
+    notes: { easy: '2分音符が中心', normal: '4分と8分音符', hard: '休符・タイ・付点・裏拍' },
     bars: [0.412, 1.964, 3.513, 5.061, 6.607, 8.154, 9.702, 11.25, 12.799, 14.347, 15.895, 17.443, 18.988, 20.535, 22.084, 23.634, 25.182, 26.731, 28.277, 29.826, 31.374, 32.924, 34.472, 36.02, 37.569, 39.118, 40.664, 42.213, 43.761, 45.31, 46.859, 48.407, 49.952, 51.5, 53.049, 54.599, 56.146, 57.694, 59.243, 60.792, 62.338, 63.884, 65.431, 66.979, 68.523, 70.072, 71.621, 73.17, 74.717, 76.264, 77.811],
     charts: { // 版28：テンポ155（倍テン）。むずかしいも16分なし。サビ頭（33小節目）の大きな打撃から同じ型
-      easy: 'cnt p6 q4 p3 q4 p1 p5 p1 p7 p8 p5 p12 p6 p9 p3 p11 p7 p8 p5 p10 p6 p12 p3 p9 hn p5 p8 p9 p6 p12 p8 p11 p7 p1 p9 p6 p9 p12 p8 p3 p12 p7 p9 p6 p10 hn p8 p6 wn',
-      normal: 'cnt e9 q4 u11 e3 u10 e1 u10 t4 e3 t1 u9 e9 e2 d7 u3 t7 e3 t1 u7 e8 e5 d10 u12 d3 t3 u4 e1 d7 u6 t2 e7 d1 d10 t3 d7 t3 u4 e2 u9 e7 t4 t3 d7 u7 d3 e1 e9 wn',
+      easy: 'cnt wn hn wn hn wn hn hn hn wn hn wn hn wn hn hn hn wn hn wn hn wn hn hn hn wn hn wn hn wn hn hn hn wn hn hn g3 wn hn hn g5 wn hn hn g3 wn hn hn wn',
+      normal: 'cnt p6 q4 p3 q4 p1 p5 p1 p7 p8 p5 p12 p6 p9 p3 p11 p7 p8 p5 p10 p6 p12 p3 p9 hn p5 p8 p9 p6 p12 p8 p11 p7 p1 p9 p6 p9 p12 p8 p3 p12 p7 p9 p6 p10 hn p8 p6 wn',
       hard: 'cnt d7 u1 u11 d13 u2 d11 u8 t9 t3 d5 u12 t4 d12 t8 u13 t7 t3 d5 t6 d10 d6 u5 t9 d3 d2 u4 t2 d7 d12 t1 u3 d1 d10 t3 d8 t3 t1 d6 u9 u12 t4 t3 d8 t6 d3 d12 t4 wn',
     } },
 ];
@@ -4106,6 +4130,14 @@ const SONG_ICONS = {
 };
 const SONGBUF = {}, songLoading = {};
 function songSave() { if (!SAVE.songs || typeof SAVE.songs !== 'object') SAVE.songs = {}; return SAVE.songs; }
+// 版74：前の「やさしい」の記録は、同じ譜面になった「ふつう」へ移す（達成率は、前の「ふつう」とよい方を残す）。新しい「やさしい」は記録なしから
+if (SAVE.songV !== 2) {
+  const A = songSave();
+  for (const id in A) { if ((SONGS.find(d => d.id === id) || {}).keep) continue; const e = A[id] && A[id].easy, n = A[id] && A[id].normal; if (!e && !n) continue;
+    A[id].normal = { best: Math.max(e ? e.best : 0, n ? n.best : 0), sc: Math.max(e ? e.sc : 0, n ? n.sc : 0), plays: (e && e.plays || 0) + (n && n.plays || 0), score: e && e.score || 0 };
+    delete A[id].easy; }
+  SAVE.songV = 2; persist();
+}
 function songRec(id, diff) { const S = songSave(); return (S[id] && S[id][diff]) || null; }
 function jacketHtml(def, cls) {
   if (def.ill) // 版41：ずとまよ風の絵をジャケットいっぱいに（番号だけ載せる）
@@ -4127,7 +4159,7 @@ function songDiffOpen(d) {
 // 版52：ランクB（70%）に下げた（杉山さん 12-20「Aはかなり大変。やさしいもふつうもBで次を開けていい」）
 const SONG_PREV = { normal: 'easy', hard: 'normal' }, SONG_KEY_RATE = 70;
 function songDiffOpenFor(id, d) {
-  if (songDiffOpen(d)) return true;
+  if (songDiffOpen(d) || songRec(id, d)) return true; // 版74：一度遊んだ難しさは開いたまま
   const r = SONG_PREV[d] && songRec(id, SONG_PREV[d]);
   return !!(r && r.best >= SONG_KEY_RATE);
 }
@@ -4288,11 +4320,11 @@ function endSong() {
   all[S.def.id][S.diff] = { best: Math.max(rate, prev ? prev.best : 0), sc: Math.max(sc, prev ? prev.sc : 0), plays: (prev && prev.plays || 0) + 1, score: Math.max(S.score, prevScore) };
   const full = st.m + st.x === 0 && total > 0, perfect = full && st.g === 0;
   const bonus = perfect ? 60 : full ? 30 : 0;
-  const gain = st.p * 3 + st.g + bonus; // 曲は長い（ふつうで約200打）ので、1打あたりはバトルより少なめ（1曲でレベルが上がりすぎないように）
+  const hx = S.diff === 'easy' && !S.def.keep ? 3 : 1, gain = (st.p * 3 + st.g) * hx + bonus; // 版74：新しい「やさしい」は打数が少ないので、1打あたりを3倍に（前と同じくらいもらえるように）。 // 曲は長い（ふつうで約200打）ので、1打あたりはバトルより少なめ（1曲でレベルが上がりすぎないように）
   const opened = !wasOpen && songDiffOpenFor(S.def.id, nextD) ? nextD : null;
   const info = { opened, sc, acc, rate, isNew, prevBest: prev ? prev.best : null, full, perfect, bonus, exp: { gain, before: SAVE.exp || 0 }, score: S.score, hi: prev && S.score > prevScore, prevScore, rank };
   dayUpdate(st.p + st.g);
-  SAVE.exp = info.exp.before + gain; info.exp.after = SAVE.exp;
+  SAVE.exp = info.exp.before + gain; info.exp.after = SAVE.exp; info.lvGear = grantGearLv(); // 版74
   persist();
   fxKO(sc >= 2 ? '演奏クリア！' : 'おしまい！');
   setTimeout(() => { if (B === b) showSongResult(info); }, 1200);
@@ -4310,7 +4342,7 @@ function showSongResult(info) {
   h += jacketHtml(def, 'small');
   h += `<div class="song-rank r${info.rank}"><span>ランク</span><b>${info.rank}</b></div>`;
   h += `<p class="song-score">SCORE <b>${info.score.toLocaleString()}</b>${info.hi ? '<span class="newrec">ハイスコア！</span>' : info.prevScore ? `（ハイスコア ${info.prevScore.toLocaleString()}）` : ''}</p>`;
-  { const gb = songBonusOf(b.ms || BASE_STATS); if (gb) h += `<p class="song-gb">装備ボーナス <b>+${gb}%</b>（こうげき ${b.ms.atk}）</p>`; }
+  { const gb = songBonusOf(b.ms || BASE_STATS); if (gb) h += `<p class="song-gb">装備ボーナス <b>+${gb}%</b></p>`; }
   h += starsHtml(info.sc, true);
   h += `<p class="song-rate">達成率<b>${info.rate}%</b>${info.isNew && info.prevBest !== null ? '<span class="newrec">ベスト更新！</span>' : ''}${!info.isNew ? `（ベスト ${info.prevBest}%）` : ''}</p>`;
   h += `<div class="statline"><span>◎ <b>${st.p}</b></span><span>○ <b>${st.g}</b></span><span>× <b>${st.m + st.x}</b></span><span>最大コンボ <b>${st.maxCombo}</b></span></div>`;
