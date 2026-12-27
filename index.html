@@ -1,5 +1,5 @@
 <title>リズムトレクエスト</title>
-<meta name="rq-version" content="ポップ版78">
+<meta name="rq-version" content="ポップ版79">
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子・3連符まで、11のエリアを旅する。いちばん奥には裏ボスも。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2213,10 +2213,10 @@ const MONSTERS = [
     say: { appear: 'ようこそ、舞踏会へ。わたくしのワルツ、ついてこられるかしら？', lose: 'すてきなステップでしたわ。また踊ってくださる？（くるりと回って去っていった）', win: 'あら、足を踏まれてしまいましたわ' } },
   { id: 'kanranshaking', area: 4, name: 'カンランシャキング', bpm: 86, mode: 'rush', kill: 10, boss: true,
     moves: ['w2', 'w4', 'w5', 'w7', 'w6', 'w9', 'w10', 'w11', 'w12', 'v13', 'v14', 'v16', 'v17', 'v20', 'v21'],
-    skill: 'お手本なし', skillText: 'お手本なし。1小節ごとにリズムが変わり、4拍子と3拍子が入れかわる（どちらもハネる）。「つぎ ▶」の段で、拍の数も先読みしよう！',
+    meters: [4, 3], skill: 'お手本なし', skillText: 'お手本なし。前半は4拍子、HPが半分をきると後半は3拍子（どちらもハネる）。変わるところで「1・2・3」のカウントが入るよ。',
     flavor: 'エリア5のボス。観覧車の体をゆらして、園じゅうの乗り物をハネるリズムで回している。',
     teach: 'エリア5の総まとめ（初見）',
-    say: { appear: 'ようこそ、わが遊園地へ！ 4つで回るか、3つで回るか……見きわめてみよ！', lose: '見事！ 今日からおまえのリズムで、観覧車を回そう', win: 'ハッハッハ！ 回る数をまちがえたな。また遊びにまいれ' } },
+    say: { appear: 'ようこそ、わが遊園地へ！ はじめは4つ、あとは3つで回るぞ。ついてまいれ！', lose: '見事！ 今日からおまえのリズムで、観覧車を回そう', win: 'ハッハッハ！ 回る数をまちがえたな。また遊びにまいれ' } },
   // ---- エリア6「16分音符」（版65：もとのエリア5）（ステージ6：16分音符 入門）。ハードは+10 ----
   { id: 'zenmainezumi', area: 5, name: 'ゼンマイネズミ', bpm: 60, mode: 'call', kill: 4, hardUp: 10,
     moves: ['s0', 's2', 's1'], // 16分4つ → 16分2つ＋8分 → 8分＋16分2つ（16分の教え方の定番の順）
@@ -3451,10 +3451,11 @@ function startBattle(i, opts) {
     over: false, cycle: 0, demoed: new Set(), lastPat: null, timer: 0, visK: -1,
     test: isTest ? { seq: sight ? [] : TEST_SEQ, pass: {}, score: {} } : null, sight: null,
   };
+  B.meter = m.meters && B.mode === 'rush' ? m.meters[0] : 0; // 版79：前半と後半で拍子が変わる相手
   if (sight) sightInit();
   // 伴奏（バンド）の入口。0小節目のカウントは、最初に叩く譜面の拍の数（3拍子／4拍子）とハネ具合に合わせる
   B.band = makeBand(c, postOut); B.X = { c, out: B.band, style: bandStyle(m.area) }; B.bar = {}; B.nori = false;
-  const firstPat = isTest ? null : B.mode === 'rush' ? (B.preset = m.gen ? mazeNext(B) : B.moves[Math.floor(Math.random() * B.moves.length)]) : B.moves[0];
+  const firstPat = isTest ? null : B.mode === 'rush' ? (B.preset = m.gen ? mazeNext(B) : (a => a[Math.floor(Math.random() * a.length)])(meterMoves(B))) : B.moves[0];
   B.countBeats = firstPat ? beatsOf(firstPat) : 4; B.countSwing = !!(firstPat && PAT[firstPat].swing); B.countTri = !!(firstPat && PAT[firstPat].tri); // 版75：3連符の相手は、カウントのシェイカーも3つ刻み
   // 画面
   show('battle');
@@ -3514,12 +3515,15 @@ function startBattle(i, opts) {
   requestAnimationFrame(frame);
 }
 
+const meterMoves = b => b.meter ? b.moves.filter(x => beatsOf(x) === b.meter) : b.moves; // 版79：いまの拍子のリズムだけ
 function planMeasure(k) {
   if (B.song) return planSongMeasure(k);
   const m = B.mon, prev = B.measures[k - 1];
   const start = k === 0 ? B.t0 : prev.start + prev.len;
   let role = 'count', pat = null, bpm = B.curBpm;
-  if (k > 0) {
+  const turn = k > 1 && B.meter && B.meter !== m.meters[1] && B.hp <= B.hpMax / 2; // 版79：後半の拍子へ。1小節カウントしてから
+  if (turn) { B.meter = m.meters[1]; B.bag = null; }
+  else if (k > 0) {
     if (B.mode === 'call') {
       if (prev.role === 'demo') { role = 'play'; pat = prev.pat; }
       else { role = 'demo'; pat = B.moves[B.cycle++ % B.moves.length]; }
@@ -3538,7 +3542,7 @@ function planMeasure(k) {
       let c = B.preset; B.preset = null; // 1小節目はカウントの拍の数を合わせるため、先に決めてある
       if (!c && m.gen) c = mazeNext(B); // 版78
       if (!c && isBig(m)) { // 版75：ボスは、全部のリズムがひと回りするまで同じものを出さない（かたよって「付点が出てこない」ことを減らす）
-        if (!B.bag || !B.bag.length) { B.bag = B.moves.filter(x => x !== B.lastPat); for (let i = B.bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [B.bag[i], B.bag[j]] = [B.bag[j], B.bag[i]]; } }
+        if (!B.bag || !B.bag.length) { B.bag = meterMoves(B).filter(x => x !== B.lastPat); for (let i = B.bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [B.bag[i], B.bag[j]] = [B.bag[j], B.bag[i]]; } }
         c = B.bag.pop();
       }
       if (!c) do { c = B.moves[Math.floor(Math.random() * B.moves.length)]; } while (c === B.lastPat && B.moves.length > 1);
@@ -3549,11 +3553,12 @@ function planMeasure(k) {
     if (m.accel && !B.test && !B.read && newCycle) { if (B.accelN++ > 0) B.curBpm = Math.min(B.bpm + ACCEL_MAX, B.curBpm + ACCEL_STEP); bpm = B.curBpm; }
   }
   // カウント・読む小節は8分刻み（クリックは拍ごとなので同じ）。0小節目のカウントは、最初に叩く譜面と同じ拍の数・ハネ具合
-  const beats = pat ? beatsOf(pat) : k === 0 ? (B.countBeats || 4) : 4;
+  const beats = pat ? beatsOf(pat) : turn ? B.meter : k === 0 ? (B.countBeats || 4) : 4;
   const div = pat ? divOf(pat) : k === 0 && B.countTri ? 3 : 2, n = div * beats, beat = 60 / bpm, sd = beat / div;
-  const swing = (pat ? PAT[pat].swing : k === 0 && B.countSwing) ? SWING : 0;
+  const swing = (pat ? PAT[pat].swing : (k === 0 || turn) && B.countSwing) ? SWING : 0;
   const types = pat ? [...PAT[pat].yomi].map(ch => YOMI_TYPE[ch]) : new Array(n).fill('none');
   const M = { k, role, pat, start, div, beats, n, sd, beat, len: beats * beat, swing, bpm, types, nHits: types.filter(t => t === 'hit').length, good: 0, extra: 0, miss: 0 };
+  if (turn) M.turn = B.meter;
   M.chord = k === 0 ? null : bandChord(M); // 伴奏の和音（0小節目のカウントは、スティックとシェイカーだけ）
   if (M.chord) M.next = bandPeek(M); // 版40：つぎの和音（ベースが4拍目の裏で次へつなぐ）
   if (B.test && k > 0) { const it = B.test.seq[k - 1]; M.lv = it ? it.lv : 0; M.isRead = !!(it && 'read' in it); M.readPat = it && it.read || null; M.judgeLv = it && it.judge || 0; if (B.sight) M.isRead = k % 2 === 1; }
@@ -3637,6 +3642,7 @@ function onMeasureVisual(k) {
   const M = B.measures[k];
   if (M.role === 'end') { putStaff(0, null, k, 'empty'); putStaff(1, null, k, 'empty'); setTurn('end', 0, M); return; }
   if (M.role === 'count') {
+    if (M.turn) { const j = 1 - B.curSt, N = B.measures[k + 1]; putStaff(1 - j, null, k, 'empty'); putStaff(j, N && N.pat, k + 1, 'now'); judgeMsg(''); document.querySelectorAll('.combo-pop').forEach(e => e.remove()); fxAdd('combo-pop tempo-pop', `ここから${M.turn}拍子<small>1・2・3で数えよう</small>`); } // 版79
     // 腕試しの「読む小節」：つぎに叩く譜面を、1小節まるごと大きく見せておく（判定待ちのあいだは出さない）
     if (B.test && M.isRead) {
       const wait = B.test.pending && B.test.pending.k === k;
@@ -3650,7 +3656,7 @@ function onMeasureVisual(k) {
   if (B.two) {
     const N = B.measures[k + 1];
     const show = !!(N && N.role === 'play' && !(M.role === 'demo' && N.pat === M.pat)); // お手本→まね（同じ譜面）は先読みいらない
-    putStaff(1 - i, show ? N.pat : null, k + 1, show ? 'next' : 'empty', !show && N && N.role === 'demo' ? 'つぎは お手本' : '');
+    putStaff(1 - i, show ? N.pat : null, k + 1, show ? 'next' : 'empty', !show && N && N.role === 'demo' ? 'つぎは お手本' : N && N.turn ? `つぎから ${N.turn}拍子` : '');
   }
   putStaff(i, M.pat, k, 'now');
   setTurn(M.role, 0, M);
@@ -3697,7 +3703,7 @@ function setTurn(role, beat, M) {
   if (role === 'count') {
     B.turnBeat = beat;
     const P = B.test && B.test.pending;
-    const label = B.sight && M && M.isRead ? (M.readPat ? `${(M.k + 1) / 2}問目　読んで…` : '判定中…') : !B.test || !M || !M.isRead ? 'よーい'
+    const label = B.sight && M && M.isRead ? (M.readPat ? `${(M.k + 1) / 2}問目　読んで…` : '判定中…') : M && M.turn ? `ここから${M.turn}拍子` : !B.test || !M || !M.isRead ? 'よーい'
       : P && P.k === M.k ? '判定中…'
       : M.readPat ? `レベル${M.lv}　読んで…` : 'おしまい';
     const nb = M && M.beats || 4;
@@ -3813,7 +3819,7 @@ const COMBO_TIERS = { 5: 'いい調子！', 10: 'ノッてきた！', 20: 'す�
 const NORI_AT = 10;
 function fxCombo(n) {
   if (!COMBO_TIERS[n]) return;
-  fxAdd('combo-pop', `${n} COMBO<small>${n === NORI_AT && bandOn() ? 'ノリノリタイム！ タンバリンが入った' : COMBO_TIERS[n]}</small>`);
+  if (!document.querySelector('.tempo-pop')) fxAdd('combo-pop', `${n} COMBO<small>${n === NORI_AT && bandOn() ? 'ノリノリタイム！ タンバリンが入った' : COMBO_TIERS[n]}</small>`);
 }
 function fxShatter(big) {
   const [cx, cy] = monCenter(0), cols = ['#fff3c4', '#ffd24d', '#ffffff', '#9fd8ff', '#ff9a3c', '#5fe0c4'];
@@ -4557,6 +4563,8 @@ function renderSongEntry() {
   const nd = songNewDiffs();
   el.innerHTML = `${nd.length ? `<span class="se-new">NEW「${nd.map(songDiffName).join('」「')}」</span>` : ''}<span class="se-faces">${faces}</span><span class="se-text"><b>♪ 曲で演奏</b><span><span class="nb">全${ready.length}曲</span>・<span class="nb">歌に合わせて叩こう</span></span></span><span class="se-go" aria-hidden="true">▶</span>`;
 }
+// 版79：曲えらびにもどったら、いま遊んだ曲の所を画面のまん中に出す
+function showSongs(id) { show('songs'); const c = id && document.querySelector(`#song-list [data-card="${id}"]`); if (c) c.scrollIntoView({ block: 'center' }); }
 function renderSongs() {
   setArea(0);
   { const bk = $('songs-back'); const t = songsFrom === 'title'; bk.dataset.go = t ? 'title' : 'map'; bk.textContent = t ? '◀ タイトル' : '◀ 地図'; }
@@ -4564,7 +4572,7 @@ function renderSongs() {
     el.hidden = !nd.length; el.textContent = nd.length ? `NEW　難しさ「${nd.map(songDiffName).join('」「')}」が開きました！` : '';
     if (nd.length) { SAVE.songSeen = SAVE.songSeen || {}; nd.forEach(d => { SAVE.songSeen[d] = true; }); persist(); } }
   const ready = SONGS.filter(s => s.file), soon = SONGS.filter(s => !s.file);
-  let h = ready.map(def => `<div class="song-card frame">${jacketHtml(def)}<div><p class="sc-no">No.${def.no}・テンポ${Math.round(def.bpm)}</p><b class="sc-title">${def.title}</b>
+  let h = ready.map(def => `<div class="song-card frame" data-card="${def.id}">${jacketHtml(def)}<div><p class="sc-no">No.${def.no}・テンポ${Math.round(def.bpm)}</p><b class="sc-title">${def.title}</b>
     <div class="sc-diffs">${SONG_DIFFS.map(d => {
       if (!songDiffOpenFor(def.id, d.id)) return `<button class="btn locked" type="button" aria-disabled="true" data-lock="${d.id}"><span>${d.name}<small>${LOCK}${songLockText(d.id)}</small></span></button>`;
       const r = songRec(def.id, d.id);
@@ -4960,7 +4968,7 @@ $('result').addEventListener('click', e => {
   const btn = e.target.closest('[data-act]'); if (!btn || !B) return;
   const act = btn.dataset.act, i = B.i;
   if (act === 'song-retry') { startSong(B.song.def.id, B.song.diff); return; }
-  if (act === 'song-list') { show('songs'); return; }
+  if (act === 'song-list') { showSongs(B.song && B.song.def.id); return; }
   if (act === 'song-back') { show(songsFrom === 'title' ? 'title' : 'map'); return; }
   if (act === 'song-open') { songsFrom = 'map'; show('songs'); return; }
   if (act === 'song-up') { btn.disabled = true; startSong(B.song.def.id, btn.dataset.diff); return; }
@@ -5014,7 +5022,7 @@ window.addEventListener('keydown', e => {
   }
 }, true);
 window.addEventListener('keyup', e => { if (e.code === 'Space' || e.key === ' ') pad.classList.remove('down'); });
-$('btn-flee').addEventListener('click', () => { if (B && B.song) { stopBattle(); show('songs'); return; } const t = B && B.test, sg = B && B.sight; stopBattle(); if (sg) show('map'); else if (t) showSetup(2); else renderEncounter(curIndex); });
+$('btn-flee').addEventListener('click', () => { if (B && B.song) { const id = B.song.def.id; stopBattle(); showSongs(id); return; } const t = B && B.test, sg = B && B.sight; stopBattle(); if (sg) show('map'); else if (t) showSetup(2); else renderEncounter(curIndex); });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && B && !B.over && B.song) { stopBattle(); show('songs'); $('song-loading').textContent = '画面が切り替わったので、曲を止めました。'; }
   if (document.hidden && B && !B.over) { const t = B.test, sg = B.sight; stopBattle(); if (sg) show('map'); else if (t) showSetup(2); else renderEncounter(curIndex, '画面が切り替わったので、たたかいを中断しました。'); }
