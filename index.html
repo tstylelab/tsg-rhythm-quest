@@ -1,5 +1,5 @@
 <title>リズムトレクエスト</title>
-<meta name="rq-version" content="ポップ版80">
+<meta name="rq-version" content="ポップ版81">
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子・3連符まで、11のエリアを旅する。いちばん奥には裏ボスも。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1551,7 +1551,7 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
     </div>
     <div class="card" id="quiet-card">
       <h3>リズムに合わせて動く目印</h3>
-      <p>譜面の上を進む光・拍ごとに光る攻撃ボタン・拍に合わせて弾むモンスターのことです。Bluetoothイヤホンなどで音が遅れて届くと、これが音より先に動いて見えて、つられて早く叩いてしまいます。そのときは消して、音だけを聴いて叩いてください（判定は変わりません）。</p>
+      <p>譜面の上を進む光・拍ごとに光る攻撃ボタン・拍に合わせて弾むモンスターのことです。「音合わせ」で測った遅れに合わせて動きます。イヤホンを替えたら、音合わせをやり直してください。気になるときは消せます（判定は変わりません）。</p>
       <label class="check"><input type="checkbox" id="opt-quiet"> 動く目印を消す（音だけを聴いて叩く）</label>
     </div>
     <div class="card">
@@ -1664,7 +1664,7 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
         <p class="how-lead">気になるところを押すと、くわしく出ます。</p>
         <div class="how-faq">
           <details><summary>むずかしくて勝てない</summary><p>「ゆっくり練習」（テンポ−10）で慣れてから挑みましょう。図鑑に載るのは、基準のテンポで倒したときだけです。簡単すぎる・難しすぎると感じたら、設定の「レベルチェックをもう一度」で、いまの腕前に合ったエリアを開き直せます。</p></details>
-          <details><summary>◎が出にくい・イヤホンを替えた</summary><p>設定の「音合わせ」で、端末の音の遅れを測り直してください。Bluetoothイヤホンは音が遅れて聞こえるので、つけたまま測ります。譜面の上を進む光が音より先に動いて見えるときは、設定の「リズムに合わせて動く目印」で消せます。</p></details>
+          <details><summary>◎が出にくい・イヤホンを替えた</summary><p>設定の「音合わせ」で、端末の音の遅れを測り直してください。Bluetoothイヤホンは音が遅れて聞こえるので、つけたまま測ります。測ると、譜面の上を進む光も音に合います。</p></details>
           <details><summary>全画面で遊びたい・アプリにしたい</summary><p>トップの画面の上にある「全画面」か「アプリにする」を押してください。iPhone・iPadは「アプリにする」を押すと、手順が出ます。LINEなどの中で開いているときは、先にSafariやChromeで開き直します。</p></details>
           <details><summary>もっと強い相手と戦いたい</summary><p>地図のいちばん下のボスには、ほかのモンスターをとばして、いきなり挑めます。勝てばつぎのエリアが開きます。倒したモンスターには「ハード」（テンポ+20・16分のエリアは+10・お手本なし）も出ます。</p></details>
           <details><summary>「覚えたリズム」って？</summary><p>1小節をノーミスで叩けたリズムは「もう少し」、ちがう戦いでもう一度できたら「マスター」になります。結果の画面から、苦手なリズムだけをゆっくり練習することもできます。</p></details>
@@ -3383,6 +3383,11 @@ function tapOffset() {
   return outLat();
 }
 
+// 版81：画面の動き（譜面の光など）の遅れ。判定と同じ「測った値」に合わせる＝光が来たときが、叩くとき。測っていないときは端末の申告
+function visLat() { return Math.max(0, tapOffset()); }
+// いま耳に届いている所の時刻。音の時計は端末によって数十msずつ階段状に進むので、タップと同じ見積もり（evTime）を使う
+function visNow() { const c = ctx.currentTime, v = evTime(null); return (isFinite(v) ? Math.max(c, v) : c) - visLat(); }
+
 /* ========== バトル ========== */
 const LOOKAHEAD = 0.12;
 let B = null;
@@ -3513,7 +3518,7 @@ function startBattle(i, opts) {
   // メトロノームの振り子をテンポに合わせて動かし直す
   if (m.boss) {
     const pend = art.querySelector('.pend');
-    if (pend) { pend.style.animation = 'none'; setTimeout(() => { if (B && !B.over) { pend.style.animation = ''; } }, Math.max(0, (B.t0 - c.currentTime + outLat()) * 1000)); }
+    if (pend) { pend.style.animation = 'none'; setTimeout(() => { if (B && !B.over) { pend.style.animation = ''; } }, Math.max(0, (B.t0 - c.currentTime + visLat()) * 1000)); }
   }
   B.timer = setInterval(scheduler, 25);
   requestAnimationFrame(frame);
@@ -3603,7 +3608,7 @@ function frame() {
   scheduler(); // 版57：タイマーが端末に止められても、画面が動いているあいだは譜面の予定を積む
   clkSample(); // 版59：タップの時刻を見積もるための、音の時計の見本
   if (!B || B.over) return;
-  const vnow = ctx.currentTime - outLat();
+  const vnow = visNow(); // 版81
   while (B.vis.length && B.vis[0].time <= vnow) applyVisual(B.vis.shift());
   sweep();
   if (!B || B.over) return;
@@ -5531,16 +5536,14 @@ function calibCard(res) {
   const word = res.q === 'good' ? 'とてもそろっています' : res.q === 'ok' ? 'だいたいそろっています' : 'ばらつきがあります';
   const pos = d => 50 + Math.max(-1, Math.min(1, d / 0.1)) * 47;
   const dots = res.kept.map(x => `<i style="left:${pos(x - res.est).toFixed(1)}%"></i>`).join('');
-  let msg = estMs >= 20 ? `この端末では、音が約${estMs}ms遅れて聞こえていました。判定をそれに合わせました。`
+  let msg = estMs >= 20 ? `この端末では、音が約${estMs}ms遅れて聞こえていました。判定と、譜面の光をそれに合わせました。`
     : estMs <= -20 ? `音より約${-estMs}ms早めに叩いていました。判定をそれに合わせました。`
     : 'この端末の遅れはほとんどありませんでした。このまま遊べます。';
   if (res.q === 'rough') msg += ' 叩くタイミングがばらついたので、もう一度測ると、より正確になります。';
   // 版62：音が大きく遅れて届いている（端末の申告より、測った値がずっと大きい）＝Bluetoothイヤホンなどのとき、動く目印を消すか聞く
   const late = res.est >= 0.15 && res.est - outLat() >= 0.10;
   let quiet = '';
-  if (late && !SAVE.quietMotion) quiet = `<div class="cal-quiet"><p>🎧 音が約${estMs}ms遅れて届いています（Bluetoothイヤホンなどのとき）。このままだと、譜面の上を進む光や拍で光るボタンが音より先に動いて見えて、つられて早く叩いてしまいます。<b>動く目印を消して、音だけを聴いて叩きますか？</b>（判定は変わりません。設定でいつでももどせます）</p><div class="row"><button class="btn btn-primary" type="button" data-quiet="on">動く目印を消す</button><button class="btn" type="button" data-quiet="keep">このまま</button></div></div>`;
-  else if (late) quiet = '<div class="cal-quiet"><p>🎧 動く目印は消してあります（音だけを聴いて叩く設定）。イヤホンを外したら、設定の「リズムに合わせて動く目印」でもどせます。</p></div>';
-  else if (SAVE.quietMotion && res.est < 0.10) quiet = `<div class="cal-quiet"><p>音の遅れはほとんどありません。消してある動く目印（譜面の上を進む光など）を、もどしますか？</p><div class="row"><button class="btn btn-primary" type="button" data-quiet="off">動く目印をもどす</button><button class="btn" type="button" data-quiet="keep">このまま</button></div></div>`;
+  if (SAVE.quietMotion) quiet = `<div class="cal-quiet"><p>譜面の上を進む光も、測った遅れに合わせて動くようになりました。消してある動く目印を、もどしますか？</p><div class="row"><button class="btn btn-primary" type="button" data-quiet="off">動く目印をもどす</button><button class="btn" type="button" data-quiet="keep">このまま</button></div></div>`;
   const react = !res.react ? '' : late ? '<p class="tc-cal">※ Bluetoothイヤホンでないのに遅れが大きいときは、音を聞いてから叩いていたかもしれません。手拍子のように音と同時に叩くつもりで、もう一度測ってみてください。</p>'
     : '<p class="tc-cal">※ 遅れが大きめです。Bluetoothイヤホンなら、このままでOKです。そうでなければ、音を聞いてから叩いていたかもしれません。手拍子のように音と同時に叩くつもりで、もう一度測ってみてください。</p>';
   return `<div class="tend-card cal-card ${res.q === 'rough' ? 'early' : 'just'}">
@@ -5772,7 +5775,7 @@ window.__RQ = { PAT, MONSTERS, SAVE, parseAbc, renderNotation, selfCheck: () => 
   get B() { return B; }, get ctx() { return ctx; }, show, showSetup, renderEncounter, renderMap, calibTap, get calibOn() { return calib.on; },
   VOICE_PACKS, VBUF, BUF, loadVoice, previewVoice, levelOf, expAt, AREAS, startTest, applyPlacement, areaOpen, isRevealed, idxOfArea, bossIdx, guitarBuffer, GTR_VOL,
   TEST_SEQ, TEST_MAX, missDmg, posOf, tendency, techIds, techCount, todayHtml, spellText, persist,
-  buildOut, makeBand, bandSlot, bandStyle, BAND_STYLE, epChord, glockNote, muteGtr, guitarUp, bandSting, bandBuf, guitarStrum, bassNote, bassMidi, bandProg, BV, slotT, songGuide, patOwner, beatsOf, divOf, SWING, VOICE_GAIN, NORI_AT, SONGS, startSong, SONG_DIFFS, startSight, sightMake, yomiOf, mazeMake, mazeNext, answersHtml, wrongBars, areaCleared, sightScore, sightSave, medalNext, medalOpen, readOf, gearBest };
+  buildOut, makeBand, bandSlot, bandStyle, BAND_STYLE, epChord, glockNote, muteGtr, guitarUp, bandSting, bandBuf, guitarStrum, bassNote, bassMidi, bandProg, BV, slotT, songGuide, patOwner, visLat, visNow, outLat, beatsOf, divOf, SWING, VOICE_GAIN, NORI_AT, SONGS, startSong, SONG_DIFFS, startSight, sightMake, yomiOf, mazeMake, mazeNext, answersHtml, wrongBars, areaCleared, sightScore, sightSave, medalNext, medalOpen, readOf, gearBest };
 })();
 </script>
 
