@@ -1,5 +1,5 @@
 <title>リズムトレクエスト</title>
-<meta name="rq-version" content="ポップ版79">
+<meta name="rq-version" content="ポップ版80">
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子・3連符まで、11のエリアを旅する。いちばん奥には裏ボスも。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -996,6 +996,10 @@ body[data-area="u1"], body[data-area="u1"] .scene{background-image:url(art/web/b
 .song-unlock{grid-template-columns:48px minmax(0,1fr) auto}
 .song-unlock .su-icon{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;background:rgba(255,243,196,.16);font-size:26px}
 .song-unlock .btn{padding:8px 12px;font-size:13px}
+.song-guide{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 12px;align-items:center;width:100%;box-sizing:border-box;text-align:left;background:rgba(0,0,0,.28);border:2px solid #ffd35c;border-radius:14px;padding:10px 12px}
+.result-card .song-guide .art-box{width:64px;height:64px;margin:0}.song-guide small{display:block;color:#ffd35c;font-weight:800;font-size:12.5px}.song-guide b{display:block;font-family:var(--f-display);font-size:19px;line-height:1.35}.song-guide div>span{font-size:14px}.song-guide .btn{grid-column:1/-1}
+.song-again{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;width:100%;box-sizing:border-box;text-align:left;font:inherit;color:inherit;cursor:pointer;background:rgba(0,0,0,.28);border:2px solid #ffd35c;border-radius:14px;padding:8px 12px}
+.result-card .song-again .jacket.small{width:64px;margin:0}.song-again b{display:block;font-size:16px;line-height:1.35}.song-again small{display:block;font-weight:800;font-size:12.5px;color:#ffd35c}
 .result-actions .btn small{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-top:2px}
 .song-entry .nb{white-space:nowrap}
 .jacket{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;container-type:inline-size;background:linear-gradient(160deg,var(--j1),var(--j2) 55%,var(--j3));box-shadow:0 8px 18px rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,255,255,.35);color:#14283d}
@@ -2686,7 +2690,7 @@ const divOf = id => PAT[id].yomi.length / beatsOf(id);
 // シャッフル（swing:true）：裏の8分を、拍の2/3（3連符の3つ目）に置く。リズムトレーナーの標準シャッフル（0.67）と同じ
 const SWING = 2 / 3;
 // 刻み s の時刻。シャッフルの小節は、裏の8分だけ後ろにずれる
-function slotT(M, s) { const b = Math.floor(s / M.div), r = s % M.div; return M.start + b * M.beat + (M.swing && r ? M.swing * M.beat : r * M.sd); }
+function slotT(M, s) { const b = Math.floor(s / M.div), r = s % M.div; return M.start + b * M.beat + (M.swing && r ? M.swing * M.beat : M.sw16 && r % 2 ? M.sw16[r >> 1] * M.beat : r * M.sd); } // 版80：sw16＝16分がハネる曲
 function slotAt(M, t) { let s = 0; while (s < M.n - 1 && slotT(M, s + 1) <= t) s++; return s; }
 function selfCheck() {
   let ok = true;
@@ -2715,7 +2719,7 @@ const curX = (s, step, xs) => { XS = xs || 1; const x = nxu(s * step) - UW * ste
 /* 版76：help＝助けをどこまで消すか。0＝いままで／1＝読みがなを隠す／2＝拍の番号・区切り線・動く光も消す／3＝間隔も本物の楽譜と同じ（音の長さに比例しない）・拍子記号つき
    読みがなは消さずに見えなくしてあるだけ（まちがえた音だけ、答えとして出す：showKana） */
 const REAL_X0 = 60;
-function renderNotation(patId, withCursor, help) {
+function renderNotation(patId, withCursor, help, hane) {
   const p = PAT[patId]; if (!p) return '';
   help = help || 0; if (help >= 2) withCursor = false;
   const nb = p.beats || 4, toks = parseAbc(p.abc), L = p.yomi.length, step = nb * 4 / L, is16 = L === nb * 4;
@@ -2731,8 +2735,8 @@ function renderNotation(patId, withCursor, help) {
   if (help < 2) for (let b = 0; b < nb; b++) s += `<text class="bn" x="${nxu(b * 4)}" y="14">${b + 1}</text>`;
   if (help < 2) for (let b = 1; b < nb; b++) { const x = nxu(b * 4) - UW * step * XS / 2; s += `<line class="bsep" x1="${x}" y1="22" x2="${x}" y2="86"/>`; } // 拍の区切り＝その拍の最初の刻みの左はし（16分でも音符にかぶらない）
   // エリア7：3拍子・シャッフルの目じるし（右上）。シャッフルは「8分2つ＝3連の4分＋8分」の記号と同じ意味
-  const tags = [nb === 3 && !real ? '3拍子' : '', p.swing ? 'ハネる' : ''].filter(Boolean);
-  if (tags.length) { const tx = tags.join('・'), w = [...tx].length * 11 + 12; s += `<rect class="mtag-bg" x="${VBW - 6 - w}" y="1" width="${w}" height="16" rx="8"/><text class="mtag" x="${VBW - 6 - w / 2}" y="13">${tx}</text>`; } // 拍の番号と見分けやすいよう、紫の札に白文字
+  const tags = [nb === 3 && !real ? '3拍子' : '', p.swing ? 'ハネる' : hane ? '16分ハネ' : ''].filter(Boolean);
+  if (tags.length) { const tx = tags.join('・'), w = [...tx].reduce((a, c) => a + (/[0-9]/.test(c) ? 7 : 11), 12); s += `<rect class="mtag-bg" x="${VBW - 6 - w}" y="1" width="${w}" height="16" rx="8"/><text class="mtag" x="${VBW - 6 - w / 2}" y="13">${tx}</text>`; } // 拍の番号と見分けやすいよう、紫の札に白文字
   s += `<line class="staff" x1="6" y1="${LY}" x2="${endX}" y2="${LY}"/>`;
   if (real) s += `<text class="tsig" x="24" y="${LY - 1.5}">${nb}</text><text class="tsig" x="24" y="${LY + 17.5}">4</text>`; // 拍子記号
   else s += `<line class="bar" x1="6" y1="${LY - 16}" x2="6" y2="${LY + 16}"/>`;
@@ -3442,7 +3446,7 @@ function startBattle(i, opts) {
   const bpm = opts.bpm || (read ? readBpm(m) : opts.practice ? m.bpm - 10 : hard ? m.bpm + (m.hardUp || HARD_UP) : m.bpm);
   const bus = c.createGain(); bus.gain.value = 1; bus.connect(master);
   B = {
-    i, mon: m, bpm, practice: !!opts.practice, hard, focus, mode: isTest ? 'test' : focus ? 'call' : hard || read ? 'rush' : m.mode, errs: [], read: read || 0, help: sight ? 3 : read || (m.gen && !opts.practice ? 1 : 0), genN: 0, genTri: '', // 版78：まぜ読みは読みがななし（ゆっくり練習のときだけ出す）
+    i, mon: m, bpm, fromSong: opts.fromSong || null, practice: !!opts.practice, hard, focus, mode: isTest ? 'test' : focus ? 'call' : hard || read ? 'rush' : m.mode, errs: [], read: read || 0, help: sight ? 3 : read || (m.gen && !opts.practice ? 1 : 0), genN: 0, genTri: '', // 版78：まぜ読みは読みがななし（ゆっくり練習のときだけ出す）
     moves: focus ? [focus] : m.moves, kill: focus ? 3 : m.kill, // 苦手な技の練習は3回で倒せる
     curBpm: bpm, accelN: 0, bus, // 小節ごとの刻み・テンポは planMeasure で決める（8分刻み／16分刻み・テンポアップの特技）
     measures: [], curM: 0, curS: 0, nextT: 0, targets: [], vis: [], extraTimes: [],
@@ -3691,8 +3695,9 @@ function staffFor(k, M) {
 // 段 i に譜面を出す。role：now＝今叩く段（「今ここ」の光つき）／next＝つぎの段／empty＝空き（label は空きの段に出す短い文）
 function putStaff(i, pat, k, role, label) {
   const st = $('b-st' + i);
-  st.className = 'staff ' + role + (pat && (PAT[pat].swing || (beatsOf(pat) === 3 && !(B.help >= 3))) ? ' mt' : ''); // mt＝右上に「3拍子・ハネる」の札がある段
-  st.querySelector('.st-nota').innerHTML = pat ? renderNotation(pat, role === 'now', B.help) : '';
+  const hane = !!(pat && B.song && B.song.def.sw16 && divOf(pat) === 4); // 版80
+  st.className = 'staff ' + role + (pat && (hane || PAT[pat].swing || (beatsOf(pat) === 3 && !(B.help >= 3))) ? ' mt' : ''); // mt＝右上に「3拍子・ハネる」の札がある段
+  st.querySelector('.st-nota').innerHTML = pat ? renderNotation(pat, role === 'now', B.help, hane) : '';
   st.querySelector('.st-tag').textContent = role === 'next' ? 'つぎ ▶' : (label || '');
   B.stK[i] = pat ? k : null; B.stPat[i] = pat || null;
   if (role === 'now') { B.curSt = i; B.targets.forEach(t => { if (t.k === k && t.verdict) paintNote(t); }); }
@@ -4301,6 +4306,7 @@ function showResult(win, info) {
       const met = SAVE.defeated[next.id]; // 版75：もう倒したことのある相手は、影にしない
       h += `<div class="next-foe"><span class="art-box${met ? '' : ' sil'}">${ART[next.id]}</span><div><p>${met ? 'つぎの相手' : A.ura ? 'さらに強い裏ボスが目をさました…' : next.boss ? `${A.boss}が目をさました…` : 'つぎの相手'}</p><b>${met ? next.name : '？？？'}</b></div></div>`;
     }
+    h += songAgainHtml(b.fromSong);
     h += '<div class="result-actions">';
     let sub = `<button class="btn" type="button" data-act="retry">もう一度勝負</button>`;
     if (b.practice) h += `<button class="btn-fight" type="button" data-act="retry-real">テンポ${m.bpm}で挑戦</button>`;
@@ -4326,6 +4332,7 @@ function showResult(win, info) {
     if (struggling) h += `<div class="advice"><b>${info.loseStreak}回つづけて負けています</b>いまのあなたには、テンポ${m.bpm}が少し速いのかも。テンポを10下げた「ゆっくり練習」で勝てたら、ふつうのテンポもぐっと楽になります。${firstOfArea ? `ひとつ前のエリア「${AREAS[prevArea(m.area)].name}」で慣れてからでもOKです。` : ''}</div>`;
     else h += `<p class="tip">${hint}${b.hard || b.read ? '' : `${m.gen ? 'むずかしいときは「ゆっくり練習」へ。テンポが10下がり、読みがなも出ます。' : 'むずかしいときは、テンポを10下げた「ゆっくり練習」で慣れてから挑戦しよう。'}`}</p>`;
     h += calibTip;
+    h += songAgainHtml(b.fromSong);
     h += '<div class="result-actions">';
     if (struggling) {
       h += `<button class="btn-fight" type="button" data-act="practice">ゆっくり練習で慣れる<small>テンポ${m.bpm - 10}</small></button>`;
@@ -4414,9 +4421,9 @@ const SONGS = [
   // 版47：バラード「充電のこり1パーセント 夜 改」（Suno・夜っぽいインディーロック）。75で一定・まっすぐ。曲は2拍の前ぶれから始まる（1拍目＝2.14秒）。
   //   念押しの点検（beatchk.py）：14.3秒で1拍止まり、次の拍に強いキック＝そこが1拍目。サビでもベースの動きがそろう。最初の見立て（0.52秒が1拍目）は2拍ずれていた。歌は毎行、前の小節の4拍目から入る。
   //   前奏0〜3／Aメロ4〜7／Aメロ2 8〜11／Bメロ12〜15／サビ16〜27（1行＝2小節）／28小節目から間奏。歌の行の出だし（vstart.py）と和音・キックの起点（ana4.py）で決めた
-  { id: 'rqs10', no: 0, title: '充電のこり1パーセント', jt: '充電のこり<br>1パーセント', file: 'sounds/songs/rqs10.mp3', ill: 'zt6_juden', bpm: 75, area: 4,
+  { id: 'rqs10', no: 0, title: '充電のこり1パーセント', jt: '充電のこり<br>1パーセント', file: 'sounds/songs/rqs10.mp3', ill: 'zt6_juden', bpm: 75, sw16: [.320, .786], area: 4,
     col: ["#dfe8ff", "#9fb4f0", "#4a5fb8"], sabi: [16, 27],
-    notes: { easy: '2分と4分音符', normal: '4分と8分音符', hard: '16分・付点・タイ・休符' },
+    notes: { easy: '2分と4分音符', normal: '4分と8分音符', hard: 'ハネる16分・付点・タイ・休符' },
     bars: [2.137, 5.369, 8.607, 11.839, 15.06, 18.266, 21.46, 24.652, 27.849, 31.048, 34.256, 37.46, 40.657, 43.84, 47.01, 50.179, 53.355, 56.533, 59.718, 62.901, 66.085, 69.271, 72.46, 75.662, 78.871, 82.077, 85.272, 88.457, 91.635, 94.814, 97.994],
     charts: {
       easy: 'cnt g3 g5 g3 hn q4 g5 g3 wn g5 g3 g5 hn q4 g3 g5 wn q4 g3 q4 g5 q4 q4 g3 wn q4 g5 q4 wn',
@@ -4437,9 +4444,9 @@ const SONGS = [
     } },
   // 版47：バラード「名前を書いたプリン 夜」（Suno・指弾きアコギ）。75で一定・まっすぐ（スネアは3拍目）。
   //   前奏0〜3（3小節目は4拍目だけ鳴る）／Aメロ4〜7／Aメロ2 8〜11／Bメロ12〜15／サビ16〜21／22のばし／23は止まるすき間（歌だけ）。24小節目から間奏
-  { id: 'rqs12', no: 0, title: '名前を書いたプリン', jt: '名前を書いた<br>プリン', file: 'sounds/songs/rqs12.mp3', ill: 'zt6_purin', bpm: 75, area: 5,
+  { id: 'rqs12', no: 0, title: '名前を書いたプリン', jt: '名前を書いた<br>プリン', file: 'sounds/songs/rqs12.mp3', ill: 'zt6_purin', bpm: 75, sw16: [.318, .824], area: 5,
     col: ["#fff3dc", "#f3cf8e", "#b9853a"], sabi: [16, 22],
-    notes: { easy: '2分と4分音符', normal: '4分と8分音符', hard: '16分・付点・タイ・休符' },
+    notes: { easy: '2分と4分音符', normal: '4分と8分音符', hard: 'ハネる16分・付点・タイ・休符' },
     bars: [0.527, 3.691, 6.864, 10.044, 13.23, 16.418, 19.602, 22.782, 25.955, 29.122, 32.279, 35.434, 38.59, 41.745, 44.911, 48.087, 51.283, 54.478, 57.674, 60.862, 64.053, 67.244, 70.436, 73.626, 76.816, 80.007, 83.202],
     charts: {
       easy: 'cnt g3 g5 g3 hn q4 g5 g3 wn g5 g3 g5 hn q4 g3 g5 wn q4 g3 q4 g5 q4 q4 g3 q1',
@@ -4457,9 +4464,9 @@ const SONGS = [
       normal: 'cnt hn q4 p8 p12 p4 p10 p4 p6 p2 p10 p4 p7 p11 p8 p11 p12 p9 p8 p9 p5 p12 p8 hn q1',
       hard: 'cnt hn s9 s8 s0 h26 h12 h22 h23 s13 h18 h19 h13 s11 s7 s2 s12 h6 h7 h25 h21 h14 h15 d3 q1',
     } },
-  { id: 'rqs04', no: 4, title: 'いま見てる太陽は8分前の太陽', jt: 'いま見てる<br>太陽は<br>8分前の太陽', file: 'sounds/songs/rqs04.mp3', bpm: 106.5, area: 3,
+  { id: 'rqs04', no: 4, title: 'いま見てる太陽は8分前の太陽', jt: 'いま見てる<br>太陽は<br>8分前の太陽', file: 'sounds/songs/rqs04.mp3', bpm: 106.5, sw16: [.309, .813], area: 3,
     col: ['#efe9ff', '#c4b5fd', '#7c6ae6'], icon: 'sun', char: 'char2_taiyou', ill: 'zt5_taiyou', sabi: [26, 37],
-    notes: { easy: '2分と4分音符', normal: '4分と8分音符', hard: '付点・タイ・休符・16分も少し' },
+    notes: { easy: '2分と4分音符', normal: '4分と8分音符', hard: '付点・タイ・休符・ハネる16分も少し' },
     bars: [0.954, 3.208, 5.466, 7.727, 9.988, 12.247, 14.511, 16.776, 19.044, 21.309, 23.575, 25.838, 28.1, 30.361, 32.621, 34.879, 37.134, 39.386, 41.645, 43.907, 46.17, 48.425, 50.684, 52.943, 55.205, 57.464, 59.72, 61.976, 64.229, 66.484, 68.738, 70.993, 73.248, 75.502, 77.749, 79.999, 82.249, 84.504, 86.758, 89.011, 91.266],
     charts: { // 版25：歌の出だし・キメに合わせて組んだ。25小節目は曲が止まるブレイク（q1）
       easy: 'cnt g3 wn g5 hn g3 g5 g3 g5 g3 wn hn g3 hn g5 g3 g5 g3 wn g5 hn g3 g5 g3 g5 g3 q1 g3 g5 q4 hn q4 g5 q4 wn g3 g3 q4 wn',
@@ -4671,7 +4678,7 @@ function planSongMeasure(k) {
   const role = k >= S.chart.length ? 'end' : pat ? 'play' : 'count';
   const beats = 4, div = pat ? divOf(pat) : 2, n = div * beats, beat = len / beats, sd = beat / div;
   const types = pat ? [...PAT[pat].yomi].map(c => YOMI_TYPE[c]) : new Array(n).fill('none');
-  const M = { k, role, pat, start, div, beats, n, sd, beat, len, swing: 0, bpm: B.bpm, types, nHits: types.filter(t => t === 'hit').length, good: 0, extra: 0, miss: 0, chord: null };
+  const M = { k, role, pat, start, div, beats, n, sd, beat, len, swing: 0, sw16: div === 4 && S.def.sw16 || null, bpm: B.bpm, types, nHits: types.filter(t => t === 'hit').length, good: 0, extra: 0, miss: 0, chord: null };
   B.measures[k] = M;
   if (role === 'play') types.forEach((t, s) => { if (t === 'hit') B.targets.push({ time: slotT(M, s), k, s, judged: false, verdict: null }); });
   return M;
@@ -4718,6 +4725,35 @@ function endSong() {
   fxKO(sc >= 2 ? '演奏クリア！' : 'おしまい！');
   setTimeout(() => { if (B === b) showSongResult(info); }, 1200);
 }
+// 版80：曲でミスが多かったとき（達成率70%未満）、いちばんつまずいたリズムを練習できる相手を1体だけ選ぶ
+const patOwner = {}; // リズム → それが出てくる最初のエリア（0〜）。どの相手にもない形は2分・4分音符だけなのでエリア1
+MONSTERS.forEach(m => m.moves.forEach(p => { if (!(p in patOwner) && !PAT[p].swing) patOwner[p] = m.area; }));
+function songGuide(b, rate) {
+  const tq = tendency(b.errs); if (rate >= 70 || (tq && tq.big)) return null; // 全体のずれが大きいときは「音合わせ」の案内だけ
+  const by = {}; let hit = 0;
+  b.measures.forEach(M => { if (!M || M.role !== 'play' || !M.pat) return;
+    const a = patOwner[M.pat] || 0, o = by[a] || (by[a] = { a, n: 0, x: 0, pats: {} }), x = M.nHits - M.good + M.extra;
+    hit += M.good; o.n += M.nHits; o.x += x; if (x) o.pats[M.pat] = (o.pats[M.pat] || 0) + x; });
+  if (!hit) return null; // 1回も当たっていない（叩いていない）
+  const top = Object.values(by).filter(o => o.x >= 4 && o.x / o.n >= 0.2).sort((p, q) => q.x * q.x / q.n - p.x * p.x / p.n)[0]; if (!top) return null;
+  const a = top.a; if (a === 0 && areaCleared(0)) return null; // エリア1はもう卒業している人に、もどれとは言わない
+  if (!areaOpen(a)) { // まだ行けないエリア：いま行ける中で、いちばん近いエリアのつぎの相手
+    let k = a - 1; while (k > 0 && !areaOpen(k)) k--;
+    const L = idxOfArea(k).filter(isRevealed), i = L.find(j => !SAVE.defeated[MONSTERS[j].id]); return { a, i: i === undefined ? L[L.length - 1] : i, go: true };
+  }
+  const cov = i => { const m = MONSTERS[i]; return Object.entries(top.pats).reduce((t, [p, x]) => t + (m.moves.includes(p) || (!(p in patOwner) && !m.boss && (/ン/.test(PAT[p].yomi) ? m.rest : m.fog)) ? x : 0), 0) + (m.boss ? 0 : 1000 * m.moves.some(p => top.pats[p])); }; // ボスは長くてお手本もないので、ほかの相手を先に
+  const L = idxOfArea(a).filter(isRevealed); if (!L.length) return null;
+  return { a, i: L.reduce((p, q) => cov(q) > cov(p) ? q : p), go: false };
+}
+function songGuideHtml(g) {
+  const m = MONSTERS[g.i], A = AREAS[g.a];
+  return `<div class="song-guide"><span class="art-box">${ART[m.id]}</span><div><small>ここを練習するともっと叩ける</small><b>${A.name}</b><span>${g.go ? `エリア${A.no}で出てくるリズム。<br>まずはエリア${AREAS[m.area].no}を進めよう` : `エリア${A.no}の${m.name}`}</span></div><button class="btn" type="button" data-act="song-guide" data-i="${g.i}"${g.go ? ' data-go="1"' : ''}>${g.go ? `エリア${AREAS[m.area].no}へ ▶` : 'ゆっくり練習する ▶'}</button></div>`;
+}
+// 練習のあと、さっきの曲へもどる
+function songAgainHtml(f) {
+  const d = f && SONGS.find(x => x.id === f.id); if (!d) return '';
+  return `<button class="song-again" type="button" data-act="song-again">${jacketHtml(d, 'small')}<span><small>さっきの曲にもう一度挑戦 ▶</small><b>${d.title}</b><small>${songDiffName(f.diff)}</small></span></button>`;
+}
 function showSongResult(info) {
   const b = B, S = b.song, st = b.st, def = S.def, D = SONG_DIFFS.find(d => d.id === S.diff);
   const tq = tendency(b.errs);
@@ -4735,12 +4771,13 @@ function showSongResult(info) {
   h += starsHtml(info.sc, true);
   h += `<p class="song-rate">達成率<b>${info.rate}%</b>${info.isNew && info.prevBest !== null ? '<span class="newrec">ベスト更新！</span>' : ''}${!info.isNew ? `（ベスト ${info.prevBest}%）` : ''}</p>`;
   h += `<div class="statline"><span>◎ <b>${st.p}</b></span><span>○ <b>${st.g}</b></span><span>× <b>${st.m + st.x}</b></span><span>最大コンボ <b>${st.maxCombo}</b></span></div>`;
+  const guide = songGuide(b, info.rate); if (guide) h += songGuideHtml(guide);
   h += tendCard(tq, b.errs);
   if (info.opened) h += `<div class="unlock song-unlock"><span class="su-icon" aria-hidden="true">♪</span><div><small>この曲の難しさが開いた！</small><b>「${songDiffName(info.opened)}」</b></div><button class="btn" type="button" data-act="song-up" data-diff="${info.opened}">遊ぶ ▶</button></div>`;
   h += `<div class="exp-box"><div class="exp-row"><span>経験値</span><b id="exp-gain">+0</b></div>
     <div class="expbar"><i id="exp-bar" style="width:${expPct(ex.before)}%"></i></div>
     <div class="exp-row"><span id="exp-lv">Lv.${lvB} ${titleOf(lvB)}</span><span id="exp-next"></span></div><div id="lvup"></div></div>`;
-  if (info.sc < 3) h += `<p class="tip">◎を増やすと星が増えます（◎の割合が8割で星3つ）。${info.sc < 2 && S.diff !== 'easy' ? 'ひとつやさしい難しさで、曲に慣れてからでもOKです。' : ''}</p>`;
+  if (info.sc < 3 && !guide) h += `<p class="tip">◎を増やすと星が増えます（◎の割合が8割で星3つ）。${info.sc < 2 && S.diff !== 'easy' ? 'ひとつやさしい難しさで、曲に慣れてからでもOKです。' : ''}</p>`;
   if (tq && tq.big) h += `<p class="tip">いつも同じくらい${tq.med > 0 ? '遅れて' : '早く'}います。イヤホンを替えたときや別の端末で遊ぶときは、「音合わせ」をやり直すと◎が出やすくなります。 <button class="btn-ghost small" type="button" data-act="calib">音合わせをやり直す</button></p>`;
   const nx = songNext(def.id);
   h += `<div class="result-actions"><button class="btn-fight" type="button" data-act="song-retry">もう一度演奏</button>
@@ -4971,6 +5008,12 @@ $('result').addEventListener('click', e => {
   if (act === 'song-list') { showSongs(B.song && B.song.def.id); return; }
   if (act === 'song-back') { show(songsFrom === 'title' ? 'title' : 'map'); return; }
   if (act === 'song-open') { songsFrom = 'map'; show('songs'); return; }
+  if (act === 'song-guide') { // 版80
+    const f = { id: B.song.def.id, diff: B.song.diff }, gi = +btn.dataset.i; SAVE.curArea = MONSTERS[gi].area; persist();
+    if (btn.dataset.go) renderEncounter(gi); else startBattle(gi, { practice: true, fromSong: f });
+    return;
+  }
+  if (act === 'song-again') { const f = B.fromSong, p = startSong(f.id, f.diff); btn.disabled = true; if (p) p.then(() => { if (!$('result').hidden && $('song-loading').textContent) showSongs(f.id); }); return; }
   if (act === 'song-up') { btn.disabled = true; startSong(B.song.def.id, btn.dataset.diff); return; }
   if (act === 'song-next') {
     const nx = songNext(B.song.def.id); if (!nx) return;
@@ -4991,11 +5034,11 @@ $('result').addEventListener('click', e => {
   if (act === 'prevarea') { SAVE.curArea = Math.max(0, prevArea(B.mon.area)); persist(); show('map'); return; }
   if (act === 'boss') { renderEncounter(bossIdx(B.mon.area)); return; }
   if (act === 'next') renderEncounter(i + 1);
-  else if (act === 'retry') startBattle(i, { practice: B.practice, hard: B.hard, focus: B.focus, read: B.read });
+  else if (act === 'retry') startBattle(i, { practice: B.practice, hard: B.hard, focus: B.focus, read: B.read, fromSong: B.fromSong });
   else if (act === 'read') startBattle(i, { read: +btn.dataset.read });
-  else if (act === 'focus') startBattle(i, { focus: btn.dataset.pat });
-  else if (act === 'retry-real') startBattle(i);
-  else if (act === 'practice') startBattle(i, { practice: true });
+  else if (act === 'focus') startBattle(i, { focus: btn.dataset.pat, fromSong: B.fromSong });
+  else if (act === 'retry-real') startBattle(i, { fromSong: B.fromSong });
+  else if (act === 'practice') startBattle(i, { practice: true, fromSong: B.fromSong });
   else if (act === 'calib') { settingsFrom = null; show('settings'); }
   else if (act === 'map') { renderMap(); show('map'); }
 });
@@ -5022,7 +5065,7 @@ window.addEventListener('keydown', e => {
   }
 }, true);
 window.addEventListener('keyup', e => { if (e.code === 'Space' || e.key === ' ') pad.classList.remove('down'); });
-$('btn-flee').addEventListener('click', () => { if (B && B.song) { const id = B.song.def.id; stopBattle(); showSongs(id); return; } const t = B && B.test, sg = B && B.sight; stopBattle(); if (sg) show('map'); else if (t) showSetup(2); else renderEncounter(curIndex); });
+$('btn-flee').addEventListener('click', () => { if (B && B.song) { const id = B.song.def.id; stopBattle(); showSongs(id); return; } const t = B && B.test, sg = B && B.sight, f = B && B.fromSong; stopBattle(); if (f) showSongs(f.id); else if (sg) show('map'); else if (t) showSetup(2); else renderEncounter(curIndex); });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && B && !B.over && B.song) { stopBattle(); show('songs'); $('song-loading').textContent = '画面が切り替わったので、曲を止めました。'; }
   if (document.hidden && B && !B.over) { const t = B.test, sg = B.sight; stopBattle(); if (sg) show('map'); else if (t) showSetup(2); else renderEncounter(curIndex, '画面が切り替わったので、たたかいを中断しました。'); }
@@ -5729,7 +5772,7 @@ window.__RQ = { PAT, MONSTERS, SAVE, parseAbc, renderNotation, selfCheck: () => 
   get B() { return B; }, get ctx() { return ctx; }, show, showSetup, renderEncounter, renderMap, calibTap, get calibOn() { return calib.on; },
   VOICE_PACKS, VBUF, BUF, loadVoice, previewVoice, levelOf, expAt, AREAS, startTest, applyPlacement, areaOpen, isRevealed, idxOfArea, bossIdx, guitarBuffer, GTR_VOL,
   TEST_SEQ, TEST_MAX, missDmg, posOf, tendency, techIds, techCount, todayHtml, spellText, persist,
-  buildOut, makeBand, bandSlot, bandStyle, BAND_STYLE, epChord, glockNote, muteGtr, guitarUp, bandSting, bandBuf, guitarStrum, bassNote, bassMidi, bandProg, BV, slotT, beatsOf, divOf, SWING, VOICE_GAIN, NORI_AT, SONGS, startSong, SONG_DIFFS, startSight, sightMake, yomiOf, mazeMake, mazeNext, answersHtml, wrongBars, areaCleared, sightScore, sightSave, medalNext, medalOpen, readOf, gearBest };
+  buildOut, makeBand, bandSlot, bandStyle, BAND_STYLE, epChord, glockNote, muteGtr, guitarUp, bandSting, bandBuf, guitarStrum, bassNote, bassMidi, bandProg, BV, slotT, songGuide, patOwner, beatsOf, divOf, SWING, VOICE_GAIN, NORI_AT, SONGS, startSong, SONG_DIFFS, startSight, sightMake, yomiOf, mazeMake, mazeNext, answersHtml, wrongBars, areaCleared, sightScore, sightSave, medalNext, medalOpen, readOf, gearBest };
 })();
 </script>
 
