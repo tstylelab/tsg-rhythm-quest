@@ -1,5 +1,5 @@
 <title>リズムトレクエスト</title>
-<meta name="rq-version" content="ポップ版81">
+<meta name="rq-version" content="ポップ版81b">
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子・3連符まで、11のエリアを旅する。いちばん奥には裏ボスも。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -913,7 +913,9 @@ body[data-area="u1"], body[data-area="u1"] .scene{background-image:url(art/web/b
 .gear-bar .v{height:116px;display:flex;justify-content:center;align-items:center}.gear-bar .hero-fig{width:122px}
 .gear-bar .n{display:flex;flex-wrap:wrap;gap:4px 10px;margin-bottom:7px;font-size:13px;font-weight:900}
 .gear-bar .n i{font-style:normal;margin-left:3px;font-size:12px}.gear-bar .n i.up{color:#7be0a4}.gear-bar .n i.down{color:#b9c3cc}
-.gear-bar .btn{width:100%;white-space:nowrap;padding:9px 6px;font-size:14px}.gear-bar .btn:disabled{opacity:.6;cursor:default}
+.gear-bar .btn{width:100%;white-space:nowrap;padding:9px 6px;font-size:14px}
+.gear-max{margin:0;padding:8px 6px;border:2px solid #27ae60;border-radius:12px;background:#123a2a;color:#9df0bf;font-size:14px;font-weight:900;text-align:center;line-height:1.35}
+.gear-item span.st em{font-style:normal;font-weight:900;color:#ffd75e;margin-left:8px;white-space:nowrap}
 .gear-heroes{display:flex;gap:8px;justify-content:center}
 .gear-heroes button[aria-pressed="true"]{background:#27ae60;color:#fff;border-color:#27ae60}
 .gear-slot{width:100%;box-sizing:border-box;text-align:left}
@@ -2546,10 +2548,10 @@ const GEAR = [
     place: { x: 50, y: 9.9, w: 28.5 }, cut: [49, 17.0, 51], flat: true },
   { id: 'darkwings', slot: 'back', name: '夜の帝王のつばさ', img: 'gear_darkwings', from: 'futentaurus', st: { def: 11, hp: 100 }, desc: '金の付点がかがやく、夜空色の大きなつばさ。',
     place: { x: 50.1, y: 41.0, w: 70.0 } },
-  { id: 'kaisersword', slot: 'weapon', name: '皇帝の大剣', img: 'gear_kaisersword', from: 'rhythmkaiser', st: { atk: 64 }, desc: 'リズムカイザーから受けついだ、金の五線がきざまれた大剣。',
+  { id: 'kaisersword', slot: 'weapon', name: '皇帝の大剣', img: 'gear_kaisersword', from: 'rhythmkaiser', st: { atk: 72 }, desc: 'リズムカイザーから受けついだ、金の五線がきざまれた大剣。',
     place: { x: 29.7, y: 40.1, w: 50.1 } },
 ];
-{ const at = g => g.lv ? 1000 + g.lv : MONSTERS.findIndex(m => m.id === g.from); GEAR.sort((x, y) => at(x) - at(y)); } // 版72：もらえるエリアの順＝弱い順に並べる（あとから足した装備も、自動で正しい場所に入る）
+{ const at = g => g.lv ? 1000 + g.lv : MONSTERS.findIndex(m => m.id === g.from); GEAR.sort((x, y) => gearPow(x) - gearPow(y) || at(x) - at(y)); } // 版83：強さの順（弱い→強い）に並べる。同じ強さなら、もらえる順。あとから足した装備も、自動で正しい場所に入る（版72〜82はもらえる順で、レベルの装備がいつも最後だった）
 const GEAR_BY = Object.fromEntries(GEAR.map(g => [g.id, g]));
 /* 版53：装備の強さの数字（杉山さん 12-17・12-20）。決まり：リズム練習の中身は変えない（12-17「バトルでは見た目だけの数字、曲ではスコアだけが上がる」）
    こうげき：バトルのダメージの数字が大きくなる（倒すのに必要な打数は同じ。モンスターのHPは％で見せる）。曲で演奏では、スコアが少し増える（ランク・達成率は変わらない）
@@ -2623,17 +2625,17 @@ function playerCardHtml(withBtn) {
     + (withBtn ? `<button class="btn small pc-gear" type="button" data-go="gear">装備を見る・着せかえる${n ? `<span class="nb">（新しい装備 ${n}）</span>` : ''}</button>` : '');
 }
 // 版76：その場所でいちばん強い装備（持っているものだけ）。同じ強さなら、いま着けているもの
-const gearPow = g => { const t = gearStats(g); return (t.atk || 0) + (t.def || 0) * 2 + (t.hp || 0) * 0.5; };
+function gearPow(g) { const t = gearStats(g); return (t.atk || 0) + (t.def || 0) * 2 + (t.hp || 0) * 0.5; }
 function gearBest(slot) { const G = gearSave(); let b = GEAR_BY[G.equip[slot]] || null; GEAR.forEach(g => { if (g.slot === slot && G.owned[g.id] && (!b || gearPow(g) > gearPow(b))) b = g; }); return b && b.id; }
 function renderGear() {
   const G = gearSave(), mon = id => MONSTERS.find(m => m.id === id);
   const how = g => { if (g.lv) return `レベル${g.lv}になると手に入る`; const m = mon(g.from); return m ? `${areaLabel(AREAS[m.area])}の${m.name}を倒すと手に入る` : ''; };
   const slots = SLOTS.map(S => {
-    const list = GEAR.filter(g => g.slot === S.id);
+    const list = GEAR.filter(g => g.slot === S.id), top = gearBest(S.id);
     const items = list.map(g => {
       if (!G.owned[g.id]) return `<div class="gear-item locked"><img${GEAR_LG.has(g.img.slice(5)) ? ' class="lg"' : ''} src="${gearImg(g)}" alt=""><div><b>？？？</b><span class="stats">${statChips(gearStats(g), true)}</span><span>${how(g)}</span></div></div>`;
       const on = G.equip[S.id] === g.id, isNew = !G.seen[g.id];
-      return `<button class="gear-item${on ? ' on' : ''}" type="button" data-gear="${g.id}" aria-pressed="${on}">${isNew ? '<span class="gnew">NEW</span>' : ''}<img${GEAR_LG.has(g.img.slice(5)) ? ' class="lg"' : ''} src="${gearImg(g)}" alt=""><div><b>${g.name}</b><span class="stats">${statChips(gearStats(g), true)}</span><span class="st">${on ? '✓ 装備中' : '押すと装備'}</span><span>${g.desc}</span></div></button>`;
+      return `<button class="gear-item${on ? ' on' : ''}" type="button" data-gear="${g.id}" aria-pressed="${on}">${isNew ? '<span class="gnew">NEW</span>' : ''}<img${GEAR_LG.has(g.img.slice(5)) ? ' class="lg"' : ''} src="${gearImg(g)}" alt=""><div><b>${g.name}</b><span class="stats">${statChips(gearStats(g), true)}</span><span class="st">${on ? '✓ 装備中' : '押すと装備'}${top === g.id ? '<em>★いま一番強い</em>' : ''}</span><span>${g.desc}</span></div></button>`;
     }).join('');
     return `<div class="gear-slot card"><h3>${S.name}<small>${list.filter(g => G.owned[g.id]).length} / ${list.length} 個</small></h3><div class="gear-items">${items}</div></div>`;
   }).join('');
@@ -2644,7 +2646,7 @@ function renderGear() {
     <div class="gear-heroes" role="group" aria-label="主人公をえらぶ">${HEROES.map(h => `<button class="btn small" type="button" data-hero="${h.id}" aria-pressed="${G.hero === h.id}">${h.name}</button>`).join('')}</div>
     <p class="gear-note">装備を押すと着けられます。もう一度押すと外せます。</p>
     <div class="gear-bar"><div class="v">${heroFig()}</div><div><div class="n">${['atk', 'def', 'hp'].map(k => `<span>${STAT_NAMES[k]} ${ms[k]}${df && df[k] ? `<i class="${df[k] > 0 ? 'up' : 'down'}">${df[k] > 0 ? '▲' : '▼'}${Math.abs(df[k])}</i>` : ''}</span>`).join('')}</div>
-    <button class="btn btn-primary" type="button" data-best ${best ? '' : 'disabled'}>${best ? 'おまかせで一番強く' : 'いまが一番強い装備'}</button></div></div>${slots}`;
+    ${best ? '<button class="btn btn-primary" type="button" data-best>おまかせで一番強く</button>' : SLOTS.some(S => gearBest(S.id)) ? '<p class="gear-max">✓ いま一番強い！</p>' : ''}</div></div>${slots}`;
   GEAR.forEach(g => { if (G.owned[g.id]) G.seen[g.id] = true; }); persist();
 }
 $('gear-wrap').addEventListener('click', e => {
