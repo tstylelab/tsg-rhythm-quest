@@ -1,5 +1,5 @@
 <title>リズムトレクエスト</title>
-<meta name="rq-version" content="ポップ版88">
+<meta name="rq-version" content="ポップ版89">
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子・3連符まで、13のエリアを旅する。いちばん奥には裏ボスも。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2723,6 +2723,17 @@ const GEAR = [
     place: { x: 50, y: 11.0, w: 26.0 }, cut: [49, 17.0, 51], flat: true },
   { id: 'rainbowsword', slot: 'weapon', name: '伝説のにじの剣', img: 'gear_rainbowsword', lv: 50, st: { atk: 68 }, desc: 'レベル50のあかし。七色の光が流れる、伝説の剣。',
     place: { x: 29.7, y: 40.1, w: 50.1 } },
+  // 版89：レベル60から100の特別な装備
+  { id: 'pegasus', slot: 'pet', name: 'おとも月夜のペガサス', img: 'gear_pegasus', lv: 60, st: { atk: 27, hp: 42 }, desc: 'レベル60の仲間。月の光の中を走る、小さなペガサス。',
+    place: { x: 77.2, y: 29.3, w: 38.0 } },
+  { id: 'sunwings', slot: 'back', name: '太陽のつばさ', img: 'gear_sunwings', lv: 70, st: { def: 12, hp: 115 }, desc: 'レベル70のあかし。羽の先まで光がとどく、太陽のつばさ。',
+    place: { x: 50.1, y: 39.0, w: 78.0 } },
+  { id: 'galaxyhelm', slot: 'head', name: '銀河のかぶと', img: 'gear_galaxyhelm', lv: 80, st: { def: 17, hp: 95 }, desc: 'レベル80のあかし。星の輪がまわりをめぐる、銀河もようのかぶと。',
+    place: { x: 50, y: 10.4, w: 29.0 }, cut: [49, 17.0, 51], flat: true },
+  { id: 'forksword', slot: 'weapon', name: '時空の音叉（おんさ）の剣', img: 'gear_forksword', lv: 90, st: { atk: 80 }, desc: 'レベル90のあかし。音叉は、楽器の音を合わせる道具。時空までふるわせる。',
+    place: { x: 29.7, y: 40.1, w: 50.1 } },
+  { id: 'golddragon', slot: 'pet', name: 'おとも黄金ドラゴン', img: 'gear_golddragon', lv: 100, st: { atk: 34, hp: 60 }, desc: 'レベル100の仲間。あの子ドラゴンが、こんなにりっぱになった。',
+    place: { x: 80.5, y: 28.5, w: 42.0 } },
   // 版75：エリア7・8・10と裏ボスの装備
   { id: 'captainhat', slot: 'head', name: '船長のぼうし', img: 'gear_captainhat', from: 'ntakamome', st: { def: 13, hp: 35 }, desc: 'ンタカモメがひろってきた、金のいかりつきの帽子。',
     place: { x: 50, y: 10.9, w: 27.0 }, cut: [49, 17.0, 51], flat: true },
@@ -2827,7 +2838,7 @@ function grantGearLv() {
 grantGearLv();
 const gearImg = g => `art/web/${g.img}.webp`;
 // 主人公＋装備を重ねた絵。版68：後ろから せなか → 主人公 → せなかの前の部品（肩） → 帽子 → 武器 → にぎった手 → おとも
-const GEAR_FRONT = { owlcape: 'front_owlcape', flamecape: 'front_flamecape', starcape: 'front_starcape', batwings: 'front_strap_bat', birdwings: 'front_strap_bird', oasiscape: 'front_oasiscape', darkwings: 'front_strap_bat', windupkey: 'front_strap_key', scorewings: 'front_strap_bird', curtaincape: 'front_curtaincape', boomboxpack: 'front_strap_key' };
+const GEAR_FRONT = { owlcape: 'front_owlcape', flamecape: 'front_flamecape', starcape: 'front_starcape', batwings: 'front_strap_bat', birdwings: 'front_strap_bird', oasiscape: 'front_oasiscape', darkwings: 'front_strap_bat', windupkey: 'front_strap_key', scorewings: 'front_strap_bird', curtaincape: 'front_curtaincape', boomboxpack: 'front_strap_key', sunwings: 'front_strap_bird' };
 function heroFig(cls) {
   const G = gearSave(), H = HEROES.find(h => h.id === G.hero) || HEROES[0], E = G.equip;
   const layer = slot => { const g = GEAR_BY[E[slot]]; if (!g) return ''; const P = (H.id === 'b' && g.placeB) || g.place;
@@ -2839,7 +2850,7 @@ function heroFig(cls) {
   const front = GEAR_BY[E.back] && GEAR_FRONT[E.back] ? full(GEAR_FRONT[E.back], 'front') : '', armed = !!GEAR_BY[E.weapon], hand = armed ? `<img class="hg full hand" src="art/web/grip_front.webp" alt="" draggable="false">` : ''; // 指だけ（武器の前）
   return `<span class="hero-fig ${cls || ''}" aria-hidden="true">${layer('back')}${inner}<img class="hg base" src="art/web/${armed ? `hero_${H.id}_grip` : H.img}.webp" alt="" draggable="false"${clip}>${front}${layer('head')}${layer('weapon')}${hand}${layer('pet')}</span>`;
 }
-const GEAR_LG = new Set(['boater2', 'captainhat', 'crown', 'darkwings', 'knithat', 'ogrehelm', 'scorehat', 'scorewings', 'scholarcap', 'djcap']); // 版76：絵がわくいっぱいに描いてある装備。一覧では少し小さくする（文字にかぶらないように）
+const GEAR_LG = new Set(['boater2', 'captainhat', 'crown', 'darkwings', 'knithat', 'ogrehelm', 'scorehat', 'scorewings', 'scholarcap', 'djcap', 'sunwings', 'galaxyhelm', 'golddragon']); // 版76：絵がわくいっぱいに描いてある装備。一覧では少し小さくする（文字にかぶらないように）
 const gearNewCount = () => { const G = gearSave(); return GEAR.filter(g => G.owned[g.id] && !G.seen[g.id]).length; };
 function escH(t) { return String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
 function playerCardHtml(withBtn) {
