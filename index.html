@@ -1,6 +1,6 @@
 <title>リズムトレクエスト</title>
-<meta name="rq-version" content="ポップ版86">
-<meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子・3連符まで、12のエリアを旅する。いちばん奥には裏ボスも。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
+<meta name="rq-version" content="ポップ版87">
+<meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子・3連符まで、13のエリアを旅する。いちばん奥には裏ボスも。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="manifest" href="manifest.json">
@@ -829,6 +829,7 @@ body[data-area="a9"], body[data-area="a9"] .scene{background-image:url(art/web/b
 body[data-area="a10"], body[data-area="a10"] .scene{background-image:url(art/web/bg_aurora.webp)}
 body[data-area="a11"], body[data-area="a11"] .scene{background-image:url(art/web/bg_maze.webp)}
 body[data-area="a12"], body[data-area="a12"] .scene{background-image:url(art/web/bg_concerthall.webp)}
+body[data-area="a13"], body[data-area="a13"] .scene{background-image:url(art/web/bg_rooftop.webp)}
 body[data-area="u1"], body[data-area="u1"] .scene{background-image:url(art/web/bg_ura.webp)}
 .unlock.ura-unlock{background:linear-gradient(135deg,rgba(74,45,134,.75),rgba(35,48,111,.75));border:1px solid #e0b64a}.unlock.ura-unlock .btn{grid-column:1/-1}.unlock .thumb{background-position:50% 14%}
 .atab{position:relative}.atab.ura{grid-column:1/-1;background:linear-gradient(135deg,#4a2d86,#23306f);border-color:#e0b64a}.atab.ura b,.atab.ura small,.atab.ura span{color:#fff3cf}.atab.ura.on{box-shadow:0 0 0 3px #ffd84a}
@@ -1891,6 +1892,14 @@ Object.assign(PAT, {
 // 2026-12-11 ポップ版7：エリア7「ハネて回る遊園地」。swing:true＝シャッフル（裏の8分を拍の2/3へ）／beats:3＝3拍子
 // 名前は譜面の中身に合わせた（ステージ9の13〜22は「〇〇（シャッフル）」）
 Object.assign(PAT, {
+  // 版87：エリア13「16分のシャッフル」のお手本つきの4つ（sw16＝16分がハネる）
+  hs1: { name: 'ハネる16分・3拍目', yomi: 'タアアアタアアアタタタタタアアア', abc: 'c2 c2 c/c/c/c/ c2', sw16: true },
+  hs2: { name: 'ハネる16分・タアタタ', yomi: 'タアアアタアタタタアアアタアタタ', abc: 'c2 cc/c/ c2 cc/c/', sw16: true },
+  hs3: { name: 'ハネる16分・くり返し', yomi: 'タタタタタアアアタタタタタアアア', abc: 'c/c/c/c/ c2 c/c/c/c/ c2', sw16: true },
+  hs4: { name: 'ハネる16分・8分と一緒に', yomi: 'タアタアタタタタタアタアタアアア', abc: 'cc c/c/c/c/ cc c2', sw16: true },
+  he1: { name: '例', yomi: '', abc: 'c3/2c/ c2 cc c3/2c/', sw16: true, gen: true }, he2: { name: '例', yomi: '', abc: 'c2 c3/2c/ c/c/c/c/ cc', sw16: true, gen: true }, he3: { name: '例', yomi: '', abc: 'c/cc/ cc c3/2c/ c2', sw16: true, gen: true },
+  he4: { name: '例', yomi: '', abc: 'z/c/c/c/ c2 cc cc/c/', sw16: true, gen: true }, he5: { name: '例', yomi: '', abc: 'c2 c/z/c/c/ c3/2c/ cc', sw16: true, gen: true }, he6: { name: '例', yomi: '', abc: 'cc zc/c/ c2 c/c/c/c/', sw16: true, gen: true },
+  he7: { name: '例', yomi: '', abc: 'c2 cc/c/- cc c2', sw16: true, gen: true }, he8: { name: '例', yomi: '', abc: 'cc c/c/c/c/- c2 cc', sw16: true, gen: true }, he9: { name: '例', yomi: '', abc: 'c3/2c/- cc c2 cc/c/', sw16: true, gen: true },
   w1:  { name: 'シャッフル基本（全部）', yomi: 'タタタタタタタタ', abc: 'cc cc cc cc', swing: true },
   w2:  { name: '4分＋8分シャッフル',     yomi: 'タアタタタアタタ', abc: 'c2 cc c2 cc', swing: true },
   w3:  { name: '8分＋4分シャッフル',     yomi: 'タタタアタタタア', abc: 'cc c2 cc c2', swing: true },
@@ -1934,7 +1943,8 @@ const ART_FILE = { donguri: "donguri", ghost: "ghost", owl: "owl", bee: "bee", b
   sanrendaruma: "sanrendaruma", mitsugoshirokuma: "mitsugoshirokuma", yasumiseiuchi: "yasumiseiuchi", nakanukitonakai: "nakanukitonakai", auroramammoth: "auroramammoth",
   syncopeooga: "syncopeooga", futentaurus: "futentaurus", rhythmkaiser: "rhythmkaiser",
   maze1: "mz_tatamander", maze2: "mz_ntakamome", maze3: "mz_takkarakuda", maze4: "mz_tsunagihebi", mazeboss: "mz_magumaguma",
-  futakuchiyagi: "futakuchiyagi", matagikangaroo: "matagikangaroo", shufflepanda: "shufflepanda", mujirushimogura: "mujirushimogura", maestrolion: "maestrolion" }; // 版78：絵は仮（色ちがい）
+  futakuchiyagi: "futakuchiyagi", matagikangaroo: "matagikangaroo", shufflepanda: "shufflepanda", mujirushimogura: "mujirushimogura", maestrolion: "maestrolion",
+  hazumibatta: "hazumibatta", skipshimauma: "skipshimauma", nukiashiitachi: "nukiashiitachi", taitenagazaru: "taitenagazaru", groovegorilla: "groovegorilla" }; // 版78：絵は仮（色ちがい）
 const ART = {};
 for (const k in ART_FILE) ART[k] = `<img src="art/web/${ART_FILE[k]}.webp" alt="" draggable="false" decoding="async">`;
 
@@ -2032,12 +2042,17 @@ Object.assign(PAT, {
    どの譜面にも4分音符と8分音符と16分音符が入る。gen：1＝16分は1拍だけ／2＝16分が2拍・片方に休符／3＝付点とシンコペーション／4＝拍をまたぐタイ／5＝全部（ボス。4小節に1回は3連符の小節） */
 const MZ_A = ['c/c/c/c/', 'cc/c/', 'c/c/c'], MZ_R = ['z/c/c/c/', 'zc/c/', 'c/c/c/z/', 'c/z/c/c/', 'c/c/z/c/'], MZ_D = ['c3/2c/', 'c/cc/', 'c/c3/2'],
   MZ_T = ['cc/c/- cc', 'c/c/c/c/- c2', 'c3/2c/- cc', 'c/cc/- cc/c/', 'c/c/c- cc/c/', 'cc/c/- cc/c/', 'cc- cc/c/', 'c/cc/- cc'], MZ_TRI = ['tr1', 'tr2', 'tr3', 'tr6', 'tr4'];
+const MZ_H = ['c3/2c/', 'c3/2c/', 'c/cc/']; // 版87：ハネる16分の「タッカ」と「タッタッ」。g：21＝タッカ／22＝休符／23＝タイ／24＝全部（ボス）
 const MZ_USED = []; // 最近出した譜面（戦いをまたいで、しばらく同じものを出さない）
 function mazeMake(g) {
   const any = a => a[Math.floor(Math.random() * a.length)], mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   let abc = '';
   for (let n = 0; n < 200; n++) {
-    const u = g === 1 ? [any(MZ_A), 'c2', 'cc', any(['c2', 'cc', 'cc'])]
+    const u = g === 21 ? [any(MZ_H), any([...MZ_H, ...MZ_A]), 'c2', 'cc']
+      : g === 22 ? [any(MZ_R), any(['c3/2c/', ...MZ_A]), 'c2', 'cc']
+      : g === 23 ? (t => [t, 'c2', /cc( |-|$)/.test(t) ? any(['c3/2c/', ...MZ_A]) : 'cc'])(any(MZ_T))
+      : g === 24 ? (Math.random() < 0.5 ? [any(MZ_T), any([...MZ_H, ...MZ_R]), 'c2'] : [any(MZ_H), any(MZ_R), any([...MZ_A, ...MZ_H]), any(['c2', 'cc'])])
+      : g === 1 ? [any(MZ_A), 'c2', 'cc', any(['c2', 'cc', 'cc'])]
       : g === 2 ? [any(MZ_A), any(MZ_R), 'c2', 'cc']
       : g === 3 ? [any(MZ_D), any(Math.random() < 0.5 ? MZ_D : MZ_A), 'c2', 'cc']
       : g === 4 ? (t => [t, 'c2', Math.random() < 0.5 && /cc( |-|$)/.test(t) ? any(MZ_A) : 'cc'])(any(MZ_T))
@@ -2052,8 +2067,9 @@ function mazeNext(b) {
   if (b.mon.gen >= 6) return phraseNext(b); // 版84
   const g = b.mon.gen, n = b.genN++;
   if (g === 5 && n % 4 === 3) { let t; do { t = MZ_TRI[Math.floor(Math.random() * MZ_TRI.length)]; } while (t === b.genTri); return (b.genTri = t); }
-  const abc = mazeMake(g), id = 'mz' + n; PAT[id] = { name: 'まぜ読みの譜面', yomi: yomiOf(abc), abc, gen: true }; return id;
+  const abc = mazeMake(b.mon.hane ? 20 + g : g), id = 'mz' + n; PAT[id] = { name: 'まぜ読みの譜面', yomi: yomiOf(abc), abc, gen: true, sw16: !!b.mon.hane }; return id; // 版87：hane＝16分がハネる相手
 }
+Object.keys(PAT).forEach(k => { if (/^he\d$/.test(k)) PAT[k].yomi = yomiOf(PAT[k].abc); }); // 版87：例の読みは記譜から作る
 /* ========== 版84：エリア12「本物の楽譜」。2小節で1つのまとまり（フレーズ）を作り、1段に並べて出す ==========
    gen：6＝2小節続けて／7＝小節の線をまたぐタイ／8＝シャッフル（ハネる8分と3連符。1小節を12に刻む）／9＝光も拍の目印もなし（付点・タイも）／10＝ボス（シャッフル以外の全部）
    PATの印：pair＝せまい幅で描く／ph＝前半0・後半1／mate＝となりの小節／tieIn・tieOut＝小節の線をまたぐタイ／shuf＝シャッフル */
@@ -2166,6 +2182,8 @@ const AREAS = [
     desc: 'お手本なし・読みがななし。譜面は毎回ちがう。4分・8分・16分が混ざったリズムを、自分の目で読もう。' },
   { id: 'a12', no: 12, name: '本物の楽譜', bg: 'bg_concerthall', boss: 'ボス', stage: '本物の楽譜へ',
     desc: '2小節ずつ、4小節分の楽譜がならぶ。小節をまたぐタイ、シャッフル、目印のない楽譜も。ここで読めたら、本物の楽譜も読める。' },
+  { id: 'a13', no: 13, name: '16分のシャッフル', short: 'ハネる16分', bg: 'bg_rooftop', boss: 'ボス', stage: 'ハネる16分へ',
+    desc: 'ゆっくりのテンポで「タッカ・タッカ」とハネる16分音符。楽譜の形は今までと同じ。右上に「16分ハネ」の札があったら、ハネて叩こう。' },
   // 版75：裏ボス。need のエリアをクリアすると開く（ひとつ前のエリアではない）。ura＝番号の代わりに「裏ボス」と出し、3体ともボスの見せ方をする。エリアを足すときは、この行の前に入れる
   { id: 'u1', ura: true, need: 'a6', no: '裏', name: 'ひみつの神殿', bg: 'bg_ura', boss: '裏ボス', stage: '裏ボス',
     desc: '火山のいちばん奥で、3体の裏ボスが待っている。付点・タイ・シンコペーションの難しい組み合わせが、毎回かならず出る。' },
@@ -2181,7 +2199,8 @@ if (!(SAVE.areaV >= 2)) {
   SAVE.areaV = 2; persist();
 }
 if (SAVE.areaV < 3) { if (SAVE.curArea === 10) SAVE.curArea = 11; SAVE.areaV = 3; persist(); }
-if (SAVE.areaV < 4) { if (SAVE.curArea === 11) SAVE.curArea = 12; SAVE.areaV = 4; persist(); } // 版78：エリア11を足したので、裏ボスの番号が1つうしろへ
+if (SAVE.areaV < 4) { if (SAVE.curArea === 11) SAVE.curArea = 12; SAVE.areaV = 4; persist(); }
+if (SAVE.areaV < 5) { if (SAVE.curArea === 12) SAVE.curArea = 13; SAVE.areaV = 5; persist(); } // 版78：エリア11を足したので、裏ボスの番号が1つうしろへ
 
 /* ========== モンスター ========== */
 const PH_EG = { // 版84：エリア12の出会い画面に出す例
@@ -2561,20 +2580,46 @@ const MONSTERS = [
     flavor: 'エリア12のボス。たてがみが楽譜でできた大指揮者。この指揮で最後まで演奏できた者は、どこへ行っても楽譜が読めるという。',
     teach: 'エリア12の総まとめ（本物の楽譜）',
     say: { appear: 'ようこそ、わたしのホールへ。さあ、最後まで読みきってみたまえ！', lose: 'ブラボー！ きみはもう、りっぱな楽譜の読み手だ！', win: '止まるな！ まちがえても、音楽は続いていくのだ！' } },
+  // ---- エリア13「16分のシャッフル」（版87）。hane＝16分がハネる。2体目からの譜面は mazeMake が毎回作る ----
+  { id: 'hazumibatta', area: 12, name: 'ハズミバッタ', bpm: 54, mode: 'call', kill: 4, moves: ['hs1', 'hs2', 'hs3', 'hs4'], hardUp: 8,
+    skill: 'お手本をまねしよう', skillText: '16分音符が「タッカタッカ」とハネる。1つ目を長く、2つ目を短く。まずはお手本をよく聞いて、同じようにハネよう。',
+    flavor: '太鼓の上で一日中はねているバッタ。まっすぐ歩くのは、ちょっと苦手。',
+    teach: 'ハネる16分の基本',
+    say: { appear: 'ようこそ！ ここでは16分もはねるよ！', lose: 'いいハネだ！ きみの足にも、バネがついてるね！', win: 'まっすぐになってたよ。もっと「タッカタッカ」！' } },
+  { id: 'skipshimauma', area: 12, name: 'スキップシマウマ', bpm: 54, mode: 'rush', kill: 7, gen: 1, hane: true, moves: [], eg: ['he1', 'he2', 'he3'], hardUp: 8,
+    skill: 'お手本なし', skillText: '付点8分と16分の「タッカ」が出る。ハネる曲では、まん中をしっかりのばして、短い音は次の拍のすぐ前に。',
+    flavor: 'どこへ行くにもスキップのシマウマ。スキップのリズムは、そのまま「タッカ」になっている。',
+    teach: '「タッカ」のリズム',
+    say: { appear: 'タッカ、タッカ！ スキップでついておいで！', lose: 'きみのスキップ、完ぺき！ しまもようも喜んでるよ', win: 'おや、足がもつれたかな？ ゆっくりでいいんだよ' } },
+  { id: 'nukiashiitachi', area: 12, name: 'ヌキアシイタチ', bpm: 56, mode: 'rush', kill: 7, gen: 2, hane: true, moves: [], eg: ['he4', 'he5', 'he6'], hardUp: 8,
+    skill: 'お手本なし', skillText: '16分休符が混ざる。休みのところで、心の中の「タッカ」を止めないこと。',
+    flavor: '抜き足、差し足、しのび足。音を1つだけぬすんで、休符とすりかえていくイタチ。',
+    teach: 'ハネる16分と休符',
+    say: { appear: 'シーッ……音を1つ、いただいたよ。どれか分かるかな？', lose: 'バレてたか！ ぬすんだ音は、ぜんぶ返すよ', win: 'フフ、休符で足音が聞こえたぞ' } },
+  { id: 'taitenagazaru', area: 12, name: 'タイテナガザル', bpm: 56, mode: 'rush', kill: 7, gen: 3, hane: true, moves: [], eg: ['he7', 'he8', 'he9'], hardUp: 8,
+    skill: 'お手本なし', skillText: '拍をまたいで音がつながる。つないだ先は叩かずに、ハネた短い音からそのままのばそう。',
+    flavor: '長い腕で、となりの拍の音までつかまえるテナガザル。ネクタイはもちろん、音符をつなぐタイの形。',
+    teach: 'ハネる16分とタイ',
+    say: { appear: 'ほら、となりの拍まで手がとどくよ', lose: 'きみのほうが、ずっと先まで見えていたねえ', win: 'つないだ音は、はなさないでね' } },
+  { id: 'groovegorilla', area: 12, name: 'グルーヴゴリラ', bpm: 58, mode: 'rush', kill: 14, boss: true, gen: 4, hane: true, moves: [], eg: [], hardUp: 8,
+    skill: 'お手本なし', skillText: 'タッカ・休符・タイが全部まざる。体を軽くゆらして、4つの拍を感じながら読もう。',
+    flavor: 'エリア13のボス。屋上のパーティーの主役。胸をたたく音まで、きれいにハネている。',
+    teach: 'エリア13の総まとめ（16分のシャッフル）',
+    say: { appear: 'パーティーの始まりだ！ おれのビートに乗れるか！', lose: '最高のノリだ！ 今夜の主役は、きみだ！', win: 'まだ体がかたいぞ！ 肩の力をぬいて、もう1曲いこう！' } },
   // ---- 裏ボスの神殿（版75）。どのリズムにも、付点・タイ・シンコペーションのどれかが入っている ----
-  { id: 'syncopeooga', area: 12, ura: true, name: 'シンコペオーガ', bpm: 62, mode: 'rush', kill: 10, hardUp: 10,
+  { id: 'syncopeooga', area: 13, ura: true, name: 'シンコペオーガ', bpm: 62, mode: 'rush', kill: 10, hardUp: 10,
     moves: ['y1', 'y2', 'y3', 'y4', 'y5', 'y6', 'y7', 'y8'],
     skill: 'お手本なし', skillText: 'お手本なし。どの小節にも、拍の頭をずらした「タタアタ」が出る。足で拍をふんだまま、手だけをずらそう。',
     flavor: '裏ボスの1番手。拍の頭をわざとずらして叩く、太鼓の鬼。ずれているのに、足ぶみだけは絶対にくずれない。',
     teach: 'シンコペーションの難しい組み合わせ（初見）',
     say: { appear: 'ガハハ！ 火山のボスを倒したか。だが、おれの「ずらし」は読めるかな！', lose: 'ガハ…ハ……いい裏拍だ。先へ行け、もっとすごいのがいるぞ', win: 'ガハハ！ 足が止まっているぞ！ 拍を見失ったな！' } },
-  { id: 'futentaurus', area: 12, ura: true, name: 'フテンタウロス', bpm: 62, mode: 'rush', kill: 10, hardUp: 10,
+  { id: 'futentaurus', area: 13, ura: true, name: 'フテンタウロス', bpm: 62, mode: 'rush', kill: 10, hardUp: 10,
     moves: ['y9', 'y10', 'y11', 'y12', 'y13', 'y14', 'y15', 'y16'],
     skill: 'お手本なし', skillText: 'お手本なし。どの小節にも、付点かタイが出る。のばす音の「ア」を心の中で言って、つぎの音まで待とう。',
     flavor: '裏ボスの2番手。音符の横の小さな点を、よろいいっぱいに集めている。のばす長さを、1ミリもまちがえない。',
     teach: '付点とタイの難しい組み合わせ（初見）',
     say: { appear: 'フンッ！ 点の重み、のばしの重み……その身で受けてみよ', lose: '見事だ。おぬしの付点、わしのよろいに刻んでおこう', win: 'フンッ！ のばしが短い。待つことを知らぬな' } },
-  { id: 'rhythmkaiser', area: 12, ura: true, name: 'リズムカイザー', bpm: 62, mode: 'rush', kill: 14, boss: true, accel: true, hardUp: 10,
+  { id: 'rhythmkaiser', area: 13, ura: true, name: 'リズムカイザー', bpm: 62, mode: 'rush', kill: 14, boss: true, accel: true, hardUp: 10,
     moves: ['y17', 'y18', 'y19', 'y20', 'y21', 'y22', 'y23', 'y24', 'y3', 'y11'],
     skill: 'だんだん速くなる', skillText: 'お手本なし。休符・付点・タイ・シンコペーションが全部まざり、1小節ごとにテンポが2ずつ上がる（最大+12）。息つぎの4分音符もほとんどない。最後まで拍をはなすな！',
     flavor: 'すべての裏ボスを束ねる、リズムの皇帝。黄金の指揮棒をひとふりすると、星までが16分で動きだす。',
@@ -2713,6 +2758,15 @@ const GEAR = [
     place: { x: 50, y: 10.5, w: 35.5 }, cut: [49, 17.0, 51], flat: true },
   { id: 'maestrosword', slot: 'weapon', name: 'マエストロの剣', img: 'gear_maestrosword', from: 'maestrolion', st: { atk: 63 }, desc: 'マエストロライオンからゆずりうけた、指揮棒の形の白い剣。',
     place: { x: 29.7, y: 40.1, w: 50.1 } },
+  // 版87：エリア13の装備
+  { id: 'hedgehog', slot: 'pet', name: 'おともハリネズミ', img: 'gear_hedgehog', from: 'hazumibatta', st: { atk: 23, hp: 36 }, desc: 'レコードに乗ってついてくるハリネズミ。ヘッドホンは、いつもノリノリ。',
+    place: { x: 77.2, y: 29.3, w: 36.0 } },
+  { id: 'boomboxpack', slot: 'back', name: 'ラジカセのリュック', img: 'gear_boomboxpack', from: 'skipshimauma', st: { def: 10, hp: 94 }, desc: '歩くたびに低音がひびく、大きなスピーカーつきのリュック。',
+    place: { x: 50.1, y: 41.0, w: 66.0 } },
+  { id: 'djcap', slot: 'head', name: 'DJのキャップ', img: 'gear_djcap', from: 'nukiashiitachi', st: { def: 15, hp: 68 }, desc: '16分音符のバッジがついたキャップ。かぶると、体が自然にゆれる。',
+    place: { x: 50, y: 12.6, w: 28.0 }, cut: [49, 17.0, 51], flat: true },
+  { id: 'grooveaxe', slot: 'weapon', name: 'グルーヴのギターアックス', img: 'gear_grooveaxe', from: 'groovegorilla', st: { atk: 66 }, desc: 'エレキギターの形をした、夕焼け色の大きなオノ。',
+    place: { x: 29.7, y: 40.1, w: 50.1 } },
   { id: 'ogrehelm', slot: 'head', name: '鬼の角かぶと', img: 'gear_ogrehelm', from: 'syncopeooga', st: { def: 16, hp: 80 }, desc: 'シンコペオーガに認められた者だけがかぶれる、金の角のかぶと。',
     place: { x: 50, y: 9.9, w: 28.5 }, cut: [49, 17.0, 51], flat: true },
   { id: 'darkwings', slot: 'back', name: '夜の帝王のつばさ', img: 'gear_darkwings', from: 'futentaurus', st: { def: 11, hp: 100 }, desc: '金の付点がかがやく、夜空色の大きなつばさ。',
@@ -2772,7 +2826,7 @@ function grantGearLv() {
 grantGearLv();
 const gearImg = g => `art/web/${g.img}.webp`;
 // 主人公＋装備を重ねた絵。版68：後ろから せなか → 主人公 → せなかの前の部品（肩） → 帽子 → 武器 → にぎった手 → おとも
-const GEAR_FRONT = { owlcape: 'front_owlcape', flamecape: 'front_flamecape', starcape: 'front_starcape', batwings: 'front_strap_bat', birdwings: 'front_strap_bird', oasiscape: 'front_oasiscape', darkwings: 'front_strap_bat', windupkey: 'front_strap_key', scorewings: 'front_strap_bird', curtaincape: 'front_curtaincape' };
+const GEAR_FRONT = { owlcape: 'front_owlcape', flamecape: 'front_flamecape', starcape: 'front_starcape', batwings: 'front_strap_bat', birdwings: 'front_strap_bird', oasiscape: 'front_oasiscape', darkwings: 'front_strap_bat', windupkey: 'front_strap_key', scorewings: 'front_strap_bird', curtaincape: 'front_curtaincape', boomboxpack: 'front_strap_key' };
 function heroFig(cls) {
   const G = gearSave(), H = HEROES.find(h => h.id === G.hero) || HEROES[0], E = G.equip;
   const layer = slot => { const g = GEAR_BY[E[slot]]; if (!g) return ''; const P = (H.id === 'b' && g.placeB) || g.place;
@@ -2784,7 +2838,7 @@ function heroFig(cls) {
   const front = GEAR_BY[E.back] && GEAR_FRONT[E.back] ? full(GEAR_FRONT[E.back], 'front') : '', armed = !!GEAR_BY[E.weapon], hand = armed ? `<img class="hg full hand" src="art/web/grip_front.webp" alt="" draggable="false">` : ''; // 指だけ（武器の前）
   return `<span class="hero-fig ${cls || ''}" aria-hidden="true">${layer('back')}${inner}<img class="hg base" src="art/web/${armed ? `hero_${H.id}_grip` : H.img}.webp" alt="" draggable="false"${clip}>${front}${layer('head')}${layer('weapon')}${hand}${layer('pet')}</span>`;
 }
-const GEAR_LG = new Set(['boater2', 'captainhat', 'crown', 'darkwings', 'knithat', 'ogrehelm', 'scorehat', 'scorewings', 'scholarcap']); // 版76：絵がわくいっぱいに描いてある装備。一覧では少し小さくする（文字にかぶらないように）
+const GEAR_LG = new Set(['boater2', 'captainhat', 'crown', 'darkwings', 'knithat', 'ogrehelm', 'scorehat', 'scorewings', 'scholarcap', 'djcap']); // 版76：絵がわくいっぱいに描いてある装備。一覧では少し小さくする（文字にかぶらないように）
 const gearNewCount = () => { const G = gearSave(); return GEAR.filter(g => G.owned[g.id] && !G.seen[g.id]).length; };
 function escH(t) { return String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
 function playerCardHtml(withBtn) {
@@ -2860,6 +2914,7 @@ const beatsOf = id => PAT[id].beats || 4; // 2026-12-11 エリア7：3拍子は 
 const divOf = id => PAT[id].yomi.length / beatsOf(id);
 // シャッフル（swing:true）：裏の8分を、拍の2/3（3連符の3つ目）に置く。リズムトレーナーの標準シャッフル（0.67）と同じ
 const SWING = 2 / 3;
+const HANE16 = [1 / 3, 5 / 6]; // 版87：16分のシャッフル。8分を3つに分けた3つ目に、裏の16分を置く
 // 刻み s の時刻。シャッフルの小節は、裏の8分だけ後ろにずれる
 function slotT(M, s) { const b = Math.floor(s / M.div), r = s % M.div; return M.start + b * M.beat + (M.swing && r ? M.swing * M.beat : M.sw16 && r % 2 ? M.sw16[r >> 1] * M.beat : r * M.sd); } // 版80：sw16＝16分がハネる曲
 function slotAt(M, t) { let s = 0; while (s < M.n - 1 && slotT(M, s + 1) <= t) s++; return s; }
@@ -2894,6 +2949,7 @@ const curX = (s, step, xs) => { XS = xs || 1; const x = nxu(s * step) - UW * ste
 const REAL_X0 = 60, PAIR_X = 0.88; // PAIR_X＝版84：2小節を並べるときの、音符の間かくのちぢめ方
 function renderNotation(patId, withCursor, help, hane) {
   const p = PAT[patId]; if (!p) return '';
+  hane = hane || p.sw16;
   help = help || 0; if (help >= 2) withCursor = false;
   const nb = p.beats || 4, toks = parseAbc(p.abc), L = p.yomi.length, step = nb * 4 / L, is16 = L === nb * 4;
   const VW = p.pair ? 344 : VBW, X0 = p.pair && !p.sig ? 26 : REAL_X0; // 版84：pair＝2小節を1段に並べるので、1小節の幅をせまくする
@@ -3415,7 +3471,7 @@ function bplay(X, buf, t, vol, o) { // X＝{ c, out }。o：pan（左右）／le
 }
 // エリアごとのコード進行（1小節に1つ）。3拍子の小節はワルツの進行
 const BAND_PROG = { a1: ['G', 'Em', 'C', 'D'], a2: ['C', 'Am', 'F', 'G'], a3: ['Am', 'F', 'G', 'Em'], a4: ['D', 'Bm', 'G', 'A'],
-  a5: ['E', 'C#m', 'A', 'B'], a6: ['Em', 'C', 'D', 'B7'], a7: ['A7', 'D7', 'A7', 'E7'], a8: ['D', 'A', 'Bm', 'G'], a9: ['Am', 'F', 'G', 'E7'], a10: ['A', 'C#m', 'D', 'E7'], a11: ['Am', 'F', 'C', 'G'], a12: ['D', 'A', 'Bm', 'G'], u1: ['Em', 'G', 'D', 'B7'], waltz: ['G', 'D7', 'D7', 'G', 'C', 'G', 'D7', 'G'] };
+  a5: ['E', 'C#m', 'A', 'B'], a6: ['Em', 'C', 'D', 'B7'], a7: ['A7', 'D7', 'A7', 'E7'], a8: ['D', 'A', 'Bm', 'G'], a9: ['Am', 'F', 'G', 'E7'], a10: ['A', 'C#m', 'D', 'E7'], a11: ['Am', 'F', 'C', 'G'], a12: ['D', 'A', 'Bm', 'G'], a13: ['Am', 'D7', 'G', 'E7'], u1: ['Em', 'G', 'D', 'B7'], waltz: ['G', 'D7', 'D7', 'G', 'C', 'G', 'D7', 'G'] };
 function bandProg(area, beats) { return beats === 3 ? BAND_PROG.waltz : BAND_PROG[(AREAS[area] || AREAS[0]).id] || BAND_PROG.a1; }
 function bandChord(M) { // 4拍子と3拍子が入れかわるボスでも、それぞれの進行が順に進むように（拍子ごとに数える）
   const pr = bandProg(B.mon.area, M.beats), key = M.beats === 3 ? 'w' : 'n'; B.bar[key] = (B.bar[key] || 0) + 1; return pr[(B.bar[key] - 1) % pr.length]; }
@@ -3438,7 +3494,8 @@ function bandSting(X, kind, t, chord) {
   bplay(X, bassNote(c, bassMidi(chord)), T, BV.sBass, { len: 1.6 });
 }
 // 版40：エリアごとの伴奏の曲調（森＝フォーク／草原＝ポップ／洞窟＝裏拍のレゲエ風／空島＝ふんわり／からくり街＝オルゴール／火山＝ロック／遊園地＝スウィング）
-const BAND_STYLE = { a1: 'folk', a2: 'pop', a3: 'reggae', a4: 'dreamy', a5: 'clock', a6: 'rock', a7: 'swing', a8: 'reggae', a9: 'clock', a10: 'aurora', a11: 'pop', a12: 'pop', u1: 'rock' }; // 版75：aurora＝3連のバラード（ピアノの3連打）
+const BAND_STYLE = { a1: 'folk', a2: 'pop', a3: 'reggae', a4: 'dreamy', a5: 'clock', a6: 'rock', a7: 'swing', a8: 'reggae', a9: 'clock', a10: 'aurora', a11: 'pop', a12: 'pop', a13: 'groove', u1: 'rock' }; // 版87：groove＝16分がハネるゆっくりのビート
+// // 版75：aurora＝3連のバラード（ピアノの3連打）
 function bandStyle(area) { return BAND_STYLE[(AREAS[area] || AREAS[0]).id] || 'folk'; }
 function bandPeek(M) { const pr = bandProg(B.mon.area, M.beats), key = M.beats === 3 ? 'w' : 'n'; return pr[(B.bar[key] || 0) % pr.length]; } // つぎの小節の和音（ベースのつなぎの音に使う）
 // 伴奏：刻みごとに呼ぶ。0小節目のカウントは「カッ・カッ・カッ・カッ」とシェイカー。3拍子はワルツ「ブン・チャッ・チャッ」
@@ -3461,15 +3518,16 @@ function bandSlot(X, M, s, t, nori) {
       if (b === 0 || b === 2) bplay(X, bandBuf(c, 'kick'), t, BV.kick * (b === 0 ? 1 : 0.85));
       if (b % 2) bplay(X, bandBuf(c, 'slap'), t, BV.slap); }
   } else {
-    const hat16 = (st === 'clock' || st === 'rock') && d === 4;
+    const hat16 = (st === 'clock' || st === 'rock' || st === 'groove') && d === 4;
     if (st === 'aurora') bplay(X, bandBuf(c, 'hat'), t, BV.hat * (r ? 0.55 : 1));
     else if (e >= 0 || hat16) {
       if (st === 'dreamy') { if (e >= 0) bplay(X, bandBuf(c, 'shaker'), t, BV.shaker * (e % 2 ? 1 : 0.6)); if (e % 2 === 0) bplay(X, bandBuf(c, 'hat'), t, BV.hat * 0.7); }
       else if (st === 'swing') bplay(X, bandBuf(c, e % 2 ? 'hat' : 'hatO'), t, BV.hat * (e % 2 ? 0.8 : 0.55));
       else bplay(X, bandBuf(c, 'hat'), t, BV.hat * (e >= 0 ? (e % 2 ? 0.7 : 1) : 0.45) * (st === 'clock' ? 0.8 : 1));
     }
-    const KICK = { pop: [0, 4, 5], reggae: [0, 4], dreamy: [0, 3], clock: [0, 4], rock: [0, 3, 4], swing: [0, 4], aurora: [0, 3, 4] }[st] || [0, 4];
+    const KICK = { pop: [0, 4, 5], reggae: [0, 4], dreamy: [0, 3], clock: [0, 4], rock: [0, 3, 4], swing: [0, 4], aurora: [0, 3, 4], groove: [0] }[st] || [0, 4];
     if (e >= 0 && KICK.includes(e)) bplay(X, bandBuf(c, 'kkick'), t, BV.kkick * (e === 0 ? 1 : 0.85));
+    if (st === 'groove' && (q === 7 || q === 10)) bplay(X, bandBuf(c, 'kkick'), t, BV.kkick * (q === 7 ? 0.7 : 0.9)); // ハネた「ドド」
     if (back) { if (st === 'reggae' || st === 'dreamy') bplay(X, bandBuf(c, 'stick'), t, BV.rim * (st === 'dreamy' ? 0.8 : 1.1)); else bplay(X, bandBuf(c, 'snare'), t, BV.bsnare * (st === 'swing' ? 0.7 : 1)); }
     if (st === 'clock' && !r) bplay(X, bandBuf(c, 'stick'), t, BV.rim * (b % 2 ? 0.7 : 1)); // 時計の「チク・タク」
     if (s === 0 && phrase === 1 && M.k > 1) bplay(X, bandBuf(c, 'crash'), t, BV.crashS, { pan: 0.3 }); // 4小節のまとまりの頭にシンバル
@@ -3481,6 +3539,7 @@ function bandSlot(X, M, s, t, nori) {
   const root = bassMidi(ch), nx = M.next ? bassMidi(M.next) : root, appr = nx === root ? root + 7 : nx + (nx > root ? -1 : 1);
   const bass = (m, len, v) => bplay(X, bassNote(c, m), t, BV.bass * (v || 1), { len });
   if (M.swing || M.shuf) { if (!r) bass(root + [0, /m/.test(ch) ? 3 : 4, 7, 9][b], M.beat * 0.9); } // シャッフル：ブギのベース（ルート・3度・5度・6度）
+  else if (st === 'groove') { const g = { 0: [root, 0.7, 1], 3: [root, 0.16, 0.75], 7: [root + 7, 0.16, 0.8], 8: [root, 0.45, 0.95], 10: [root + 12, 0.4, 0.75], 15: [appr, 0.16, 0.8] }[q]; if (g) bass(g[0], M.beat * g[1], g[2]); }
   else if (e >= 0) {
     if (st === 'aurora') { if (e === 0) bass(root, M.beat * 1.7); else if (e === 4) bass(root + 7, M.beat * 1.5, 0.9); else if (e === 7) bass(appr, M.beat * 0.3, 0.85); }
     else if (st === 'pop' || st === 'rock') { if (e === 7) bass(appr, M.beat * 0.45, 0.9); else bass(root, M.beat * 0.45, e % 2 ? 0.75 : 1); }
@@ -3494,6 +3553,7 @@ function bandSlot(X, M, s, t, nori) {
     if (e === 0 || e === 2 || e === 6) bplay(X, guitarStrum(c, ch, 'dn'), t, BV.dn * (e === 0 ? 1.1 : 0.9), { len: M.beat * (e === 2 ? 0.48 : 0.5) });
     else if (e === 3 || e === 5 || e === 7) bplay(X, guitarUp(c, ch), t, BV.up, { len: M.beat * (e === 3 ? 0.98 : 0.48) });
   } else if (st === 'aurora') { bplay(X, epChord(c, ch), t, BV.ep * (r ? 0.5 : 0.85), { len: M.beat / d * 0.8 }); if (s === 0) bplay(X, glockNote(c, voicing(ch, 72)[0] + 12), t, BV.glock * 0.8); }
+  else if (st === 'groove') { if (q === 0) bplay(X, epChord(c, ch), t, BV.ep, { len: M.beat * 1.5 }); else if (q === 7) bplay(X, epChord(c, ch), t, BV.ep * 0.75, { len: M.beat * 1.9 }); }
   else if (st === 'pop') { if (e === 0) bplay(X, epChord(c, ch), t, BV.ep, { len: M.beat * 1.45 }); else if (e === 3) bplay(X, epChord(c, ch), t, BV.ep * 0.8, { len: M.beat * 2.4 }); }
   else if (st === 'reggae') { if (e >= 0 && e % 2) bplay(X, guitarStrum(c, ch, 'chop'), t, BV.chop * 1.5); if (e === 0) bplay(X, epChord(c, ch), t, BV.ep * 0.6, { len: M.len - 0.05 }); }
   else if (st === 'dreamy') { const v = voicing(ch, 60), arp = [0, 1, 2, 3, 2, 1, 2, 1].map(i => v[i % v.length] + (i === 3 && v.length < 4 ? 12 : 0)); if (e >= 0) bplay(X, epNote(c, arp[e]), t, BV.epn * (e === 0 ? 1.1 : 0.85), { len: M.beat * 1.2 }); if (e === 0) bplay(X, epChord(c, ch), t, BV.ep * 0.45, { len: M.len - 0.05 }); }
@@ -3645,7 +3705,7 @@ function startBattle(i, opts) {
   // 伴奏（バンド）の入口。0小節目のカウントは、最初に叩く譜面の拍の数（3拍子／4拍子）とハネ具合に合わせる
   B.band = makeBand(c, postOut); B.X = { c, out: B.band, style: m.band || bandStyle(m.area) }; B.bar = {}; B.nori = false;
   const firstPat = isTest ? null : B.mode === 'rush' ? (B.preset = m.gen ? mazeNext(B) : (a => a[Math.floor(Math.random() * a.length)])(meterMoves(B))) : B.moves[0];
-  B.countBeats = firstPat ? beatsOf(firstPat) : 4; B.countSwing = !!(firstPat && PAT[firstPat].swing); B.countTri = !!(firstPat && PAT[firstPat].tri); // 版75：3連符の相手は、カウントのシェイカーも3つ刻み
+  B.countBeats = firstPat ? beatsOf(firstPat) : 4; B.countSwing = !!(firstPat && PAT[firstPat].swing); B.countTri = !!(firstPat && PAT[firstPat].tri); B.count16 = !!(firstPat && PAT[firstPat].sw16); // 版75：3連符の相手は、カウントのシェイカーも3つ刻み
   // 画面
   show('battle');
   setArea(m.area);
@@ -3744,13 +3804,14 @@ function planMeasure(k) {
   }
   // カウント・読む小節は8分刻み（クリックは拍ごとなので同じ）。0小節目のカウントは、最初に叩く譜面と同じ拍の数・ハネ具合
   const beats = pat ? beatsOf(pat) : turn ? B.meter : k === 0 ? (B.countBeats || 4) : 4;
-  const div = pat ? divOf(pat) : k === 0 && B.countTri ? 3 : 2, n = div * beats, beat = 60 / bpm, sd = beat / div;
+  const div = pat ? divOf(pat) : k === 0 && B.countTri ? 3 : k === 0 && B.count16 ? 4 : 2, n = div * beats, beat = 60 / bpm, sd = beat / div;
   const swing = (pat ? PAT[pat].swing : (k === 0 || turn) && B.countSwing) ? SWING : 0;
   const types = pat ? [...PAT[pat].yomi].map(ch => YOMI_TYPE[ch]) : new Array(n).fill('none');
   const M = { k, role, pat, start, div, beats, n, sd, beat, len: beats * beat, swing, bpm, types, nHits: types.filter(t => t === 'hit').length, good: 0, extra: 0, miss: 0 };
   if (turn) M.turn = B.meter;
   if (pat && PAT[pat].mate) M.half = PAT[pat].ph; // 版84：2小節のまとまりの、前半0・後半1
   if (pat && PAT[pat].shuf) M.shuf = true;
+  if (div === 4 && (pat ? PAT[pat].sw16 : B.count16)) M.sw16 = HANE16; // 版87：カウントのシェイカーも、はじめからハネて聞かせる
   M.chord = k === 0 ? null : bandChord(M); // 伴奏の和音（0小節目のカウントは、スティックとシェイカーだけ）
   if (M.chord) M.next = bandPeek(M); // 版40：つぎの和音（ベースが4拍目の裏で次へつなぐ）
   if (B.test && k > 0) { const it = B.test.seq[k - 1]; M.lv = it ? it.lv : 0; M.isRead = !!(it && 'read' in it); M.readPat = it && it.read || null; M.judgeLv = it && it.judge || 0; if (B.sight) M.isRead = k % 2 === 1; }
@@ -3887,7 +3948,7 @@ function staffFor(k, M) {
 // 段 i に譜面を出す。role：now＝今叩く段（「今ここ」の光つき）／next＝つぎの段／empty＝空き（label は空きの段に出す短い文）
 function putStaff(i, pat, k, role, label) {
   const st = $('b-st' + i);
-  const hane = !!(pat && B.song && B.song.def.sw16 && divOf(pat) === 4); // 版80
+  const hane = !!(pat && (PAT[pat].sw16 || (B.song && B.song.def.sw16 && divOf(pat) === 4))); // 版80・87
   st.className = 'staff ' + role + (pat && (hane || PAT[pat].swing || PAT[pat].shuf || (beatsOf(pat) === 3 && !(B.help >= 3))) ? ' mt' : ''); // mt＝右上に「3拍子・ハネる」の札がある段
   const two = pat && PAT[pat].mate; // 版84：2小節を並べる
   if (two) { st.querySelector('.st-nota').innerHTML = pairHtml([pat, two], role === 'now', B.help); const c = st.querySelector('.pb1 .cur'); if (c) c.id = 'cur2'; }
@@ -4973,7 +5034,7 @@ function endSong() {
 }
 // 版80：曲でミスが多かったとき（達成率70%未満）、いちばんつまずいたリズムを練習できる相手を1体だけ選ぶ
 const patOwner = {}; // リズム → それが出てくる最初のエリア（0〜）。どの相手にもない形は2分・4分音符だけなのでエリア1
-MONSTERS.forEach(m => m.moves.forEach(p => { if (!(p in patOwner) && !PAT[p].swing) patOwner[p] = m.area; }));
+MONSTERS.forEach(m => m.moves.forEach(p => { if (!(p in patOwner) && !PAT[p].swing && !PAT[p].sw16) patOwner[p] = m.area; }));
 function songGuide(b, rate) {
   const tq = tendency(b.errs); if (rate >= 70 || (tq && tq.big)) return null; // 全体のずれが大きいときは「音合わせ」の案内だけ
   const by = {}; let hit = 0;
@@ -5078,7 +5139,7 @@ function yomiOf(abc) { // 記譜から読みを作る（8分刻みで書けれ�
   toks.forEach((t, i) => { const pv = toks[i - 1], held = pv && pv.kind === 'n' && pv.tie; for (let k = 0; k < t.dur / step; k++) y += t.kind === 'r' ? 'ン' : k === 0 && !held ? 'タ' : 'ア'; });
   return y;
 }
-const SIGHT_KNOWN = new Set(Object.values(PAT).filter(x => !x.swing && !x.beats).map(x => x.abc));
+const SIGHT_KNOWN = new Set(Object.values(PAT).filter(x => !x.swing && !x.sw16 && !x.beats).map(x => x.abc));
 function sightMake(L, avoid) {
   const any = a => a[Math.floor(Math.random() * a.length)]; let last = 'c2 c2 c4';
   for (let n = 0; n < 400; n++) {
@@ -5537,7 +5598,7 @@ function renderEncounter(i, note) {
   const mt = techCount(m.moves);
   const fore = new Set(idxOfArea(m.area).filter(j => !MONSTERS[j].boss).flatMap(j => MONSTERS[j].moves)), nNew = m.moves.filter(x => !fore.has(x)).length;
   const moves = m.gen
-    ? `<p class="flavor">譜面は毎回新しく作られます。${m.eg.length ? 'たとえば、こんな形です。' : m.gen > 5 ? '4小節ずつ並びます。シャッフル以外の形が全部まざり、3連符の小節も出ます。' : '前の4体の形が全部まざり、3連符の小節も出ます。'}</p>${m.eg.length ? `<div class="move-grid ${m.gen > 5 ? 'pairs' : 'n3'}">${m.eg.map(id => `<div class="move">${m.gen > 5 ? pairHtml(id, false, m.help || 0) : renderNotation(id, false)}</div>`).join('')}</div>` : ''}`
+    ? `<p class="flavor">譜面は毎回新しく作られます。${m.eg.length ? 'たとえば、こんな形です。' : m.gen > 5 ? '4小節ずつ並びます。シャッフル以外の形が全部まざり、3連符の小節も出ます。' : m.hane ? 'タッカ・休符・タイが全部まざります。' : '前の4体の形が全部まざり、3連符の小節も出ます。'}</p>${m.eg.length ? `<div class="move-grid ${m.gen > 5 ? 'pairs' : 'n3'}">${m.eg.map(id => `<div class="move">${m.gen > 5 ? pairHtml(id, false, m.help || 0) : renderNotation(id, false)}</div>`).join('')}</div>` : ''}`
     : isBig(m)
     ? `<p class="flavor">${m.ura ? '付点・タイ・シンコペーションの組み合わせが、毎小節かならず出ます。' : !nNew ? '前の4体のリズムがランダムに出ます。' : nNew < m.moves.length ? '前の4体のリズムに、はじめてのリズムも混ざります。' : `エリア${A.no}の仕上げに、はじめてのリズムが出ます。`}お手本なし。</p>`
     : `<div class="move-grid n${m.moves.length}">${m.moves.map(id => `<div class="move">${renderNotation(id, false)}</div>`).join('')}</div>`;
@@ -5588,7 +5649,7 @@ let settingsFrom = null;
 
 // 版71：図鑑はアルバム。1エリア＝1ページで、その場所の景色に5体が並ぶ。押すと大きな絵（#dexv）が開く
 let dexFrom = 'map';
-const DEX_NAME = { futakuchiyagi: 'フタクチ<wbr>ヤギ', matagikangaroo: 'マタギ<wbr>カンガルー', shufflepanda: 'シャッフル<wbr>パンダ', mujirushimogura: 'ムジルシ<wbr>モグラ', maestrolion: 'マエストロ<wbr>ライオン', maze1: 'まぼろし<wbr>タタマンダー', maze2: 'まぼろし<wbr>ンタカモメ', maze3: 'まぼろし<wbr>タッカラクダ', maze4: 'まぼろし<wbr>ツナギヘビ', mazeboss: 'まぼろし<wbr>マグマグマ', bluesbulldog: 'ブルース<wbr>ブルドッグ', sansannifennec: 'サンサン<wbr>ニフェネック', kanranshaking: 'カンラン<wbr>シャキング', mitsugoshirokuma: 'ミツゴ<wbr>シロクマ', nakanukitonakai: 'ナカヌキ<wbr>トナカイ', sanrendaruma: 'サンレン<wbr>ダルマ', yasumiseiuchi: 'ヤスミ<wbr>セイウチ', auroramammoth: 'オーロラ<wbr>マンモス', syncopeooga: 'シンコペ<wbr>オーガ', futentaurus: 'フテン<wbr>タウロス', rhythmkaiser: 'リズム<wbr>カイザー' }; // 長い名前の折り返し場所
+const DEX_NAME = { hazumibatta: 'ハズミ<wbr>バッタ', skipshimauma: 'スキップ<wbr>シマウマ', nukiashiitachi: 'ヌキアシ<wbr>イタチ', taitenagazaru: 'タイ<wbr>テナガザル', groovegorilla: 'グルーヴ<wbr>ゴリラ', futakuchiyagi: 'フタクチ<wbr>ヤギ', matagikangaroo: 'マタギ<wbr>カンガルー', shufflepanda: 'シャッフル<wbr>パンダ', mujirushimogura: 'ムジルシ<wbr>モグラ', maestrolion: 'マエストロ<wbr>ライオン', maze1: 'まぼろし<wbr>タタマンダー', maze2: 'まぼろし<wbr>ンタカモメ', maze3: 'まぼろし<wbr>タッカラクダ', maze4: 'まぼろし<wbr>ツナギヘビ', mazeboss: 'まぼろし<wbr>マグマグマ', bluesbulldog: 'ブルース<wbr>ブルドッグ', sansannifennec: 'サンサン<wbr>ニフェネック', kanranshaking: 'カンラン<wbr>シャキング', mitsugoshirokuma: 'ミツゴ<wbr>シロクマ', nakanukitonakai: 'ナカヌキ<wbr>トナカイ', sanrendaruma: 'サンレン<wbr>ダルマ', yasumiseiuchi: 'ヤスミ<wbr>セイウチ', auroramammoth: 'オーロラ<wbr>マンモス', syncopeooga: 'シンコペ<wbr>オーガ', futentaurus: 'フテン<wbr>タウロス', rhythmkaiser: 'リズム<wbr>カイザー' }; // 長い名前の折り返し場所
 const dexNo = i => MONSTERS[i].ura ? `裏ボス${noInArea(i)}` : MONSTERS[i].boss ? 'BOSS' : `No.${AREAS[MONSTERS[i].area].no}-${noInArea(i)}`;
 const dexDone = () => MONSTERS.filter(m => SAVE.defeated[m.id]).length;
 function renderDex() {
