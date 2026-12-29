@@ -1,5 +1,5 @@
 <title>リズムトレクエスト</title>
-<meta name="rq-version" content="ポップ版89">
+<meta name="rq-version" content="ポップ版90">
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子・3連符まで、13のエリアを旅する。いちばん奥には裏ボスも。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -827,7 +827,7 @@ body[data-area="a7"], body[data-area="a7"] .scene{background-image:url(art/web/b
 body[data-area="a8"], body[data-area="a8"] .scene{background-image:url(art/web/bg_harbor.webp)}
 body[data-area="a9"], body[data-area="a9"] .scene{background-image:url(art/web/bg_oasis.webp)}
 body[data-area="a10"], body[data-area="a10"] .scene{background-image:url(art/web/bg_aurora.webp)}
-body[data-area="a11"], body[data-area="a11"] .scene{background-image:url(art/web/bg_maze.webp)}
+body[data-area="a11"], body[data-area="a11"] .scene{background-image:url(art/web/bg_scoretown.webp)}
 body[data-area="a12"], body[data-area="a12"] .scene{background-image:url(art/web/bg_concerthall.webp)}
 body[data-area="a13"], body[data-area="a13"] .scene{background-image:url(art/web/bg_rooftop.webp)}
 body[data-area="u1"], body[data-area="u1"] .scene{background-image:url(art/web/bg_ura.webp)}
@@ -943,6 +943,12 @@ body[data-area="u1"], body[data-area="u1"] .scene{background-image:url(art/web/b
 .gstat i.up{background:#27ae60} .gstat i.down{background:#7f8c9d}
 .gear-stnote{margin:0;font-size:12px;color:#dfe8f4;text-align:center;line-height:1.5;max-width:560px}
 .gear-stnote b{color:var(--sun)}
+.md-up{display:flex;align-items:center;gap:8px;width:100%;max-width:560px;margin:8px auto 0;box-sizing:border-box;padding:5px 10px;border-radius:12px;border:1px solid #f7cf62;background:rgba(247,207,98,.14);color:#fff;font:inherit;font-size:13px;font-weight:800;line-height:1.6;text-align:left;cursor:pointer}
+.md-up .mdl{width:30px;height:30px;flex:none}.md-up span{flex:1;min-width:0}.md-up span.stc{flex:none}.md-up i{font-style:normal;color:#ffe28a}
+.md-gift{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 7px;margin:0;font-size:14px;font-weight:800}
+.md-row .md-each{display:flex;align-items:center;gap:5px;margin:0 0 3px;font-size:12px;font-weight:700;color:#dfe8f4}
+.md-sum{padding:7px 10px;border-radius:12px;border:1px solid #f7cf62;background:rgba(247,207,98,.14)}
+@media (max-height:780px){.md-row .nota{max-height:74px}.medal-card{gap:7px}.md-foot{gap:7px}}
 .gear-item span.stats,.gear-get .stats,.pc-stats{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 3px}
 .stc{display:inline-block;padding:1px 7px;border-radius:99px;font-size:11px;font-weight:900;line-height:1.5;white-space:nowrap}
 .stc.atk{background:rgba(255,150,100,.2);color:#ffc2a2} .stc.def{background:rgba(110,170,255,.2);color:#b8d8ff} .stc.hp{background:rgba(110,220,140,.2);color:#b2f0c0}
@@ -1942,9 +1948,9 @@ const ART_FILE = { donguri: "donguri", ghost: "ghost", owl: "owl", bee: "bee", b
   takkarakuda: "takkarakuda", syncosasori: "syncosasori", tsunagihebi: "tsunagihebi", sansannifennec: "sansannifennec", futenx: "futenx",
   sanrendaruma: "sanrendaruma", mitsugoshirokuma: "mitsugoshirokuma", yasumiseiuchi: "yasumiseiuchi", nakanukitonakai: "nakanukitonakai", auroramammoth: "auroramammoth",
   syncopeooga: "syncopeooga", futentaurus: "futentaurus", rhythmkaiser: "rhythmkaiser",
-  maze1: "mz_tatamander", maze2: "mz_ntakamome", maze3: "mz_takkarakuda", maze4: "mz_tsunagihebi", mazeboss: "mz_magumaguma",
+  maze1: "fumenchameleon", maze2: "kyufugarasu", maze3: "syncopelican", maze4: "tsunagarutiger", mazeboss: "sakkyokuookami",
   futakuchiyagi: "futakuchiyagi", matagikangaroo: "matagikangaroo", shufflepanda: "shufflepanda", mujirushimogura: "mujirushimogura", maestrolion: "maestrolion",
-  hazumibatta: "hazumibatta", skipshimauma: "skipshimauma", nukiashiitachi: "nukiashiitachi", taitenagazaru: "taitenagazaru", groovegorilla: "groovegorilla" }; // 版78：絵は仮（色ちがい）
+  hazumibatta: "hazumibatta", skipshimauma: "skipshimauma", nukiashiitachi: "nukiashiitachi", taitenagazaru: "taitenagazaru", groovegorilla: "groovegorilla" };
 const ART = {};
 for (const k in ART_FILE) ART[k] = `<img src="art/web/${ART_FILE[k]}.webp" alt="" draggable="false" decoding="async">`;
 
@@ -2178,7 +2184,7 @@ const AREAS = [
     desc: 'ソロ・ランやシンコペーション。本物の曲に出てくる16分のフレーズ。ボス「マグマグマ」がほえている。' },
   { id: 'a10', no: 10, name: '3連符', bg: 'bg_aurora', boss: 'ボス', stage: 'ステージ8',
     desc: '「タタタ」……1拍を3つに分ける3連符。ボス「オーロラマンモス」が、光る雪原で待っている。' },
-  { id: 'a11', no: 11, name: '16分まぜ読み', bg: 'bg_maze', boss: 'ボス', stage: '読む力の仕上げ',
+  { id: 'a11', no: 11, name: '16分まぜ読み', bg: 'bg_scoretown', boss: 'ボス', stage: '読む力の仕上げ',
     desc: 'お手本なし・読みがななし。譜面は毎回ちがう。4分・8分・16分が混ざったリズムを、自分の目で読もう。' },
   { id: 'a12', no: 12, name: '本物の楽譜', bg: 'bg_concerthall', boss: 'ボス', stage: '本物の楽譜へ',
     desc: '2小節ずつ、4小節分の楽譜がならぶ。小節をまたぐタイ、シャッフル、目印のない楽譜も。ここで読めたら、本物の楽譜も読める。' },
@@ -2518,37 +2524,37 @@ const MONSTERS = [
     flavor: 'エリア10のボス。長い毛の中に、オーロラが流れている。歩くと、左右の大太鼓が3連符で鳴りひびく。',
     teach: 'エリア10の総まとめ（初見）',
     say: { appear: 'ドドド……ドドド……。3つの波、乗りこなせるか', lose: '見事……おまえの3連符に、空のオーロラも踊っておる', win: 'ドドド……。3つの波に、のまれたな' } },
-  // ---- エリア11「16分まぜ読み」（版78）。moves は空＝譜面は mazeNext が作る。eg＝出会い画面に出す例。絵は仮 ----
-  { id: 'maze1', area: 10, name: 'まぼろしタタマンダー', bpm: 60, mode: 'rush', kill: 7, gen: 1, hardUp: 10,
+  // ---- エリア11「16分まぜ読み」（版78）。moves は空＝譜面は mazeNext が作る。eg＝出会い画面に出す例。版90で専用の絵に（前は色ちがいの「まぼろし◯◯」）----
+  { id: 'maze1', area: 10, name: 'フメンカメレオン', bpm: 60, mode: 'rush', kill: 7, gen: 1, hardUp: 10,
     moves: [], eg: ['me11', 'me12', 'me13'],
     skill: 'お手本なし', skillText: 'お手本も読みがなもなし。譜面は1小節ごとに新しく作られる。16分音符が入るのは1拍だけ。4分と8分のところで、つぎの16分をさがしておこう。',
-    flavor: '楽譜の夜の街に住む、まぼろしのトカゲ。叩くたびに、お腹の譜面が書きかわる。',
+    flavor: '月夜の楽譜の街に住むカメレオン。叩くたびに、お腹の譜面が書きかわる。',
     teach: '16分が1拍だけ混ざる',
     say: { appear: 'きょうの譜面は、まだだれも見たことがないよ。読めるかな？', lose: 'ぜんぶ読まれちゃった……（すうっと消えていった）', win: 'ふふ。つぎは、またちがう譜面だよ' } },
-  { id: 'maze2', area: 10, name: 'まぼろしンタカモメ', bpm: 60, mode: 'rush', kill: 7, gen: 2, hardUp: 10,
+  { id: 'maze2', area: 10, name: 'キュウフガラス', bpm: 60, mode: 'rush', kill: 7, gen: 2, hardUp: 10,
     moves: [], eg: ['me21', 'me22', 'me23'],
     skill: 'お手本なし', skillText: 'お手本も読みがなもなし。譜面は1小節ごとに新しく作られる。16分が2拍に増えて、片方には休符が入る。休符も「ン」と心の中で読もう。',
-    flavor: '譜面の五線を電線とまちがえて止まるカモメ。止まったところが、休符になる。',
+    flavor: '譜面の五線を電線とまちがえて止まるカラス。止まったところが、休符になる。',
     teach: '16分が2拍・休符も',
-    say: { appear: 'ンタタタ、タタンタ……どこで休むか、目でさがしな！', lose: 'クァ……いい目をしているな（夜空へ飛んでいった）', win: '休符を見落としたな！ もう一度よく見な！' } },
-  { id: 'maze3', area: 10, name: 'まぼろしタッカラクダ', bpm: 60, mode: 'rush', kill: 7, gen: 3, hardUp: 10,
+    say: { appear: 'ンタタタ、タタンタ……どこで休むか、目でさがしな！', lose: 'カァ……いい目をしているな（夜空へ飛んでいった）', win: '休符を見落としたな！ もう一度よく見な！' } },
+  { id: 'maze3', area: 10, name: 'シンコペリカン', bpm: 60, mode: 'rush', kill: 7, gen: 3, hardUp: 10,
     moves: [], eg: ['me31', 'me32', 'me33'],
     skill: 'お手本なし', skillText: 'お手本も読みがなもなし。譜面は1小節ごとに新しく作られる。付点の「タアアタ」と、シンコペーションの「タタアタ」が混ざる。1拍をまとめて、形で覚えよう。',
-    flavor: '月明かりの石だたみを歩くラクダ。足音は、毎晩ちがう組み合わせになる。',
+    flavor: '月明かりの石だたみを歩くペリカン。足音は、毎晩ちがう組み合わせになる。',
     teach: '付点とシンコペーション',
     say: { appear: 'タッカ、タタッカ……さて、今夜はどんな順番でしょう？', lose: 'お見事。足音の順番まで読まれるとは……', win: 'おや、付点とシンコペーションが入れかわりましたよ' } },
-  { id: 'maze4', area: 10, name: 'まぼろしツナギヘビ', bpm: 60, mode: 'rush', kill: 7, gen: 4, hardUp: 10,
+  { id: 'maze4', area: 10, name: 'ツナガルタイガー', bpm: 60, mode: 'rush', kill: 7, gen: 4, hardUp: 10,
     moves: [], eg: ['me41', 'me42', 'me43'],
     skill: 'お手本なし', skillText: 'お手本も読みがなもなし。譜面は1小節ごとに新しく作られる。拍をまたぐタイが、かならず1つ出る。つながった先の音は叩かずに、のばして待とう。',
-    flavor: '音符と音符のあいだに、しっぽで橋をかけるヘビ。橋の先の音は、鳴らしてはいけない。',
+    flavor: '音符と音符のあいだに、しっぽで橋をかけるトラ。橋の先の音は、鳴らしてはいけない。',
     teach: '拍をまたぐタイ',
-    say: { appear: 'シュルル……どの音がつながっているか、見えるかな……', lose: 'シュル……橋の先まで、ちゃんと見えていたんだね……', win: 'シュルル……つながった音を、叩いてしまったね……' } },
-  { id: 'mazeboss', area: 10, name: 'まぼろしマグマグマ', bpm: 62, mode: 'rush', kill: 12, boss: true, gen: 5, hardUp: 10,
+    say: { appear: 'ガルル……どの音がつながっているか、見えるかな', lose: 'ガルル……橋の先まで、ちゃんと見えていたんだね', win: 'ガルル……つながった音を、叩いてしまったね' } },
+  { id: 'mazeboss', area: 10, name: 'サッキョクオオカミ', bpm: 62, mode: 'rush', kill: 12, boss: true, gen: 5, hardUp: 10,
     moves: [], eg: [],
     skill: 'お手本なし', skillText: 'お手本も読みがなもなし。譜面は1小節ごとに新しく作られる。休符・付点・シンコペーション・タイが全部出る。4小節に1回は、3連符の小節も来る。「つぎ ▶」の段で「3」をさがそう！',
-    flavor: 'エリア11のボス。太鼓の皮が楽譜になっていて、叩くと、まだだれも読んだことのない譜面があらわれる。',
+    flavor: 'エリア11のボス。月に向かってほえるたびに、ペン先から、まだだれも読んだことのない譜面が生まれる。',
     teach: 'エリア11の総まとめ（毎回ちがう譜面）',
-    say: { appear: 'グオオ……この譜面は、いま生まれたばかりだ。読んでみせよ！', lose: '見事だ……もう、どんな譜面もおまえを止められぬ', win: 'グオオ……目で読め。耳にたよるな！' } },
+    say: { appear: 'ワオーン！ この譜面は、いま生まれたばかりだ。読んでみせよ！', lose: '見事だ……もう、どんな譜面もおまえを止められぬ', win: 'ワオーン……目で読め。耳にたよるな！' } },
   // ---- エリア12「本物の楽譜」（版84）。2小節ずつ並べて出す。譜面は phraseMake が毎回作る ----
   { id: 'futakuchiyagi', area: 11, name: 'フタクチヤギ', bpm: 60, mode: 'rush', kill: 8, gen: 6, hardUp: 10,
     moves: [], eg: [PH_EG.s1, PH_EG.s2],
@@ -2807,11 +2813,19 @@ function gearStats(g) {
 function myStats() {
   const G = gearSave(), st = { ...BASE_STATS }, up = levelOf(SAVE.exp || 0) - 1;
   st.atk += up * LV_UP.atk; st.hp += up * LV_UP.hp; st.lvAtk = up * LV_UP.atk; // 版74：レベルのぶん
+  const md = medalStats(); st.atk += md.atk; st.hp += md.hp; st.mdAtk = md.atk; // 版90：楽譜メダルのぶん
   for (const k in G.equip) { const g = GEAR_BY[G.equip[k]]; if (!g) continue; const t = gearStats(g); for (const x in t) st[x] += t[x]; }
   return st;
 }
+// 版90：楽譜メダルのごほうび（1枚ごと）。レベル1つ分くらいの大きさ。見た目の数字だけ（倒すのに必要な打数・やられるまでのミスの数・曲のスコアは変わらない）。まもりは本当に効くので入れない
+const MEDAL_UP = [null, { hp: 5 }, { atk: 2 }, { atk: 2, hp: 10 }];
+function medalStats() {
+  const st = { atk: 0, hp: 0, n: 0 };
+  for (const m of MONSTERS) if (SAVE.defeated[m.id]) for (let k = 1; k <= Math.min(3, SAVE.read[m.id] || 0); k++) { st.n++; st.atk += MEDAL_UP[k].atk || 0; st.hp += MEDAL_UP[k].hp || 0; }
+  return st;
+}
 const statChips = (st, plus) => ['atk', 'def', 'hp'].filter(k => st[k]).map(k => `<span class="stc ${k}">${STAT_NAMES[k]} ${plus ? '+' : ''}${st[k]}</span>`).join('');
-const songBonusOf = st => Math.max(0, Math.round((st.atk - BASE_STATS.atk - (st.lvAtk || 0)) / 2)); // 曲で演奏のスコアの上乗せ（％）。装備のぶんだけ（レベルのぶんは入れない）
+const songBonusOf = st => Math.max(0, Math.round((st.atk - BASE_STATS.atk - (st.lvAtk || 0) - (st.mdAtk || 0)) / 2)); // 曲で演奏のスコアの上乗せ（％）。装備のぶんだけ（レベル・メダルのぶんは入れない）
 let gearDiff = null; // 着けかえた直後だけ、数字の増減を見せる
 function gearSave() {
   const G = SAVE.gear && typeof SAVE.gear === 'object' ? SAVE.gear : {};
@@ -2862,6 +2876,11 @@ function playerCardHtml(withBtn) {
 // 版76：その場所でいちばん強い装備（持っているものだけ）。同じ強さなら、いま着けているもの
 function gearPow(g) { const t = gearStats(g); return (t.atk || 0) + (t.def || 0) * 2 + (t.hp || 0) * 0.5; }
 function gearBest(slot) { const G = gearSave(); let b = GEAR_BY[G.equip[slot]] || null; GEAR.forEach(g => { if (g.slot === slot && G.owned[g.id] && (!b || gearPow(g) > gearPow(b))) b = g; }); return b && b.id; }
+// 版90：装備の画面の「メダルのごほうび」（押すと、メダルの説明の窓）
+function medalUpHtml() {
+  const md = medalStats();
+  return `<button class="md-up" type="button" data-medal>${medalImg(md.n ? 3 : 1)}<span>${md.n ? `楽譜メダル${md.n}枚のごほうび ${statChips(md, true)}` : '楽譜メダルを集めると、こうげきとHPが上がります'}</span><i aria-hidden="true">▶</i></button>`;
+}
 function renderGear() {
   const G = gearSave(), mon = id => MONSTERS.find(m => m.id === id);
   const how = g => { if (g.lv) return `レベル${g.lv}になると手に入る`; const m = mon(g.from); return m ? `${areaLabel(AREAS[m.area])}の${m.name}を倒すと手に入る` : ''; };
@@ -2877,7 +2896,7 @@ function renderGear() {
   const ms = myStats(), df = gearDiff, best = SLOTS.some(S => gearBest(S.id) && gearBest(S.id) !== G.equip[S.id]); gearDiff = null;
   const stBox = ['atk', 'def', 'hp'].map(k => `<div class="gstat ${k}"><small>${STAT_NAMES[k]}</small><b>${ms[k]}</b>${df && df[k] ? `<i class="${df[k] > 0 ? 'up' : 'down'}">${df[k] > 0 ? '▲' : '▼'}${Math.abs(df[k])}</i>` : ''}</div>`).join('');
   $('gear-wrap').innerHTML = `<div class="gear-stage">${heroFig()}</div><div class="gear-statcard"><div class="gear-stats">${stBox}</div>
-    <p class="gear-stnote">こうげき＝与えるダメージ／まもり＝受けるダメージが小さく／HP＝体力。曲で演奏のスコア <b>+${songBonusOf(ms)}%</b></p></div>
+    <p class="gear-stnote">こうげき＝与えるダメージ／まもり＝受けるダメージが小さく／HP＝体力。曲で演奏のスコア <b>+${songBonusOf(ms)}%</b></p>${medalUpHtml()}</div>
     <div class="gear-heroes" role="group" aria-label="主人公をえらぶ">${HEROES.map(h => `<button class="btn small" type="button" data-hero="${h.id}" aria-pressed="${G.hero === h.id}">${h.name}</button>`).join('')}</div>
     <p class="gear-note">装備を押すと着けられます。もう一度押すと外せます。</p>
     <div class="gear-bar"><div class="v">${heroFig()}</div><div><div class="n">${['atk', 'def', 'hp'].map(k => `<span>${STAT_NAMES[k]} ${ms[k]}${df && df[k] ? `<i class="${df[k] > 0 ? 'up' : 'down'}">${df[k] > 0 ? '▲' : '▼'}${Math.abs(df[k])}</i>` : ''}</span>`).join('')}</div>
@@ -3684,6 +3703,7 @@ const MEDAL = ['', '銅', '銀', '金'], MEDAL_HELP = ['', '読みがななし',
 const readOf = m => SAVE.read[m.id] || 0;
 const canRead = (m, n) => SAVE.unlockAll || (!!SAVE.defeated[m.id] && readOf(m) >= n - 1);
 const readBpm = m => Math.max(50, m.bpm - 10);
+const mdWords = n => ['atk', 'hp'].filter(k => MEDAL_UP[n][k]).map(k => `${STAT_NAMES[k]} +${MEDAL_UP[n][k]}`).join('・'); // 版90
 const medalImg = (n, cls) => `<img class="mdl ${cls || ''}" src="art/web/medal_${n}.webp" alt="${MEDAL[n]}の楽譜メダル" draggable="false">`;
 const medalDot = n => n ? `<i class="mdot m${n}" aria-label="${MEDAL[n]}の楽譜メダル">${MEDAL[n]}</i>` : ''; // 地図・図鑑の小さい印
 const HARD_UP = 20;
@@ -4407,12 +4427,12 @@ function endBattle(win) {
   const acc = total ? (st.p + 0.5 * st.g) / total : 0;
   const info = { sc: stars(acc), acc, isNew: false, newHard: false, skipped: false, areaClear: false, nextArea: null };
   const wasCleared = areaCleared(m.area), songBefore = songOpenList();
-  if (win && b.read) { info.medal = b.read; info.newMedal = b.read > readOf(m); if (info.newMedal) SAVE.read[m.id] = b.read; }
+  if (win && b.read) { info.medal = b.read; info.newMedal = b.read > readOf(m); if (info.newMedal) { if (SAVE.defeated[m.id]) info.mdUp = mdGain(readOf(m), b.read); SAVE.read[m.id] = b.read; } }
   if (win && !b.practice && !b.read) {
     const prev = SAVE.defeated[m.id] || 0;
     info.isNew = !prev;
     info.gear = grantGearFor(m.id);
-    if (m.gen && readOf(m) < (m.help || 1)) { SAVE.read[m.id] = m.help || 1; info.bronze = MEDAL[m.help || 1]; } // 版78：もともと読みがななしなので、勝ったら銅メダルも
+    if (m.gen && readOf(m) < (m.help || 1)) { info.mdUp = mdGain(readOf(m), m.help || 1); SAVE.read[m.id] = m.help || 1; info.bronze = MEDAL[m.help || 1]; } // 版78：もともと読みがななしなので、勝ったら銅メダルも
     if (info.sc > prev) SAVE.defeated[m.id] = info.sc;
     if (b.hard) { info.newHard = !SAVE.hard[m.id]; SAVE.hard[m.id] = true; }
     if (m.boss) {
@@ -4539,7 +4559,7 @@ function showResult(win, info) {
   if (win && b.read) {
     const n = b.read, up = n < 3 ? n + 1 : 0;
     h += `<div class="rays" aria-hidden="true"></div><h2 class="vic">${info.newMedal ? 'メダル獲得！' : 'VICTORY'}</h2>
-      ${medalImg(n, 'big')}<p class="sub"><b>${m.name}</b>の${MEDAL[n]}の楽譜メダル</p><p class="medal-how">${['', '読みがななしで勝った！', '拍の目印もなしで勝った！', '本物の楽譜の形で勝った！'][n]}${info.mBonus ? `<span class="mb">メダルボーナス +${info.mBonus} EXP</span>` : ''}</p>`;
+      ${medalImg(n, 'big')}<p class="sub"><b>${m.name}</b>の${MEDAL[n]}の楽譜メダル</p><p class="medal-how">${['', '読みがななしで勝った！', '拍の目印もなしで勝った！', '本物の楽譜の形で勝った！'][n]}${info.mBonus ? `<span class="mb">メダルボーナス +${info.mBonus} EXP</span>` : ''}</p>${mdGift(info.mdUp)}`;
     if (info.perfect) h += `<p class="stamp perfect">PERFECT!<small>ボーナス +${info.bonus} EXP</small></p>`;
     else if (info.nomiss) h += `<p class="stamp nomiss">NO MISS!<small>ノーミス　ボーナス +${info.bonus} EXP</small></p>`;
     h += answersHtml(wrongBars(b)) + statline + expBox + calibTip + '<div class="result-actions">';
@@ -4563,11 +4583,11 @@ function showResult(win, info) {
     else if (info.newHard) h += `<p class="reg">ハードの王冠を手に入れました</p>`;
     else if (info.isNew && !m.boss) h += dexCardHtml(b.i);
     else if (info.sc < 3) h += `<p class="tip">◎を増やすと星が増えます（◎の割合が8割で星3つ）。</p>`;
-    if (info.bronze) h += `<p class="reg">${info.bronze}の楽譜メダルも手に入れた！</p>`;
+    if (info.bronze) h += `<p class="reg">${info.bronze}の楽譜メダルも手に入れた！</p>${mdGift(info.mdUp)}`;
     if (m.gen && !b.practice) h += answersHtml(wrongBars(b), 3); // 版78
     h += calibTip;
     if (!b.practice && !info.areaClear && readOf(m) < 3) { // 版77：はじめて倒したときにも出す
-      const n = readOf(m) + 1; h += `<button class="medal-go" type="button" data-act="read" data-read="${n}">${medalImg(n)}<span><b>${MEDAL[n]}の楽譜メダルに挑戦</b><small>${MEDAL_HELP[n]}で勝つともらえます</small></span></button>`; } // 版76
+      const n = readOf(m) + 1; h += `<button class="medal-go" type="button" data-act="read" data-read="${n}">${medalImg(n)}<span><b>${MEDAL[n]}の楽譜メダルに挑戦</b><small>${MEDAL_HELP[n]}で勝つと、${mdWords(n)}</small></span></button>`; } // 版76
     const jump = info.easy && next && !next.boss; // 版72：つぎがボスのときは「次へ進む」がボスなので、飛び級のボタンは出さない
     if (jump) h += `<div class="advice"><b>楽勝！</b>ボスにいきなり挑めます</div>`;
     if (!b.practice && !b.hard && next) {
@@ -5110,6 +5130,8 @@ function showSongResult(info) {
 }
 
 /* ========== 版76：楽譜メダルの説明の窓 ========== */
+const mdGain = (from, to) => MEDAL_UP.slice(from + 1, to + 1).reduce((d, u) => ({ atk: d.atk + (u.atk || 0), hp: d.hp + (u.hp || 0) }), { atk: 0, hp: 0 }); // 版90：メダルで増えたぶん
+const mdGift = d => d && (d.atk || d.hp) ? `<p class="md-gift">メダルのごほうび ${statChips(d, true)}</p>` : '';
 const medalSum = () => MONSTERS.reduce((a, m) => a + (SAVE.defeated[m.id] ? readOf(m) : 0), 0);
 // つぎにおすすめの1枚：いまのエリアから、メダルの少ない順（同じなら前の相手から）。なければ、ほかのエリア
 function medalNext(area) {
@@ -5118,14 +5140,15 @@ function medalNext(area) {
   return i === undefined ? null : { i, n: readOf(MONSTERS[i]) + 1 };
 }
 function medalOpen(first) {
-  const T = medalNext(SAVE.curArea), cnt = n => MONSTERS.filter(m => SAVE.defeated[m.id] && readOf(m) >= n).length;
-  const row = (n, t, d) => `<div class="md-row">${medalImg(n)}<div><b>${MEDAL[n]}：${t}<small>${cnt(n)}枚</small></b><div class="ans-row">${renderNotation('p8', false, n)}</div></div></div>`;
-  $('medal-card').innerHTML = `${first ? '<p class="md-new"><span>NEW</span>新しい目標ができました！</p>' : ''}<h3>楽譜メダル</h3><p class="md-lead">倒した相手に、譜面の助けを消してもう一度挑戦。<b>ふつうの楽譜も読めるように</b>なります。</p>
+  const md = medalStats(), T = medalNext(SAVE.curArea), cnt = n => MONSTERS.filter(m => SAVE.defeated[m.id] && readOf(m) >= n).length;
+  const row = (n, t, d) => `<div class="md-row">${medalImg(n)}<div><b>${MEDAL[n]}：${t}<small>${cnt(n)}枚</small></b><p class="md-each">1枚ごとに ${statChips(MEDAL_UP[n], true)}</p><div class="ans-row">${renderNotation('p8', false, n)}</div></div></div>`;
+  $('medal-card').innerHTML = `${first ? '<p class="md-new"><span>NEW</span>' + (first === 2 ? 'メダルで強くなれる！' : '新しい目標ができました！') + '</p>' : ''}<h3>楽譜メダル</h3><p class="md-lead">倒した相手に、譜面の助けを消して再挑戦。<b>ふつうの楽譜も読めるように</b>なり、<b>こうげきとHPも上がります</b>。</p>
+    ${md.n ? `<p class="md-gift md-sum">いまの${md.n}枚で ${statChips(md, true)}</p>` : ''}
     ${row(1, '読みがななし')}${row(2, '拍の番号・区切り・光もなし')}${row(3, '本物の楽譜と同じ形')}
     ${first ? "" : `<p class="md-note">お手本はなし、テンポは少しゆっくりです。まちがえた音だけ、答えの読みがなが出ます。</p>`}
     <div class="md-foot">${T ? `<button class="btn btn-primary" type="button" data-medalgo="${T.i}">${MONSTERS[T.i].name}の${MEDAL[T.n]}メダルへ ▶</button>` : '<p class="md-all">いま取れるメダルは、全部そろいました！</p>'}<button class="btn" type="button" data-medalclose>とじる</button></div>`;
   $('medal').hidden = false; $('medal-card').scrollTop = 0;
-  if (!SAVE.sawRead) { SAVE.sawRead = true; persist(); renderSubs('map-subs', 'map'); }
+  if (!SAVE.sawRead || !SAVE.sawMdUp) { SAVE.sawRead = SAVE.sawMdUp = true; persist(); renderSubs('map-subs', 'map'); }
 }
 $('medal').addEventListener('click', e => {
   const g = e.target.closest('[data-medalgo]'); if (g) { $('medal').hidden = true; renderEncounter(+g.dataset.medalgo); return; }
@@ -5299,7 +5322,7 @@ const areaMedals = a => idxOfArea(a).reduce((t, i) => t + (SAVE.defeated[MONSTER
 function medalLeadHtml(a) {
   const got = areaMedals(a), all = idxOfArea(a).length * 3; if (got >= all) return '';
   const T = medalNext(a);
-  return `<div class="medal-lead"><p><b>つぎは、楽譜メダルを集めよう！</b><small>読みがななしで勝つと、もらえます</small></p>
+  return `<div class="medal-lead"><p><b>つぎは、楽譜メダルを集めよう！</b><small>集めるほど、こうげきとHPが上がります</small></p>
     <div class="ml-row">${[1, 2, 3].map(n => `<span>${medalImg(n)}<small>${MEDAL[n]}</small></span>`).join('')}<em>${got}<small> / ${all}枚</small></em></div>
     ${T ? `<button class="btn" type="button" data-act="medal-next">${MONSTERS[T.i].name}の${MEDAL[T.n]}に挑戦 ▶</button>` : ''}</div>`;
 }
@@ -5405,7 +5428,8 @@ function show(name) {
   if (name === 'gear') renderGear();
   if (name === 'settings') renderSettings();
   window.scrollTo(0, 0);
-  if (name === 'map' && !SAVE.sawRead && AREAS.some((A, k) => areaCleared(k))) medalOpen(true); // 版77：1回だけ
+  if (name === 'map' && !SAVE.sawRead && AREAS.some((A, k) => areaCleared(k))) medalOpen(1); // 版77：1回だけ
+  else if (name === 'map' && SAVE.sawRead && !SAVE.sawMdUp) medalOpen(2); // 版90：ごほうびが付いたお知らせ（1回だけ）
   if (name === 'map') requestAnimationFrame(() => { const n = document.querySelector('.tnode.is-next'); if (n && n.getBoundingClientRect().bottom > innerHeight - 8) n.scrollIntoView({ block: 'center' }); });
 }
 document.addEventListener('click', e => {
@@ -5605,7 +5629,7 @@ function renderEncounter(i, note) {
   const hardOk = canHard(m);
   const up = m.hardUp || HARD_UP;
   const hardBtn = hardOk ? `<button class="btn btn-gold" type="button" id="btn-hard">ハードで挑戦${SAVE.hard[m.id] ? ' ' + CROWN : ''}<small>テンポ${m.bpm + up}・お手本なし</small></button>` : '';
-  const medals = best || SAVE.unlockAll ? `<div class="medal-row"><p>楽譜メダル<small>助けなしで読んで勝つと、もらえます</small></p><div>${[1, 2, 3].map(n => { const got = readOf(m) >= n, can = canRead(m, n);
+  const medals = best || SAVE.unlockAll ? `<div class="medal-row"><p>楽譜メダル<small>もらうたびに、こうげきやHPが上がる</small></p><div>${[1, 2, 3].map(n => { const got = readOf(m) >= n, can = canRead(m, n);
     return `<button class="medal-btn${got ? ' got' : ''}" type="button" data-read="${n}" ${can ? '' : 'disabled'}>${medalImg(n)}<b>${MEDAL[n]}${got ? ' ✓' : ''}</b><small>${can ? MEDAL_HELP[n] : `${MEDAL[n - 1]}のつぎ`}</small></button>`; }).join('')}</div></div>` : '';
   const mt = techCount(m.moves);
   const fore = new Set(idxOfArea(m.area).filter(j => !MONSTERS[j].boss).flatMap(j => MONSTERS[j].moves)), nNew = m.moves.filter(x => !fore.has(x)).length;
@@ -5661,7 +5685,7 @@ let settingsFrom = null;
 
 // 版71：図鑑はアルバム。1エリア＝1ページで、その場所の景色に5体が並ぶ。押すと大きな絵（#dexv）が開く
 let dexFrom = 'map';
-const DEX_NAME = { hazumibatta: 'ハズミ<wbr>バッタ', skipshimauma: 'スキップ<wbr>シマウマ', nukiashiitachi: 'ヌキアシ<wbr>イタチ', taitenagazaru: 'タイ<wbr>テナガザル', groovegorilla: 'グルーヴ<wbr>ゴリラ', futakuchiyagi: 'フタクチ<wbr>ヤギ', matagikangaroo: 'マタギ<wbr>カンガルー', shufflepanda: 'シャッフル<wbr>パンダ', mujirushimogura: 'ムジルシ<wbr>モグラ', maestrolion: 'マエストロ<wbr>ライオン', maze1: 'まぼろし<wbr>タタマンダー', maze2: 'まぼろし<wbr>ンタカモメ', maze3: 'まぼろし<wbr>タッカラクダ', maze4: 'まぼろし<wbr>ツナギヘビ', mazeboss: 'まぼろし<wbr>マグマグマ', bluesbulldog: 'ブルース<wbr>ブルドッグ', sansannifennec: 'サンサン<wbr>ニフェネック', kanranshaking: 'カンラン<wbr>シャキング', mitsugoshirokuma: 'ミツゴ<wbr>シロクマ', nakanukitonakai: 'ナカヌキ<wbr>トナカイ', sanrendaruma: 'サンレン<wbr>ダルマ', yasumiseiuchi: 'ヤスミ<wbr>セイウチ', auroramammoth: 'オーロラ<wbr>マンモス', syncopeooga: 'シンコペ<wbr>オーガ', futentaurus: 'フテン<wbr>タウロス', rhythmkaiser: 'リズム<wbr>カイザー' }; // 長い名前の折り返し場所
+const DEX_NAME = { hazumibatta: 'ハズミ<wbr>バッタ', skipshimauma: 'スキップ<wbr>シマウマ', nukiashiitachi: 'ヌキアシ<wbr>イタチ', taitenagazaru: 'タイ<wbr>テナガザル', groovegorilla: 'グルーヴ<wbr>ゴリラ', futakuchiyagi: 'フタクチ<wbr>ヤギ', matagikangaroo: 'マタギ<wbr>カンガルー', shufflepanda: 'シャッフル<wbr>パンダ', mujirushimogura: 'ムジルシ<wbr>モグラ', maestrolion: 'マエストロ<wbr>ライオン', maze1: 'フメン<wbr>カメレオン', maze2: 'キュウフ<wbr>ガラス', maze3: 'シンコ<wbr>ペリカン', maze4: 'ツナガル<wbr>タイガー', mazeboss: 'サッキョク<wbr>オオカミ', bluesbulldog: 'ブルース<wbr>ブルドッグ', sansannifennec: 'サンサン<wbr>ニフェネック', kanranshaking: 'カンラン<wbr>シャキング', mitsugoshirokuma: 'ミツゴ<wbr>シロクマ', nakanukitonakai: 'ナカヌキ<wbr>トナカイ', sanrendaruma: 'サンレン<wbr>ダルマ', yasumiseiuchi: 'ヤスミ<wbr>セイウチ', auroramammoth: 'オーロラ<wbr>マンモス', syncopeooga: 'シンコペ<wbr>オーガ', futentaurus: 'フテン<wbr>タウロス', rhythmkaiser: 'リズム<wbr>カイザー' }; // 長い名前の折り返し場所
 const dexNo = i => MONSTERS[i].ura ? `裏ボス${noInArea(i)}` : MONSTERS[i].boss ? 'BOSS' : `No.${AREAS[MONSTERS[i].area].no}-${noInArea(i)}`;
 const dexDone = () => MONSTERS.filter(m => SAVE.defeated[m.id]).length;
 function renderDex() {
