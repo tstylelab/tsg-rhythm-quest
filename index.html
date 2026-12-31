@@ -1,5 +1,5 @@
 <title>リズムトレクエスト</title>
-<meta name="rq-version" content="ポップ版90">
+<meta name="rq-version" content="ポップ版91">
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子・3連符まで、13のエリアを旅する。いちばん奥には裏ボスも。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1396,7 +1396,7 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
   #scr-battle:has(.stage.song.big-ill){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
 }
 /* 版84：2小節を1段に並べる（エリア12）。スマホの縦向きでは、2小節を上下に重ねて、音符を小さくしない */
-.kana.k-skip{display:none}
+.nota.h6 .kana.k-sus{font-size:9.5px;stroke:var(--paper-dim);stroke-width:.5px}.nota.h6 .kana.k-rest{font-size:11.5px} /* 版91：ハネる16分は1拍6文字なので、のばしと休みは小さめにそろえる */
 .pairrow{display:flex;width:100%;height:100%}
 .pairrow .nota{flex:1 1 0;min-width:0;width:50%;display:block}
 .scroll.pair .staff .st-nota{aspect-ratio:688/106}
@@ -1727,7 +1727,7 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
           <details><summary>全画面で遊びたい・アプリにしたい</summary><p>トップの画面の上にある「全画面」か「アプリにする」を押してください。iPhone・iPadは「アプリにする」を押すと、手順が出ます。LINEなどの中で開いているときは、先にSafariやChromeで開き直します。</p></details>
           <details><summary>もっと強い相手と戦いたい</summary><p>地図のいちばん下のボスには、ほかのモンスターをとばして、いきなり挑めます。勝てばつぎのエリアが開きます。倒したモンスターには「ハード」（テンポ+20・16分のエリアは+10・お手本なし）も出ます。</p></details>
           <details><summary>「覚えたリズム」って？</summary><p>1小節をノーミスで叩けたリズムは「もう少し」、ちがう戦いでもう一度できたら「マスター」になります。結果の画面から、苦手なリズムだけをゆっくり練習することもできます。</p></details>
-          <details><summary>16分音符・ハネるリズム・3拍子の読み方</summary><p>16分音符のエリア（6〜9）は、1拍を「タ・タ・タ・タ」の4つに分けて読みます（読みがなも1拍4文字）。エリア5で譜面の右上に「ハネる」とあるときは、8分音符の2つ目を拍の後ろ寄り（3連符の3つ目）に置きます。「3拍子」は1小節に3拍です。</p></details>
+          <details><summary>16分音符・ハネるリズム・3拍子の読み方</summary><p>16分音符のエリア（6〜9）は、1拍を「タ・タ・タ・タ」の4つに分けて読みます（読みがなも1拍4文字）。エリア5で譜面の右上に「ハネる」とあるときは、1拍を3つに分けて、8分音符2つを「タータ」と読みます（2つ目は、3連符の3つ目と同じ場所）。「16分ハネ」は、16分音符2つを「タータ」と読みます。「3拍子」は1小節に3拍です。</p></details>
           <details><summary>音について（クリック・伴奏）</summary><p>たたかいの間は、メトロノームのクリックが鳴ります。1小節をノーミスで叩けると「キラキラーン」と鳴ります。バンドの伴奏は、設定で入れられます。</p></details>
         </div>
       </section>
@@ -2173,7 +2173,7 @@ const AREAS = [
   { id: 'a4', no: 4, name: '付点とタイ', bg: 'bg_sky', boss: 'ボス', stage: 'ステージ4・5',
     desc: '「タアアタ」とはねる付点と、音をつなぐタイ。ボス「ノビクジラ」が雲の海を泳いでいる。' },
   { id: 'a7', no: 5, name: 'シャッフルと3拍子', bg: 'bg_park', boss: 'ボス', stage: 'ステージ7・9',
-    desc: '「タッ・タ」とハネるシャッフルと、1・2・3で数える3拍子。ボス「カンランシャキング」が観覧車を回している。' },
+    desc: '「タータ」とハネるシャッフルと、1・2・3で数える3拍子。ボス「カンランシャキング」が観覧車を回している。' },
   { id: 'a5', no: 6, name: '16分音符', bg: 'bg_clockwork', boss: 'ボス', stage: 'ステージ6',
     desc: '「タタタタ」……1拍に4つの16分音符。ボス「ボンボンドケイ」が時を刻んでいる。' },
   { id: 'a8', no: 7, name: '16分の休符と裏', bg: 'bg_harbor', boss: 'ボス', stage: 'ステージ6（強化）',
@@ -2341,7 +2341,7 @@ const MONSTERS = [
   // ---- エリア5「シャッフルと3拍子」（版65：もとのエリア7）（ステージ7：8分音符のシャッフル・ステージ9：3拍子） ----
   { id: 'haneusagi', area: 4, name: 'ハネウサギ', bpm: 80, mode: 'call', kill: 4,
     moves: ['w1', 'w2', 'w3'],
-    skill: '', skillText: '特別なルールはなし。シャッフルは、8分の2つ目が「後ろ寄り」。「タッ・タ　タッ・タ」とスキップする感じで、お手本をそのまままねしよう。',
+    skill: '', skillText: '特別なルールはなし。シャッフルは、8分の2つ目が「後ろ寄り」。「タータ・タータ」とスキップする感じで、お手本をそのまままねしよう。',
     flavor: '遊園地の入り口でタンバリンを鳴らしている、陽気なウサギ。まっすぐ歩けず、いつもスキップ（ハネるリズム）で移動する。',
     teach: 'シャッフルの8分',
     say: { appear: 'ハイッ、ハイッ！ まっすぐ歩くなんてつまらないよ。いっしょにハネよう！', lose: 'ハネすぎて、つかれちゃった〜（スキップで帰っていった）', win: 'あれれ、まっすぐ歩いてるよ？ もっとハネて！' } },
@@ -2570,10 +2570,10 @@ const MONSTERS = [
     say: { appear: '小節の線？ ぼくなら、ひとっとびさ！', lose: 'まいった！ 着地の場所まで読まれていたのか……', win: 'おっと、着地で音を鳴らしちゃ、だめだよ！' } },
   { id: 'shufflepanda', area: 11, name: 'シャッフルパンダ', bpm: 80, mode: 'rush', kill: 8, gen: 8, band: 'swing', hardUp: 10,
     moves: [], eg: [PH_EG.s5, PH_EG.s6],
-    skill: 'お手本なし', skillText: 'ずっとシャッフル。8分音符は「タッタ」とハネて、「3」がついたら「タタタ」と同じ長さで3つ叩く。',
+    skill: 'お手本なし', skillText: 'ずっとシャッフル。8分音符2つは「タータ」とハネて、「3」がついたら「タタタ」と同じ長さで3つ叩く。',
     flavor: 'トランプのかわりに音符のカードを切る、ジャズ好きのパンダ。切るリズムも、もちろんハネている。',
     teach: 'シャッフルと3連符',
-    say: { appear: 'さあ、カードを切るよ。タッタ、タッタ、タタタ……', lose: 'おみごと！ ぼくの手札、ぜんぶ読まれちゃったね', win: 'フフ……ハネるのを忘れて、まっすぐ叩いたね？' } },
+    say: { appear: 'さあ、カードを切るよ。タータ、タータ、タタタ……', lose: 'おみごと！ ぼくの手札、ぜんぶ読まれちゃったね', win: 'フフ……ハネるのを忘れて、まっすぐ叩いたね？' } },
   { id: 'mujirushimogura', area: 11, name: 'ムジルシモグラ', bpm: 60, mode: 'rush', kill: 8, gen: 9, help: 3, hardUp: 10,
     moves: [], eg: [PH_EG.s7, PH_EG.s8],
     skill: '目印なし・お手本なし', skillText: '動く光も、拍の番号もない。本物の楽譜と同じ形。足で拍をふんで、自分で「1・2・3・4」を数えよう。',
@@ -2588,7 +2588,7 @@ const MONSTERS = [
     say: { appear: 'ようこそ、わたしのホールへ。さあ、最後まで読みきってみたまえ！', lose: 'ブラボー！ きみはもう、りっぱな楽譜の読み手だ！', win: '止まるな！ まちがえても、音楽は続いていくのだ！' } },
   // ---- エリア13「16分のシャッフル」（版87）。hane＝16分がハネる。2体目からの譜面は mazeMake が毎回作る ----
   { id: 'hazumibatta', area: 12, name: 'ハズミバッタ', bpm: 54, mode: 'call', kill: 4, moves: ['hs1', 'hs2', 'hs3', 'hs4'], hardUp: 8,
-    skill: 'お手本をまねしよう', skillText: '16分音符が「タッカタッカ」とハネる。1つ目を長く、2つ目を短く。まずはお手本をよく聞いて、同じようにハネよう。',
+    skill: 'お手本をまねしよう', skillText: '16分音符が「タータ・タータ」とハネる。1つ目を長く、2つ目を短く。まずはお手本をよく聞いて、同じようにハネよう。',
     flavor: '太鼓の上で一日中はねているバッタ。まっすぐ歩くのは、ちょっと苦手。',
     teach: 'ハネる16分の基本',
     say: { appear: 'ようこそ！ ここでは16分もはねるよ！', lose: 'いいハネだ！ きみの足にも、バネがついてるね！', win: 'まっすぐになってたよ。もっと「タッカタッカ」！' } },
@@ -2991,7 +2991,7 @@ function renderNotation(patId, withCursor, help, hane) {
     let x = X0; toks.forEach((t, i) => { at.push({ u: t.u, x }); x += w[i] * k; }); at.push({ u: nb * 4, x }); endX = p.pair ? VW - 6 : Math.min(VW - 6, x - 3);
     NXR = u => { let i = 0; while (i < at.length - 2 && u >= at[i + 1].u - 1e-6) i++; return at[i].x + (u - at[i].u) * (at[i + 1].x - at[i].x) / (at[i + 1].u - at[i].u); };
   }
-  let s = `<svg viewBox="0 0 ${VW} ${VBH}" class="nota${is16 ? ' n16' : ''}${nb === 3 ? ' b3' : ''}${p.swing ? ' sw' : ''}${help ? ' hk' : ''}${p.pair ? ' pb' + (p.first ? 0 : 1) : ''}" role="img" aria-label="${p.name}">`;
+  let s = `<svg viewBox="0 0 ${VW} ${VBH}" class="nota${is16 ? ' n16' : ''}${is16 && hane ? ' h6' : ''}${nb === 3 ? ' b3' : ''}${p.swing ? ' sw' : ''}${help ? ' hk' : ''}${p.pair ? ' pb' + (p.first ? 0 : 1) : ''}" role="img" aria-label="${p.name}">`;
   if (withCursor) s += `<rect class="cur" id="cur" x="-200" y="20" width="${UW * step * XS}" height="${VBH - 22}" rx="${is16 ? 5 : 7}"/>`;
   if (help < 2) for (let b = 0; b < nb; b++) s += `<text class="bn" x="${nxu(b * 4)}" y="14">${b + 1}</text>`;
   if (help < 2) for (let b = 1; b < nb; b++) { const x = nxu(b * 4) - UW * step * XS / 2; s += `<line class="bsep" x1="${x}" y1="22" x2="${x}" y2="86"/>`; } // 拍の区切り＝その拍の最初の刻みの左はし（16分でも音符にかぶらない）
@@ -3070,23 +3070,30 @@ function renderNotation(patId, withCursor, help, hane) {
     if (!full) s += `<path class="tbr" d="M${x1} 27.5V22.5H${mid - 7} M${mid + 7} 22.5H${x2}V27.5"/>`;
     s += `<text class="t3" x="${mid}" y="${full ? 28 : 27}">3</text>`;
   });
-  [...p.yomi].forEach((ch, i) => {
-    const k = ch === 'タ' ? 'タ' : ch === 'ア' ? 'ー' : 'ン';
-    const cls = ch === 'タ' ? '' : ch === 'ア' ? ' k-sus' : ' k-rest';
-    const skip = p.shuf && i % 3 === 1 && !shufTri(p, i); // 版84：シャッフルの8分の拍は「タタ」と書く（まん中の刻みは書かない）
-    s += `<text class="kana${cls}${skip ? ' k-skip' : ''}" data-k="${i}" x="${nxu(p.shuf ? shufU(p, i) : i * step)}" y="${VBH - 6}">${k}</text>`;
+  const h6 = hane && is16; // 版91：ハネる16分は1拍6文字。「ー」を短くそろえて、音符の間に入れる
+  yomiCells(p, hane).forEach(c => {
+    const cls = c.ch === 'タ' ? '' : c.ch === 'ー' ? ' k-sus' : ' k-rest';
+    s += `<text class="kana${cls}" data-k="${c.k}" x="${nxu(c.u) - (h6 && c.ch === 'ン' ? 2 : 0)}" y="${VBH - 6 - (h6 && c.ch === 'ー' ? 1.6 : 0)}">${c.ch}</text>`;
   });
   XS = 1; NXR = null;
   return s + '</svg>';
 }
+// 版91：読みがなの1文字ずつ（k＝刻みの番号／u＝16分いくつ目の場所に書くか）。
+//   ハネる譜面は、8分2つ（16分ハネは16分2つ）を3つに分けて「タータ」と書く。まん中の文字は1つ目の音の続き（休みなら「ン」）
+function yomiCells(p, hane) {
+  const y = [...p.yomi].map(c => c === 'ア' ? 'ー' : c), nb = p.beats || 4, step = nb * 4 / y.length;
+  if (p.shuf) return y.map((ch, i) => ({ ch, k: i, u: shufU(p, i) })); // もともと1拍を3つに刻んである
+  if (!(p.swing || (hane && step === 1))) return y.map((ch, i) => ({ ch, k: i, u: i * step }));
+  return y.flatMap((ch, i) => i % 2 ? [{ ch, k: i, u: i * step }] : [{ ch, k: i, u: i * step }, { ch: ch === 'ン' ? 'ン' : 'ー', k: i, u: (i + 0.5) * step }]);
+}
 // 版76：隠してある読みがなを、その音のぶんだけ答えとして見せる（「タ」と、のばす「ー」）
 function showKana(root, slot) {
-  const ks = [...root.querySelectorAll('.kana')]; if (!ks[slot]) return; // k-skip は見えないまま
-  ks[slot].classList.add('show'); for (let i = slot + 1; i < ks.length && ks[i].textContent === 'ー'; i++) ks[i].classList.add('show');
+  const ks = [...root.querySelectorAll('.kana')], a = ks.findIndex(e => +e.dataset.k === slot); if (a < 0) return;
+  ks[a].classList.add('show'); for (let i = a + 1; i < ks.length && ks[i].textContent === 'ー'; i++) ks[i].classList.add('show');
 }
-// 吹き出しの呪文：拍ごとに区切る（8分刻みは2文字・16分刻みは4文字ずつ）
+// 吹き出しの呪文：拍ごとに区切る（8分刻みは2文字・16分刻みは4文字・ハネる8分は3文字・ハネる16分は6文字ずつ）
 function spellText(patId) {
-  const nb = beatsOf(patId), y = [...PAT[patId].yomi].map(c => c === 'タ' ? 'タ' : c === 'ア' ? 'ー' : 'ン'), d = y.length / nb;
+  const nb = beatsOf(patId), y = yomiCells(PAT[patId], PAT[patId].sw16).map(c => c.ch), d = y.length / nb;
   return [...Array(nb).keys()].map(b => y.slice(b * d, b * d + d).join('')).join(' ');
 }
 
@@ -3959,7 +3966,7 @@ function onMeasureVisual(k) {
   $('b-scroll').classList.toggle('nokana', !!(B.mon.kana && M.role === 'play')); // フタゴリスの特技：読みがなかくし
   const bub = $('b-bubble');
   if (M.role === 'demo') {
-    bub.textContent = '♪ ' + spellText(M.pat); bub.hidden = false;
+    bub.innerHTML = '♪ ' + spellText(M.pat).split(' ').map(x => `<span class="nb">${x}</span>`).join(' '); bub.hidden = false; // 版91：拍の途中で折り返さない
     judgeMsg(SAVE.voiceOff ? '譜面を見て、口で言ってみよう（声は切ってあります）' : '聴いて、口で言ってみよう（叩いてもOK）');
   } else {
     bub.hidden = true;
