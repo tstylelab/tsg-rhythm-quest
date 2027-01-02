@@ -1,5 +1,5 @@
 <title>リズムトレクエスト</title>
-<meta name="rq-version" content="ポップ版91">
+<meta name="rq-version" content="ポップ版92">
 <meta name="claude:search" content="リズム譜を読み、お手本の声「タ・ア・ン」をまねてタップし、モンスターを倒して進むリズム練習のRPG。4分音符から付点・タイ・16分音符・シャッフル・3拍子・3連符まで、13のエリアを旅する。いちばん奥には裏ボスも。バンドの伴奏つき。ポップな3Dイラストのモンスターと色あざやかな背景のブラウザゲーム。リズムゲーム・読譜トレーニングの一種。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1444,6 +1444,7 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
   #scr-battle:has(.stage:not(.song)) > .scroll:not(.pair) .st-nota{height:min(149px,calc((100dvh - 142px) / 2));aspect-ratio:auto}
   #scr-battle:has(.stage:not(.song)) > .scroll:not(.pair) .st-nota .nota{display:block;margin:0 auto}
 }
+.fine-link{background:none;border:0;padding:8px 12px;margin:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}#privacy a{color:var(--tsg-sky)} /* 版92 */
 </style>
 
 <svg id="forest" aria-hidden="true" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice"></svg>
@@ -1474,6 +1475,7 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
       </div>
       <p class="fine">音が出ます・イヤホンは有線がおすすめ</p>
       <p class="fine" id="credit-line"></p>
+      <p class="fine"><button class="fine-link" type="button" id="btn-privacy">プライバシー</button></p>
     </div>
   </section>
 
@@ -1651,6 +1653,12 @@ body:has(#scr-battle:not([hidden]) .stage.song){background-image:url(art/web/bg_
       <details class="teacher-only" id="teacher-opts"><summary>先生用の設定</summary>
         <label class="check"><input type="checkbox" id="opt-unlock"> 全部のモンスターを解放する（レッスンで、好きなモンスター・ボスをすぐ出せます）</label>
       </details>
+    </div>
+    <div class="card" id="privacy">
+      <h3>プライバシー（遊んだ人数の集計）</h3>
+      <p>どのくらい遊ばれているかを知り、アプリをよくするために、Googleアナリティクスを使っています。Cookieを使って、遊んだエリア・相手・曲、勝ち負け、チェックの結果、端末の種類、おおよその地域などをGoogleに送って集計します。</p>
+      <p><b>プレイヤーの名前と、記録のファイルは送りません。</b>広告のための利用は切ってあります。集計されたくないときは、ブラウザの設定でCookieを切ってください。</p>
+      <p><a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleによるデータの使い方</a></p>
     </div>
     <p class="fine ver-line" id="ver-line"></p>
   </section>
@@ -3717,6 +3725,18 @@ const HARD_UP = 20;
 const ACCEL_STEP = 2, ACCEL_MAX = 12; // 特技「テンポアップ」：技が変わるたびに+2（最大+12）
 const CROWN = '<svg class="crown" viewBox="0 0 24 24" aria-label="ハードで倒した"><path d="M3 18.5h18l-1.6-10.5-4.6 4.2L12 5.5l-2.8 6.7-4.6-4.2z"/></svg>';
 
+// 版92：遊んだ人数を数える。プレイヤーの名前・記録は渡さないこと（渡してよいのはエリア・相手・曲・結果だけ）
+const GA_ID = 'G-90TT668LYT';
+const GA_ON = !!GA_ID && location.hostname === 'quest.tsg-gt.com';
+if (GA_ON) {
+  window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+  gtag('js', new Date()); gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  const load = () => { const e = document.createElement('script'); e.async = true; e.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.append(e); };
+  if (document.readyState === 'complete') load(); else addEventListener('load', load); // ゲームの読み込みが終わってから
+}
+function count(name, data) { try { if (GA_ON) gtag('event', name, data || {}); } catch (e) {} }
+function battleTag(b) { return { area: (AREAS[b.mon.area] || {}).id || '', monster: b.mon.id || '', kind: b.practice ? 'practice' : b.hard ? 'hard' : b.read ? 'read' : 'normal' }; }
 function startBattle(i, opts) {
   opts = opts || {};
   const isTest = !!opts.test, sight = isTest && !!opts.sight, read = !isTest && !opts.practice && !opts.hard && !opts.focus && opts.read | 0;
@@ -3739,6 +3759,7 @@ function startBattle(i, opts) {
     over: false, cycle: 0, demoed: new Set(), lastPat: null, timer: 0, visK: -1,
     test: isTest ? { seq: sight ? [] : TEST_SEQ, pass: {}, score: {} } : null, sight: null,
   };
+  if (!isTest) count('battle_start', battleTag(B)); // 版92
   B.meter = m.meters && B.mode === 'rush' ? m.meters[0] : 0; // 版79：前半と後半で拍子が変わる相手
   if (sight) sightInit();
   // 伴奏（バンド）の入口。0小節目のカウントは、最初に叩く譜面の拍の数（3拍子／4拍子）とハネ具合に合わせる
@@ -4430,6 +4451,7 @@ function endBattle(win) {
   if (!B || B.over) return;
   stopBattle();
   const b = B, m = b.mon, st = b.st;
+  count('battle_end', { ...battleTag(b), result: win ? 'win' : 'lose' }); // 版92
   const total = st.p + st.g + st.m + st.x;
   const acc = total ? (st.p + 0.5 * st.g) / total : 0;
   const info = { sc: stars(acc), acc, isNew: false, newHard: false, skipped: false, areaClear: false, nextArea: null };
@@ -4956,7 +4978,7 @@ function startSong(id, diff) {
   if (!SONGBUF[id]) { btns.forEach(x => { x.disabled = true; }); msg.textContent = '曲を読みこんでいます……'; }
   return loadSong(def).then(buf => {
     btns.forEach(x => { x.disabled = false; }); msg.textContent = '';
-    beginSong(def, diff, buf);
+    beginSong(def, diff, buf); count('song_start', { song: def.id, level: diff }); // 版92
   }).catch(err => {
     console.warn('RQ: 曲を読めませんでした', err);
     btns.forEach(x => { x.disabled = false; }); msg.textContent = '曲を読みこめませんでした。通信のよいところで、もう一度お試しください。';
@@ -5059,6 +5081,7 @@ function endSong() {
   const nextD = Object.keys(SONG_PREV).find(k => SONG_PREV[k] === S.diff), wasOpen = nextD ? songDiffOpenFor(S.def.id, nextD) : true;
   const isNew = !prev || rate > prev.best;
   const prevScore = prev && prev.score || 0, rank = rate >= 95 ? 'S' : rate >= 85 ? 'A' : rate >= 70 ? 'B' : 'C';
+  count('song_end', { song: S.def.id, level: S.diff, rank }); // 版92
   all[S.def.id][S.diff] = { best: Math.max(rate, prev ? prev.best : 0), sc: Math.max(sc, prev ? prev.sc : 0), plays: (prev && prev.plays || 0) + 1, score: Math.max(S.score, prevScore) };
   const full = st.m + st.x === 0 && total > 0, perfect = full && st.g === 0;
   const bonus = perfect ? 60 : full ? 30 : 0;
@@ -5237,7 +5260,7 @@ function sightCheck() {
 function sightScore(items) { const a = items.slice(-5).map(x => x.L + (x.ok ? 0.5 : -0.5)); return Math.round(Math.max(0, Math.min(10, a.reduce((p, c) => p + c, 0) / a.length)) * 10); }
 function endSight() {
   const b = B, S = b.sight, v = sightSave(); stopBattle();
-  S.v = sightScore(S.items); S.lvB = levelOf(SAVE.exp || 0); S.gear = [];
+  S.v = sightScore(S.items); count('sight_check', { score: S.v, times: v.log.length + (S.rec ? 1 : 0) }); S.lvB = levelOf(SAVE.exp || 0); S.gear = [];
   if (S.rec) {
     v.log.push({ d: dayKey(new Date()), v: S.v }); if (v.log.length > 120) v.log = v.log.slice(-120);
     v.used = [...S.items.map(x => x.abc), ...v.used].slice(0, 40);
@@ -5292,7 +5315,7 @@ function endTest() {
   const b = B, T = b.test;
   stopBattle();
   let P = 0; for (let L = 1; L <= TEST_MAX; L++) { if (T.pass[L]) P = L; else break; }
-  applyPlacement(P);
+  applyPlacement(P); count('level_check', { level: P }); // 版92
   b.testP = P;
   const bub = $('b-bubble'); bub.textContent = 'そこまで！ よくがんばったね'; bub.hidden = false;
   setTimeout(() => { if (B === b) showTestResult(P, T); }, 900);
@@ -5468,6 +5491,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('how').
 // 版70：遊び方の動画。押したときだけ読み込む。閉じたら止めて、残りの読み込みもやめる
 const VIDEO_SRC = 'video/tutorial.mp4?v=70';
 function videoOpen() {
+  count('video_open'); // 版92
   const v = $('vid-el'); $('vid-err').hidden = true; $('vid').hidden = false;
   v.src = VIDEO_SRC; const r = v.play(); if (r && r.catch) r.catch(() => {}); // 自動で始まらない端末では、再生ボタンを押してもらう
 }
@@ -5478,6 +5502,7 @@ function videoClose() {
 }
 document.querySelectorAll('[data-video]').forEach(b => b.addEventListener('click', videoOpen));
 $('vid-close').addEventListener('click', videoClose);
+$('btn-privacy').addEventListener('click', () => { window.__RQ.show('settings'); $('privacy').scrollIntoView({ block: 'center' }); }); // 版92
 $('vid').addEventListener('click', e => { if (e.target === $('vid')) videoClose(); });
 $('vid-el').addEventListener('error', () => { if ($('vid-el').getAttribute('src')) $('vid-err').hidden = false; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') videoClose(); });
